@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f3f3f3;
+  --foreground: #09090b;
+  --accent: #ed2690;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
+
+/* Custom scrollbar for light theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f3f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e4e4e7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ed2690;
+}
+
+/* Glassmorphism helpers for light theme */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Hollow Outline Typography (from reference) */
+.outline-marquee-text {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(155, 150, 190, 0.42);
+  text-stroke: 2px rgba(155, 150, 190, 0.42);
+}
+
+.outline-marquee-text-dark {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.38);
+  text-stroke: 2px rgba(255, 255, 255, 0.38);
+}
+
+/* Infinite Sequential Border Progress Fill for JYOTI (J -> Y -> O -> T -> I) */
+.outline-border-fill {
+  color: transparent !important;
+  -webkit-text-stroke: 2.5px #ed429c;
+  text-stroke: 2.5px #ed429c;
+}
+
+@keyframes border-fill-seq-j {
+  0% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0.2;
+  }
+  2% {
+    opacity: 1;
+  }
+  18% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  94% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
+  }
+  98%, 100% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes border-fill-seq-y {
+  0%, 18% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  36% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  /* 94% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
+  } */
+  98%, 100% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes border-fill-seq-o {
+  0%, 36% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  54% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  94% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
+  }
+  98%, 100% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes border-fill-seq-t {
+  0%, 54% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+  72% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  94% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
+  }
+  98%, 100% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes border-fill-seq-i {
+  0%, 72% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+  }
+  94% {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
+  }
+  98%, 100% {
+    clip-path: inset(0% 0% 100% 0%);
+    opacity: 0;
+  }
+}
+
+.anim-border-fill-0 {
+  animation: border-fill-seq-j 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.anim-border-fill-1 {
+  animation: border-fill-seq-y 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.anim-border-fill-2 {
+  animation: border-fill-seq-o 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.anim-border-fill-3 {
+  animation: border-fill-seq-t 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.anim-border-fill-4 {
+  animation: border-fill-seq-i 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+

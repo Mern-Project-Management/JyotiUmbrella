@@ -1,69 +1,82 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Navbar from "@/components/Navbar";
+import VideoScrollHero from "@/components/sections/VideoScrollHero";
+import ScrollStory from "@/components/sections/ScrollStory";
+import ColorCustomizer from "@/components/sections/ColorCustomizer";
+import TechSpecs from "@/components/sections/TechSpecs";
+import CtaSection from "@/components/sections/CtaSection";
+import Footer from "@/components/Footer";
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Dynamically import Three.js canvas with SSR disabled
+const UmbrellaCanvas = dynamic(
+  () => import("@/components/canvas/UmbrellaCanvas"),
+  { ssr: false }
+);
 
 export default function Home() {
+  const scrollProgressRef = useRef<number>(0);
+  const [currentColor, setCurrentColor] = useState<string>("#09090b");
+  const [show3DCanvas, setShow3DCanvas] = useState<boolean>(false);
+
+  const handleProgressChange = (progress: number) => {
+    scrollProgressRef.current = progress;
+  };
+
+  useEffect(() => {
+    // Only show 3D canvas when user scrolls down to the 3D story/customizer
+    const storyTrigger = ScrollTrigger.create({
+      trigger: "#story",
+      start: "top 80%",
+      end: "bottom top",
+      onEnter: () => setShow3DCanvas(true),
+      onEnterBack: () => setShow3DCanvas(true),
+      onLeaveBack: () => setShow3DCanvas(false),
+    });
+
+    return () => {
+      storyTrigger.kill();
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="relative min-h-screen bg-[#f3f3f3] text-zinc-950 selection:bg-[#ed2690] selection:text-white overflow-x-hidden">
+      {/* 3D Umbrella Canvas (Smoothly reveals when reaching 3D Anatomy) */}
+      <UmbrellaCanvas
+        scrollProgressRef={scrollProgressRef}
+        currentColor={currentColor}
+        showCanvas={show3DCanvas}
+      />
+
+      {/* Navigation */}
+      <Navbar />
+
+      {/* 1. Hero Section: High-Tech Manufacturing Video Scroll Scrub */}
+      <VideoScrollHero />
+
+      {/* 2. Pinned 3D Scroll Journey (400vh scroll-tied 3D anatomy) */}
+      <ScrollStory onProgressChange={handleProgressChange} />
+
+      {/* 3. Real-Time 3D Color Studio */}
+      <ColorCustomizer
+        currentColor={currentColor}
+        onSelectColor={setCurrentColor}
+      />
+
+      {/* 4. Engineering & Laboratory Specs */}
+      <TechSpecs />
+
+      {/* 5. Call to Action */}
+      <CtaSection />
+
+      {/* 6. Footer */}
+      <Footer />
+    </main>
   );
 }
