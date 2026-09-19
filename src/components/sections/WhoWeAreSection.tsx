@@ -1,0 +1,129 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function WhoWeAreSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      // Pin Who We Are section while umbrella is opening
+      ScrollTrigger.create({
+        id: "who-we-are-pin",
+        trigger: section,
+        start: "top top",
+        end: "+=110%",
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          if (typeof window !== "undefined") {
+            (window as any).__WHO_WE_ARE_PIN_PROGRESS = self.progress;
+          }
+        },
+      });
+
+      if (contentRef.current) {
+        gsap.from(contentRef.current.children, {
+          scrollTrigger: {
+            trigger: contentRef.current,
+            start: "top 80%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+          y: 40,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.85,
+          ease: "power3.out",
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const stats = [
+    { value: "15+", label: "Years of Expertise" },
+    { value: "50+", label: "Umbrella Designs" },
+    { value: "25+", label: "Markets Served" },
+    { value: "1M+", label: "Umbrellas Crafted" },
+  ];
+
+  return (
+    <section
+      ref={sectionRef}
+      id="who-we-are"
+      className="relative w-full min-h-screen py-16 sm:py-24 bg-[#080808] text-white overflow-hidden border-t border-zinc-900 flex flex-col justify-center"
+    >
+      <div className="relative z-30 w-full max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column: Editorial Content (6 cols) */}
+          <div ref={contentRef} className="lg:col-span-6 flex flex-col justify-center">
+            <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 flex items-center gap-3">
+              <span className="w-6 h-px bg-zinc-700" />
+              <span>01 — WHO WE ARE</span>
+            </div>
+
+            <div className="text-xs font-mono uppercase tracking-widest text-zinc-400 font-bold mb-3">
+              Crafting Shelter. Defining Style.
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight text-white leading-[1.05] mb-8 whitespace-nowrap">
+              Who We <strong className="font-bold">Are.</strong>
+            </h2>
+
+            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal mb-4 max-w-lg">
+              We create premium umbrellas that combine thoughtful engineering, refined materials, and contemporary design. From everyday protection to statement pieces, every umbrella is designed to deliver reliable performance with an unmistakable sense of style.
+            </p>
+
+            <p className="text-sm text-zinc-500 leading-relaxed font-normal mb-8 max-w-lg">
+              Premium umbrellas designed for protection, durability and modern everyday living.
+            </p>
+
+            {/* Metrics Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-zinc-900 mb-8 max-w-xl">
+              {stats.map((s, i) => (
+                <div key={i} className="flex flex-col">
+                  <div className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1">
+                    {s.value}
+                  </div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 leading-tight">
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <a
+                href="/about"
+                className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest font-bold text-white border-b-2 border-white pb-1 hover:text-zinc-300 hover:border-zinc-400 transition-all cursor-pointer"
+              >
+                <span>Discover Our Story</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: 3D Umbrella Focus Area (6 cols) */}
+          <div className="lg:col-span-6 min-h-[380px] lg:min-h-[540px] pointer-events-none flex items-center justify-center relative">
+            {/* Visual spacer where the persistent 3D umbrella floats seamlessly on the right */}
+            <div className="text-center opacity-0 select-none">
+              [3D Model Floating Right]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

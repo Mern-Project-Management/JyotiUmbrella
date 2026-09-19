@@ -292,7 +292,7 @@ export default function VideoScrollHero() {
       style={{
         background: `linear-gradient(180deg, ${currentBg.top} 0%, ${currentBg.bot || currentBg.bottom || currentBg.border} 100%)`,
       }}
-      className={`relative w-full h-screen h-[100vh] min-h-[100vh] overflow-hidden select-none touch-pan-y transition-colors duration-300 ${
+      className={`relative w-full h-screen h-[100vh] min-h-[100vh] overflow-hidden select-none touch-pan-y transition-colors duration-300 z-40 ${
         isUserDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >

@@ -1,82 +1,62 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/Navbar";
 import VideoScrollHero from "@/components/sections/VideoScrollHero";
-import ScrollStory from "@/components/sections/ScrollStory";
-import ColorCustomizer from "@/components/sections/ColorCustomizer";
-import TechSpecs from "@/components/sections/TechSpecs";
-import CtaSection from "@/components/sections/CtaSection";
-import Footer from "@/components/Footer";
+import WhoWeAreSection from "@/components/sections/WhoWeAreSection";
+import ProductCategoriesSection from "@/components/sections/ProductCategoriesSection";
+import OurBrandsSection from "@/components/sections/OurBrandsSection";
+import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
+import FeatureProductsSection from "@/components/sections/FeatureProductsSection";
+import TestimonialSection from "@/components/sections/TestimonialSection";
+import CtaNewSection from "@/components/sections/CtaNewSection";
+import BlogsSection from "@/components/sections/BlogsSection";
+import FooterNew from "@/components/FooterNew";
 
-gsap.registerPlugin(ScrollTrigger);
-
-// Dynamically import Three.js canvas with SSR disabled
-const UmbrellaCanvas = dynamic(
-  () => import("@/components/canvas/UmbrellaCanvas"),
+// Dynamically import Three.js persistent canvas with SSR disabled
+const PersistentUmbrellaCanvas = dynamic(
+  () => import("@/components/canvas/PersistentUmbrellaCanvas"),
   { ssr: false }
 );
 
 export default function Home() {
-  const scrollProgressRef = useRef<number>(0);
-  const [currentColor, setCurrentColor] = useState<string>("#09090b");
-  const [show3DCanvas, setShow3DCanvas] = useState<boolean>(false);
-
-  const handleProgressChange = (progress: number) => {
-    scrollProgressRef.current = progress;
-  };
-
-  useEffect(() => {
-    // Only show 3D canvas when user scrolls down to the 3D story/customizer
-    const storyTrigger = ScrollTrigger.create({
-      trigger: "#story",
-      start: "top 80%",
-      end: "bottom top",
-      onEnter: () => setShow3DCanvas(true),
-      onEnterBack: () => setShow3DCanvas(true),
-      onLeaveBack: () => setShow3DCanvas(false),
-    });
-
-    return () => {
-      storyTrigger.kill();
-    };
-  }, []);
-
   return (
-    <main className="relative min-h-screen bg-[#f3f3f3] text-zinc-950 selection:bg-[#ed2690] selection:text-white overflow-x-hidden">
-      {/* 3D Umbrella Canvas (Smoothly reveals when reaching 3D Anatomy) */}
-      <UmbrellaCanvas
-        scrollProgressRef={scrollProgressRef}
-        currentColor={currentColor}
-        showCanvas={show3DCanvas}
-      />
+    <main className="relative min-h-screen text-black selection:bg-black selection:text-white overflow-x-hidden">
+      {/* Fixed Persistent 3D Umbrella Canvas (Smoothly active across sections 1-9) */}
+      <PersistentUmbrellaCanvas />
 
-      {/* Navigation */}
+      {/* Global Navigation */}
       <Navbar />
 
-      {/* 1. Hero Section: High-Tech Manufacturing Video Scroll Scrub */}
+      {/* 1. Hero Section: 100% Untouched Video Scroll Scrub */}
       <VideoScrollHero />
 
-      {/* 2. Pinned 3D Scroll Journey (400vh scroll-tied 3D anatomy) */}
-      <ScrollStory onProgressChange={handleProgressChange} />
+      {/* 2. Section 1: Who We Are (White / Light Module · Umbrella Right) */}
+      <WhoWeAreSection />
 
-      {/* 3. Real-Time 3D Color Studio */}
-      <ColorCustomizer
-        currentColor={currentColor}
-        onSelectColor={setCurrentColor}
-      />
+      {/* 3. Section 2: Product Categories (Black / Dark Module · Umbrella Left) */}
+      <ProductCategoriesSection />
 
-      {/* 4. Engineering & Laboratory Specs */}
-      <TechSpecs />
+      {/* 4. Section 3: Our Brands (White / Light Module · Umbrella Center Orbit) */}
+      <OurBrandsSection />
 
-      {/* 5. Call to Action */}
-      <CtaSection />
+      {/* 5. Section 4: Why Choose Us (Black / Dark Module · Umbrella Right) */}
+      <WhyChooseUsSection />
 
-      {/* 6. Footer */}
-      <Footer />
+      {/* 6. Section 5: Feature Products (White / Light Module · Umbrella Left + Push-in) */}
+      <FeatureProductsSection />
+
+      {/* 7. Section 6: Testimonials (Black / Dark Module · Umbrella Center Reduced) */}
+      <TestimonialSection />
+
+      {/* 8. Section 7: CTA (White / Light Module · Umbrella Center Heroic) */}
+      <CtaNewSection />
+
+      {/* 9. Section 8: Blogs (Black / Dark Module · Umbrella Opposite Side) */}
+      <BlogsSection />
+
+      {/* 10. Section 9: Footer (Black Obsidian Module · Umbrella Center Resting) */}
+      <FooterNew />
     </main>
   );
 }
