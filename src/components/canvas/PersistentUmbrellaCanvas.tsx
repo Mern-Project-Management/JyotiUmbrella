@@ -18,7 +18,6 @@ export default function PersistentUmbrellaCanvas() {
     rz: 0,
     scale: 1.0,
     opacity: 0,
-    catSplit: 0, // 0 = single umbrella, 1 = divided into 3 umbrellas docked in categories
   });
 
   const currentTransformRef = useRef({
@@ -30,14 +29,6 @@ export default function PersistentUmbrellaCanvas() {
     rz: 0,
     scale: 1.0,
     opacity: 0,
-    catSplit: 0,
-  });
-
-  // Target positions for the 3 category umbrellas
-  const catDocksRef = useRef({
-    dock0: { x: -0.58, y: 0 },
-    dock1: { x: 0, y: 0 },
-    dock2: { x: 0.58, y: 0 },
   });
 
   const mouseOffsetRef = useRef({ x: 0, y: 0 });
@@ -49,13 +40,10 @@ export default function PersistentUmbrellaCanvas() {
   const clipDurationRef = useRef<number>(2.4);
   const targetOpenRef = useRef<number>(0.0); // 0 = closed, 1 = open
   const currentOpenRef = useRef<number>(0.0);
-  const centerCanopyBindingsRef = useRef<{
-    mat: THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
-    origColor: THREE.Color;
-    targetColor: THREE.Color;
-    origSheen?: THREE.Color;
-    targetSheen?: THREE.Color;
-  }[]>([]);
+
+  // Canopy color management across sections
+  const canopyMaterialsRef = useRef<THREE.MeshStandardMaterial[]>([]);
+  const targetCanopyColorRef = useRef(new THREE.Color("#141416"));
 
   useEffect(() => {
     const container = mountRef.current;
@@ -63,12 +51,20 @@ export default function PersistentUmbrellaCanvas() {
 
     let isDisposed = false;
 
-    // 1. WebGLRenderer Setup
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance",
-    });
+    // 1. WebGLRenderer Setup with safe error boundary
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "default",
+        failIfMajorPerformanceCaveat: false,
+      });
+    } catch (err) {
+      console.warn("Could not create WebGL context in PersistentUmbrellaCanvas:", err);
+      return;
+    }
+
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -78,21 +74,13 @@ export default function PersistentUmbrellaCanvas() {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    // 2. Scene & Groups for 3-umbrella split
+    // 2. Scene & Groups for single persistent umbrella
     const scene = new THREE.Scene();
     const masterGroup = new THREE.Group();
     scene.add(masterGroup);
 
     const groupCenter = new THREE.Group();
-    const groupLeft = new THREE.Group();
-    const groupRight = new THREE.Group();
-
     masterGroup.add(groupCenter);
-    masterGroup.add(groupLeft);
-    masterGroup.add(groupRight);
-
-    groupLeft.scale.set(0, 0, 0);
-    groupRight.scale.set(0, 0, 0);
 
     // 3. Camera Setup: looking towards center
     const camera = new THREE.PerspectiveCamera(
@@ -104,11 +92,11 @@ export default function PersistentUmbrellaCanvas() {
     camera.position.set(0, 0, 2.75);
     camera.lookAt(0, 0, 0);
 
-    // 4. Studio Lighting Setup
-    const hemiLight = new THREE.HemisphereLight(0xd1dbe1, 0x33343a, 1.2);
+    // 4. Studio Lighting Setup - Darker for Our Brands section
+    const hemiLight = new THREE.HemisphereLight(0xd1dbe1, 0x33343a, 0.6);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xf6f3ed, 4.2);
+    const keyLight = new THREE.DirectionalLight(0xf6f3ed, 2.0);
     keyLight.position.set(-1.2, 3.2, 2.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -121,21 +109,13 @@ export default function PersistentUmbrellaCanvas() {
     keyLight.shadow.normalBias = 0.002;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xb4c5d2, 1.3);
+    const fillLight = new THREE.DirectionalLight(0xb4c5d2, 0.7);
     fillLight.position.set(3, 1, 2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf0f6fc, 3.8);
+    const rimLight = new THREE.DirectionalLight(0xf0f6fc, 1.8);
     rimLight.position.set(0, 2.2, -2.8);
     scene.add(rimLight);
-
-    // 4b. Category dock accent lights (matching card shadow color under-glow)
-    const dockLightLeft = new THREE.PointLight(0xd4a96a, 0, 3.5, 2.0);
-    const dockLightCenter = new THREE.PointLight(0x6a9fd4, 0, 3.5, 2.0);
-    const dockLightRight = new THREE.PointLight(0x6ad4a0, 0, 3.5, 2.0);
-    scene.add(dockLightLeft);
-    scene.add(dockLightCenter);
-    scene.add(dockLightRight);
 
     // 5. Studio Reflection Cards
     const studio = new THREE.Scene();
@@ -181,128 +161,43 @@ export default function PersistentUmbrellaCanvas() {
         // Center umbrella geometry
         model.position.set(0, -0.54, 0);
 
-        // Configure shadows on all meshes
+        // Configure shadows and clone canopy materials for dynamic color transitions
+        const canopyMats: THREE.MeshStandardMaterial[] = [];
         model.traverse((child) => {
           if (child instanceof THREE.Mesh) {
             child.castShadow = true;
             child.receiveShadow = true;
             child.frustumCulled = false;
-          }
-        });
 
-        // Category umbrella color palettes (matching each card's shadow / accent glow):
-        // Series 01 (Left / Classic): Amber Gold
-        const AMBER_PRIMARY = new THREE.Color("#d4a059");
-        const AMBER_ALT = new THREE.Color("#b8833d");
-        const AMBER_EDGE = new THREE.Color("#e5b674");
-
-        // Series 02 (Center / Automatic): Ocean Cobalt Blue
-        const BLUE_PRIMARY = new THREE.Color("#438edb");
-        const BLUE_ALT = new THREE.Color("#3072b2");
-        const BLUE_EDGE = new THREE.Color("#6bb2f5");
-
-        // Series 03 (Right / Golf and Luxury): Emerald Jade Green
-        const GREEN_PRIMARY = new THREE.Color("#40b87c");
-        const GREEN_ALT = new THREE.Color("#2d925e");
-        const GREEN_EDGE = new THREE.Color("#64e2b6");
-
-        const cloneMeshMaterials = (mesh: THREE.Mesh) => {
-          if (Array.isArray(mesh.material)) {
-            mesh.material = mesh.material.map((m) => m.clone());
-          } else if (mesh.material) {
-            mesh.material = mesh.material.clone();
-          }
-        };
-
-        // 1. Center umbrella materials setup:
-        // Clone materials so center doesn't share instances with clones.
-        // Record canopy materials to smoothly lerp between default obsidian black
-        // and Series 02 blue shadow color strictly when in Product Categories!
-        centerCanopyBindingsRef.current = [];
-        model.traverse((child) => {
-          if (child instanceof THREE.Mesh && child.material) {
-            cloneMeshMaterials(child);
-            const mats = (Array.isArray(child.material) ? child.material : [child.material]) as (
-              | THREE.MeshStandardMaterial
-              | THREE.MeshPhysicalMaterial
-            )[];
-            mats.forEach((m) => {
-              if (m.name === "canopy") {
-                centerCanopyBindingsRef.current.push({
-                  mat: m,
-                  origColor: m.color.clone(),
-                  targetColor: BLUE_PRIMARY.clone(),
-                  origSheen: (m as THREE.MeshPhysicalMaterial).sheenColor?.clone(),
-                  targetSheen: new THREE.Color("#a8d4ff"),
-                });
-              } else if (m.name === "alternate") {
-                centerCanopyBindingsRef.current.push({
-                  mat: m,
-                  origColor: m.color.clone(),
-                  targetColor: BLUE_ALT.clone(),
-                });
-              } else if (m.name === "edge" || m.name === "thread") {
-                centerCanopyBindingsRef.current.push({
-                  mat: m,
-                  origColor: m.color.clone(),
-                  targetColor: BLUE_EDGE.clone(),
-                });
+            if (child.material) {
+              if (Array.isArray(child.material)) {
+                child.material = child.material.map((m) => m.clone());
+              } else {
+                child.material = child.material.clone();
               }
-            });
+
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach((m) => {
+                const name = (m.name || "").toLowerCase();
+                const childName = (child.name || "").toLowerCase();
+                if (
+                  name.includes("canopy") ||
+                  name.includes("alternate") ||
+                  name.includes("edge") ||
+                  name.includes("thread") ||
+                  name.includes("fabric") ||
+                  childName.includes("canopy") ||
+                  childName.includes("fabric")
+                ) {
+                  canopyMats.push(m as THREE.MeshStandardMaterial);
+                }
+              });
+            }
           }
         });
+        canopyMaterialsRef.current = canopyMats;
 
         groupCenter.add(model);
-
-        // 2. Left umbrella clone: Series 01 Classic -> Amber Shadow Color
-        const modelLeft = cloneModel(model);
-        modelLeft.traverse((child) => {
-          if (child instanceof THREE.Mesh && child.material) {
-            cloneMeshMaterials(child);
-            const mats = (Array.isArray(child.material) ? child.material : [child.material]) as (
-              | THREE.MeshStandardMaterial
-              | THREE.MeshPhysicalMaterial
-            )[];
-            mats.forEach((m) => {
-              if (m.name === "canopy") {
-                m.color.copy(AMBER_PRIMARY);
-                if ((m as THREE.MeshPhysicalMaterial).sheenColor) {
-                  (m as THREE.MeshPhysicalMaterial).sheenColor.set("#ffd899");
-                }
-              } else if (m.name === "alternate") {
-                m.color.copy(AMBER_ALT);
-              } else if (m.name === "edge" || m.name === "thread") {
-                m.color.copy(AMBER_EDGE);
-              }
-            });
-          }
-        });
-        groupLeft.add(modelLeft);
-
-        // 3. Right umbrella clone: Series 03 Golf and Luxury -> Emerald Green Shadow Color
-        const modelRight = cloneModel(model);
-        modelRight.traverse((child) => {
-          if (child instanceof THREE.Mesh && child.material) {
-            cloneMeshMaterials(child);
-            const mats = (Array.isArray(child.material) ? child.material : [child.material]) as (
-              | THREE.MeshStandardMaterial
-              | THREE.MeshPhysicalMaterial
-            )[];
-            mats.forEach((m) => {
-              if (m.name === "canopy") {
-                m.color.copy(GREEN_PRIMARY);
-                if ((m as THREE.MeshPhysicalMaterial).sheenColor) {
-                  (m as THREE.MeshPhysicalMaterial).sheenColor.set("#a3ffcf");
-                }
-              } else if (m.name === "alternate") {
-                m.color.copy(GREEN_ALT);
-              } else if (m.name === "edge" || m.name === "thread") {
-                m.color.copy(GREEN_EDGE);
-              }
-            });
-          }
-        });
-        groupRight.add(modelRight);
 
         // Setup Animation on center umbrella
         // By creating the mixer directly on model without reallocating morphTargetInfluences,
@@ -386,100 +281,107 @@ export default function PersistentUmbrellaCanvas() {
 
       const whoRect = whoWeAreEl.getBoundingClientRect();
 
-      // In Hero: If whoWeAre is below viewport, opacity = 0
+      // In Hero: If whoWeAre is below viewport, hide the canvas
       if (whoRect.top >= windowH) {
+        // Section not reached yet – keep canvas hidden
         targetTransformRef.current.opacity = 0;
-        targetTransformRef.current.catSplit = 0;
         targetOpenRef.current = 0.0;
         return;
       }
 
-      // Smooth fade-in as Who We Are enters viewport
       const fadeIn = Math.min(1, Math.max(0, (windowH - whoRect.top) / (windowH * 0.4)));
 
-      const waypoints = [
-        { id: "who-we-are", x: 0.55 * xFactor, y: 0.0, z: 0, rx: 0.15, ry: 0.65, rz: -0.05, scale: 0.95, opacity: 1.0, catSplit: 0.0 },
-        { id: "product-categories", x: 0.0, y: 0.0, z: 0, rx: 0.18, ry: 0.65, rz: 0.0, scale: 0.36, opacity: 1.0, catSplit: 1.0 },
-        { id: "our-brands", x: 0.0, y: 0.0, z: 0.1, rx: 0.15, ry: 2.2, rz: 0, scale: 1.02, opacity: 0.0, catSplit: 0.0 },
-        { id: "why-choose-us", x: 0.55 * xFactor, y: -0.05, z: 0, rx: 0.28, ry: 3.1, rz: -0.12, scale: 0.95, opacity: 1.0, catSplit: 0.0 },
-        { id: "feature-products", x: -0.55 * xFactor, y: 0.0, z: 0.05, rx: 0.2, ry: 4.0, rz: 0.1, scale: 1.0, opacity: 0.0, catSplit: 0.0 },
-        { id: "testimonials", x: 0.0, y: -0.1, z: -0.15, rx: 0.1, ry: 4.8, rz: 0, scale: 0.85, opacity: 1.0, catSplit: 0.0 },
-        { id: "cta", x: 0.0, y: 0.0, z: 0.25, rx: 0.2, ry: 5.6, rz: 0, scale: 1.15, opacity: 1.0, catSplit: 0.0 },
-        { id: "blogs", x: 0.55 * xFactor, y: -0.1, z: 0, rx: 0.25, ry: 6.4, rz: -0.08, scale: 0.90, opacity: 0.0, catSplit: 0.0 },
-        { id: "footer", x: 0.0, y: -0.2, z: -0.3, rx: 0.1, ry: 7.2, rz: 0, scale: 0.75, opacity: 0.85, catSplit: 0.0 },
-      ];
 
-      // Measure section centers in current viewport space
-      const sectionInfo: { id: string; center: number }[] = [];
-      waypoints.forEach((wp) => {
-        const el = document.getElementById(wp.id);
-        if (el) {
-          const r = el.getBoundingClientRect();
-          sectionInfo.push({ id: wp.id, center: r.top + r.height / 2 });
-        }
-      });
+      const catEl = document.getElementById("product-categories");
+      const brandsEl = document.getElementById("our-brands");
+      const whyEl = document.getElementById("why-choose-us");
 
-      const sc = windowH / 2;
-      let segIdx = 0;
-      let segT = 0;
+      const catRect = catEl ? catEl.getBoundingClientRect() : null;
+      const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
+      const whyRect = whyEl ? whyEl.getBoundingClientRect() : null;
 
-      if (sectionInfo.length > 0) {
-        if (sc <= sectionInfo[0].center) {
-          segIdx = 0;
-          segT = 0;
-        } else if (sc >= sectionInfo[sectionInfo.length - 1].center) {
-          segIdx = sectionInfo.length - 1;
-          segT = 0;
+      const lerp = (a: number, b: number, factor: number) => a + (b - a) * factor;
+
+      // ── Section Choreography (exclusive if/else-if chain) ──
+      // Compute Our Brands world position once (used by multiple blocks)
+      const orbitEl = document.getElementById("brand-orbit-center");
+      const orbitPos = getDockWorldPos(orbitEl);
+      const defaultBrandsX = 0.52 * xFactor;
+      const defaultBrandsY = 0.24;
+      const brandsWorldX = orbitPos ? orbitPos.x : defaultBrandsX;
+      // Position umbrella 20% higher so the bottom part of the handle rests in the center circle
+      const brandsWorldY = orbitPos ? orbitPos.y + 0.24 : defaultBrandsY;
+
+      // A. In Who We Are (catRect.top > 0 means Categories section hasn't reached top yet)
+      if (catRect && catRect.top > 0) {
+        targetCanopyColorRef.current.set("#141416"); // Classic black for Who We Are
+        if (catRect.top < windowH) {
+          // Approaching categories: fade out persistent canvas (categories has its own 3D canvas)
+          const p = Math.max(0, Math.min(1, catRect.top / (windowH * 0.6)));
+          targetTransformRef.current.x = 0.55 * xFactor;
+          targetTransformRef.current.y = 0.0;
+          targetTransformRef.current.scale = 0.95;
+          targetTransformRef.current.rx = 0.15;
+          targetTransformRef.current.ry = 0.65;
+          targetTransformRef.current.opacity = p * fadeIn;
         } else {
-          for (let i = 0; i < sectionInfo.length - 1; i++) {
-            const cA = sectionInfo[i].center;
-            const cB = sectionInfo[i + 1].center;
-            if (sc >= cA && sc <= cB) {
-              segIdx = i;
-              segT = cB > cA ? (sc - cA) / (cB - cA) : 0;
-              break;
-            }
-          }
+          // Fully in Who We Are: umbrella open and clearly visible on the right
+          targetTransformRef.current.x = 0.55 * xFactor;
+          targetTransformRef.current.y = 0.0;
+          targetTransformRef.current.scale = 0.95;
+          targetTransformRef.current.rx = 0.15;
+          targetTransformRef.current.ry = 0.65;
+          targetTransformRef.current.rz = -0.05;
+          targetTransformRef.current.opacity = fadeIn;
         }
       }
-
-      const wpA = waypoints[segIdx] || waypoints[0];
-      const wpB = waypoints[Math.min(segIdx + 1, waypoints.length - 1)];
-      const lerp = (a: number, b: number, factor: number) => a + (b - a) * factor;
-      targetTransformRef.current.x = lerp(wpA.x, wpB.x, segT);
-      targetTransformRef.current.y = lerp(wpA.y, wpB.y, segT);
-      targetTransformRef.current.z = lerp(wpA.z, wpB.z, segT);
-      targetTransformRef.current.rx = lerp(wpA.rx, wpB.rx, segT);
-      targetTransformRef.current.ry = lerp(wpA.ry, wpB.ry, segT);
-      targetTransformRef.current.rz = lerp(wpA.rz, wpB.rz, segT);
-      targetTransformRef.current.scale = lerp(wpA.scale, wpB.scale, segT);
-      targetTransformRef.current.opacity = lerp(wpA.opacity, wpB.opacity, segT) * fadeIn;
-
-      // Special Choreography: Convert into 3 umbrellas strictly after reaching 30% of category section
-      const catEl = document.getElementById("product-categories");
-      if (catEl) {
-        const catRect = catEl.getBoundingClientRect();
-        const catProgress = (windowH - catRect.top) / catRect.height;
-
-        if (catProgress < 0.30) {
-          targetTransformRef.current.catSplit = 0.0;
-        } else if (catProgress >= 0.30 && catProgress < 0.75) {
-          const splitRaw = (catProgress - 0.30) / 0.45;
-          const smoothSplit = splitRaw * splitRaw * (3 - 2 * splitRaw);
-          targetTransformRef.current.catSplit = Math.min(1, Math.max(0, smoothSplit));
-        } else if (catRect.bottom < windowH * 0.4) {
-          const exitT = Math.min(1, Math.max(0, (windowH * 0.4 - catRect.bottom) / (windowH * 0.4)));
-          targetTransformRef.current.catSplit = 1.0 - exitT;
-        } else {
-          targetTransformRef.current.catSplit = 1.0;
-        }
-      } else {
-        targetTransformRef.current.catSplit = 0.0;
+      // B. Inside Product Categories (cat scrolled past top, brands not yet entering viewport)
+      else if (brandsRect && brandsRect.top > windowH) {
+        // Categories section has its own 3D canvas — persistent canvas hidden
+        targetTransformRef.current.opacity = 0.0;
+      }
+      // C. Transition from Categories into Our Brands (brands entering viewport from below)
+      else if (brandsRect && brandsRect.top > 0 && brandsRect.top <= windowH) {
+        targetCanopyColorRef.current.set("#ca8a04"); // Yellow
+        const p = Math.max(0, Math.min(1, (windowH - brandsRect.top) / windowH));
+        targetTransformRef.current.x = lerp(0.12 * xFactor, brandsWorldX, p);
+        targetTransformRef.current.y = lerp(0.75, brandsWorldY, p);
+        targetTransformRef.current.z = 0.0;
+        targetTransformRef.current.rx = lerp(0.08, 0.15, p);
+        targetTransformRef.current.ry = lerp(0.3, 1.2, p);
+        targetTransformRef.current.rz = 0.0;
+        targetTransformRef.current.scale = lerp(0.86, 0.92, p);
+        targetTransformRef.current.opacity = p;
+      }
+      // D. Inside Our Brands: Fixed at the exact orbit center
+      else if (brandsRect && brandsRect.top <= 0 && (!whyRect || whyRect.top > windowH)) {
+        targetCanopyColorRef.current.set("#ca8a04"); // Premium category yellow
+        targetTransformRef.current.x = brandsWorldX;
+        targetTransformRef.current.y = brandsWorldY;
+        targetTransformRef.current.z = 0.0;
+        targetTransformRef.current.rx = 0.15;
+        targetTransformRef.current.ry = 1.2;
+        targetTransformRef.current.rz = 0.0;
+        targetTransformRef.current.scale = 0.92;
+        targetTransformRef.current.opacity = 1.0;
+      }
+      // E. Past Our Brands (Why Choose Us and subsequent sections):
+      // Stays fixed at brands position but hidden — no movement to other sections!
+      else {
+        targetCanopyColorRef.current.set("#ca8a04");
+        targetTransformRef.current.x = brandsWorldX;
+        targetTransformRef.current.y = brandsWorldY;
+        targetTransformRef.current.z = 0.0;
+        targetTransformRef.current.rx = 0.15;
+        targetTransformRef.current.ry = 1.2;
+        targetTransformRef.current.rz = 0.0;
+        targetTransformRef.current.scale = 0.92;
+        targetTransformRef.current.opacity = 0.0;
       }
 
       // Who We Are entry & umbrella opening logic:
       // Forward scroll: smoothly opens umbrella
-      // Reverse scroll: smoothly closes umbrella ("if i scroll in reverse at that time umbrella should be also close")
+      // Reverse scroll: smoothly closes umbrella
       const whoEnteredProgress = (windowH - whoRect.top) / windowH;
       const whoPin =
         typeof window !== "undefined" && (window as any).ScrollTrigger
@@ -538,6 +440,7 @@ export default function PersistentUmbrellaCanvas() {
     const render = () => {
       if (isDisposed) return;
       animId = requestAnimationFrame(render);
+
       autoSpin += 0.0008; // very gentle ambient drift, no fast spinning
 
       const target = targetTransformRef.current;
@@ -552,7 +455,15 @@ export default function PersistentUmbrellaCanvas() {
       cur.rz += (target.rz - cur.rz) * damp;
       cur.scale += (target.scale - cur.scale) * damp;
       cur.opacity += (target.opacity - cur.opacity) * 0.12;
-      cur.catSplit += (target.catSplit - cur.catSplit) * 0.1;
+
+      // Smooth color transition for canopy (Yellow just like in premium category)
+      if (canopyMaterialsRef.current.length > 0) {
+        canopyMaterialsRef.current.forEach((mat) => {
+          mat.color.lerp(targetCanopyColorRef.current, 0.08);
+          mat.roughness = 0.35;
+          mat.metalness = 0.35;
+        });
+      }
 
       // Scrub opening animation on center umbrella
       // Smooth blossom animation upon entering 20% of Who We Are
@@ -573,96 +484,19 @@ export default function PersistentUmbrellaCanvas() {
         container.style.display = cur.opacity > 0.005 ? "block" : "none";
       }
 
-      // Synchronize exact DOM dock positions on each frame when split is visible
-      if (cur.catSplit > 0.005) {
-        const d0 = document.getElementById("cat-umbrella-dock-0");
-        const d1 = document.getElementById("cat-umbrella-dock-1");
-        const d2 = document.getElementById("cat-umbrella-dock-2");
-        const p0 = getDockWorldPos(d0);
-        const p1 = getDockWorldPos(d1);
-        const p2 = getDockWorldPos(d2);
-        if (p0) catDocksRef.current.dock0 = p0;
-        if (p1) catDocksRef.current.dock1 = p1;
-        if (p2) catDocksRef.current.dock2 = p2;
-      }
-
-      const docks = catDocksRef.current;
-      const split = cur.catSplit; // 0 to 1
-
-      // 1. Center Umbrella (Series 02 · Automatic Umbrellas)
       if (groupCenter) {
-        const posX = cur.x * (1 - split) + docks.dock1.x * split + mouseOffsetRef.current.x * (1 - split * 0.7);
-        const posY = cur.y * (1 - split) + docks.dock1.y * split + mouseOffsetRef.current.y * (1 - split * 0.7);
-        const posZ = cur.z * (1 - split);
-
-        groupCenter.position.set(posX, posY, posZ);
+        groupCenter.visible = cur.opacity > 0.01;
+        groupCenter.position.set(
+          cur.x + mouseOffsetRef.current.x,
+          cur.y + mouseOffsetRef.current.y,
+          cur.z
+        );
         groupCenter.rotation.set(
-          cur.rx * (1 - split) + 0.18 * split - mouseOffsetRef.current.y * 0.2,
-          cur.ry + autoSpin * split + mouseOffsetRef.current.x * 0.3,
-          cur.rz * (1 - split)
+          cur.rx - mouseOffsetRef.current.y * 0.15,
+          cur.ry + mouseOffsetRef.current.x * 0.25,
+          cur.rz
         );
         groupCenter.scale.setScalar(cur.scale);
-      }
-
-      // 2. Left Umbrella Clone (Series 01 · Classic Umbrellas)
-      if (groupLeft) {
-        const startX = cur.x;
-        const startY = cur.y;
-        const posX = startX * (1 - split) + docks.dock0.x * split;
-        const posY = startY * (1 - split) + docks.dock0.y * split;
-
-        groupLeft.position.set(posX, posY, cur.z * (1 - split));
-        groupLeft.rotation.set(
-          0.18,
-          cur.ry + autoSpin * split - 0.25,
-          0
-        );
-        groupLeft.scale.setScalar(cur.scale * split);
-        groupLeft.visible = split > 0.02;
-      }
-
-      // 3. Right Umbrella Clone (Series 03 · Golf & Luxury)
-      if (groupRight) {
-        const startX = cur.x;
-        const startY = cur.y;
-        const posX = startX * (1 - split) + docks.dock2.x * split;
-        const posY = startY * (1 - split) + docks.dock2.y * split;
-
-        groupRight.position.set(posX, posY, cur.z * (1 - split));
-        groupRight.rotation.set(
-          0.18,
-          cur.ry + autoSpin * split + 0.25,
-          0
-        );
-        groupRight.scale.setScalar(cur.scale * split);
-        groupRight.visible = split > 0.02;
-      }
-
-      // Dynamic color transformation for center umbrella:
-      // Smoothly morphs from default black in Who We Are to Series 02 Blue shadow color
-      // strictly during Product Categories section!
-      if (centerCanopyBindingsRef.current.length > 0) {
-        centerCanopyBindingsRef.current.forEach((b) => {
-          b.mat.color.copy(b.origColor).lerp(b.targetColor, split);
-          const physMat = b.mat as THREE.MeshPhysicalMaterial;
-          if (physMat.sheenColor && b.origSheen && b.targetSheen) {
-            physMat.sheenColor.copy(b.origSheen).lerp(b.targetSheen, split);
-          }
-        });
-      }
-
-      // Dock colored accent lighting
-      if (dockLightLeft && groupLeft) {
-        dockLightLeft.position.set(groupLeft.position.x, groupLeft.position.y - 0.22, 0.2);
-        dockLightLeft.intensity = split * 2.8;
-      }
-      if (dockLightCenter && groupCenter) {
-        dockLightCenter.position.set(groupCenter.position.x, groupCenter.position.y - 0.22, 0.2);
-        dockLightCenter.intensity = split * 2.8;
-      }
-      if (dockLightRight && groupRight) {
-        dockLightRight.position.set(groupRight.position.x, groupRight.position.y - 0.22, 0.2);
-        dockLightRight.intensity = split * 2.8;
       }
 
       // Self-healing render: if morphTargetInfluences is undefined on any mesh,
@@ -687,12 +521,15 @@ export default function PersistentUmbrellaCanvas() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
-      dockLightLeft.dispose();
-      dockLightCenter.dispose();
-      dockLightRight.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode) {
-        renderer.domElement.parentNode.removeChild(renderer.domElement);
+      if (renderer) {
+        try {
+          renderer.dispose();
+          if (renderer.domElement && renderer.domElement.parentNode) {
+            renderer.domElement.parentNode.removeChild(renderer.domElement);
+          }
+        } catch (err) {
+          console.warn("Error cleaning up WebGL context in PersistentUmbrellaCanvas:", err);
+        }
       }
     };
   }, []);

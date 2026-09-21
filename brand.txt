@@ -1,0 +1,1000 @@
+# MASTER PROMPT — UNIQUE 3D SCROLL OUR BRANDS SECTION
+
+Create a **premium, highly interactive, fully responsive 3D scroll-driven “Our Brands” section** for a modern umbrella company.
+
+This must NOT look like a traditional:
+
+* logo grid
+* logo carousel
+* brand slider
+* simple cards
+* horizontal marquee
+
+Instead, create a **cinematic 3D brand universe** in which the umbrella acts as the central visual anchor and the brand identities move around it through scroll-controlled depth, rotation, scaling, and camera movement.
+
+The visual direction must feel like a combination of:
+
+**Luxury Brand Showcase + 3D Product Experience + Editorial Website + Futuristic Product Gallery**
+
+---
+
+# 1. SECTION PURPOSE
+
+The section communicates that the umbrella company has multiple brands / collections under one umbrella.
+
+Core visual idea:
+
+```text
+                    BRAND 01
+
+          BRAND 02           BRAND 03
+
+
+                    ☂
+                 UMBRELLA
+
+
+          BRAND 04           BRAND 05
+
+                    BRAND 06
+```
+
+But do not make these flat text labels.
+
+Each brand should exist as a **3D visual object / floating panel / glass-metallic plaque / image tile** positioned at different depths.
+
+The umbrella stays in the center as the visual connection between all brands.
+
+---
+
+# 2. REAL 3D UMBRELLA
+
+Use the same real umbrella GLB model used elsewhere in the website.
+
+Reference:
+
+`C:\Users\Admin\Downloads\aether-black-umbrella-with-glb`
+
+Use the existing:
+
+`glb-preview.html`
+
+for:
+
+* model loading
+* camera
+* lighting
+* scale
+* orientation
+* materials
+
+Do NOT load a different umbrella.
+
+Do NOT replace the model with an image.
+
+The umbrella should feel like the **physical centerpiece connecting all brands**.
+
+---
+
+# 3. PRIMARY VISUAL CONCEPT — BRAND ORBIT
+
+Create a large 3D orbital system around the umbrella.
+
+Imagine the umbrella is positioned inside a circular invisible 3D ring.
+
+Brands are distributed around this ring:
+
+```text
+                  BRAND A
+                     ●
+
+            ●                 ●
+         BRAND B           BRAND C
+
+
+                    ☂
+
+
+            ●                 ●
+         BRAND D           BRAND E
+
+                     ●
+                  BRAND F
+```
+
+The orbit must have actual depth.
+
+Some brands appear:
+
+* closer
+* larger
+* brighter
+
+while others appear:
+
+* farther
+* smaller
+* slightly faded
+
+This creates a genuine 3D hierarchy.
+
+---
+
+# 4. SCROLL CONTROL
+
+Scrolling should rotate and transform the complete brand orbit.
+
+Example:
+
+```text
+Scroll 0%
+       ↓
+Umbrella centered
+Brands distributed around it
+
+Scroll 20%
+       ↓
+Orbit rotates
+Brand A comes forward
+
+Scroll 40%
+       ↓
+Brand B becomes active
+
+Scroll 60%
+       ↓
+Brand C becomes active
+
+Scroll 80%
+       ↓
+Brand D becomes active
+
+Scroll 100%
+       ↓
+Orbit resets into transition position
+```
+
+Do NOT use abrupt slide transitions.
+
+Everything must move continuously.
+
+---
+
+# 5. ACTIVE BRAND EXPERIENCE
+
+When a brand becomes active:
+
+The selected brand should:
+
+* move closer to the camera
+* increase in scale
+* become sharper
+* increase visual contrast
+* reveal its logo
+* reveal a short description
+* reveal category/collection information
+* show an “Explore Brand” interaction
+
+At the same time:
+
+Other brands should:
+
+* move backward
+* reduce opacity slightly
+* reduce scale
+* become secondary
+
+The active brand should feel like it is **breaking out of the orbit**.
+
+---
+
+# 6. UNIQUE “BREAK OUT OF ORBIT” EFFECT
+
+This is a key design feature.
+
+When scrolling reaches a brand:
+
+```text
+BRAND C
+   ↓
+leaves orbital path
+   ↓
+moves toward camera
+   ↓
+expands
+   ↓
+information appears
+   ↓
+umbrella rotates
+   ↓
+brand returns to orbit
+```
+
+Then the next brand takes focus.
+
+This creates a cinematic feeling similar to exploring objects in a 3D gallery.
+
+---
+
+# 7. SECTION INTRO
+
+At the beginning of the section:
+
+Background transitions into the section theme.
+
+Show:
+
+```text
+OUR BRANDS
+```
+
+Large editorial heading.
+
+Then:
+
+```text
+One umbrella.
+Multiple identities.
+```
+
+or create another premium statement based on the brand's actual positioning.
+
+Supporting copy:
+
+Keep it short.
+
+Example:
+
+```text
+Discover the brands, collections and ideas
+that shape our world of protection.
+```
+
+Text should enter before the orbit becomes fully visible.
+
+---
+
+# 8. BRAND PRESENTATION
+
+Each brand should contain configurable data:
+
+```typescript
+{
+  id,
+  name,
+  logo,
+  image,
+  shortDescription,
+  category,
+  website,
+  year,
+  tagline
+}
+```
+
+Do not hardcode the content structure.
+
+The implementation must support adding/removing brands easily.
+
+Do NOT invent claims such as:
+
+* established year
+* market position
+* awards
+* certifications
+
+unless actual project data provides them.
+
+---
+
+# 9. BRAND VISUAL STYLE
+
+Use a monochrome premium design.
+
+Primary colors:
+
+```text
+BLACK
+WHITE
+DARK GRAY
+LIGHT GRAY
+```
+
+Brand logos should retain their official appearance where necessary, but the surrounding UI should remain monochrome.
+
+Do not make every brand card look identical.
+
+Give each brand a subtle visual identity through:
+
+* imagery
+* typography
+* composition
+* texture
+* layout
+
+while maintaining the overall website language.
+
+---
+
+# 10. BRAND OBJECT DESIGN
+
+Instead of traditional cards, create **floating 3D brand plaques**.
+
+Possible structure:
+
+```text
+ ┌─────────────────────────┐
+ │  01                     │
+ │                         │
+ │       BRAND LOGO        │
+ │                         │
+ │  Premium Collection     │
+ │                         │
+ │  Explore →              │
+ └─────────────────────────┘
+```
+
+But the object should have:
+
+* perspective
+* slight thickness
+* 3D rotation
+* soft shadow
+* depth
+* hover interaction
+
+Use subtle bevel/depth effects where performance allows.
+
+---
+
+# 11. BRAND IMAGE + LOGO REVEAL
+
+When the brand becomes active:
+
+Initial state:
+
+```text
+LOGO
+```
+
+Then:
+
+```text
+LOGO
+↓
+brand image
+↓
+description
+↓
+Explore →
+```
+
+Use staggered animation.
+
+Do not reveal everything simultaneously.
+
+---
+
+# 12. UMBRELLA BEHAVIOR
+
+The umbrella should be integrated into the brand experience.
+
+During initial view:
+
+```text
+umbrella → center
+```
+
+During active brand transitions:
+
+```text
+umbrella → slight rotation
+umbrella → slight vertical movement
+umbrella → subtle scale change
+```
+
+Optional:
+
+The umbrella can rotate so its canopy visually aligns with the active brand card.
+
+Keep this effect subtle and believable.
+
+---
+
+# 13. “UNDER ONE UMBRELLA” CONCEPT
+
+Use the metaphor visually.
+
+Create a subtle circular line / halo around the umbrella.
+
+All brands should appear connected to this central ring.
+
+Possible structure:
+
+```text
+                 BRAND
+
+           ───────────────
+         /                 \
+      BRAND       ☂         BRAND
+         \                 /
+           ───────────────
+
+                 BRAND
+```
+
+The connection lines should be extremely subtle.
+
+As a brand becomes active, its connection line becomes more visible.
+
+This reinforces:
+
+**multiple brands → one umbrella ecosystem**
+
+---
+
+# 14. 3D DEPTH
+
+Use multiple depth layers.
+
+Example:
+
+```text
+Front Layer
+Brand A
+Brand D
+
+Middle Layer
+Brand B
+Brand E
+
+Back Layer
+Brand C
+Brand F
+```
+
+Use:
+
+* translateZ
+* scale
+* opacity
+* blur
+* perspective
+* rotation
+
+Do not make every brand equally prominent.
+
+---
+
+# 15. CAMERA CHOREOGRAPHY
+
+Use one persistent Three.js / React Three Fiber scene.
+
+The camera should:
+
+### Start
+
+Medium-wide framing.
+
+### Active brand
+
+Slowly push toward the selected brand.
+
+### Transition
+
+Pull back slightly.
+
+### Next brand
+
+Move toward the next brand.
+
+The camera should never move so aggressively that the user loses orientation.
+
+---
+
+# 16. ORBIT ROTATION
+
+The orbital path should rotate slowly as the user scrolls.
+
+Example:
+
+```text
+Scroll Down
+        ↓
+Orbit rotates clockwise
+
+Scroll further
+        ↓
+Orbit continues
+
+Scroll further
+        ↓
+Camera moves inward
+```
+
+The motion should be smooth and damped.
+
+Use easing instead of linear movement.
+
+---
+
+# 17. DESKTOP MOUSE INTERACTION
+
+Add subtle pointer interaction.
+
+Example:
+
+```text
+Mouse X
+→ orbit shifts slightly
+
+Mouse Y
+→ orbit tilts slightly
+
+Mouse movement
+→ umbrella responds subtly
+```
+
+Do not allow mouse movement to override the scroll timeline.
+
+The effect should feel like a physical 3D object responding to the viewer.
+
+---
+
+# 18. BRAND HOVER
+
+When the cursor is over a non-active brand:
+
+* brand slightly moves forward
+* border highlights
+* image subtly zooms
+* logo becomes more prominent
+* arrow animates
+
+Do not make hover effects flashy.
+
+---
+
+# 19. BACKGROUND
+
+Use a sophisticated black background.
+
+Avoid a completely flat black screen.
+
+Add very subtle depth:
+
+* grayscale radial light
+* soft shadow
+* large low-opacity typography
+* faint orbital lines
+* tiny grain/noise
+* very subtle grid
+
+Possible background text:
+
+```text
+BRANDS
+IDENTITY
+COLLECTION
+CRAFT
+```
+
+Use extremely low opacity.
+
+---
+
+# 20. BRAND COUNTER
+
+Add a small section navigator.
+
+Example:
+
+```text
+01 / 06
+```
+
+As the active brand changes:
+
+```text
+01 / 06
+02 / 06
+03 / 06
+...
+```
+
+Animate the number smoothly.
+
+This should help the visitor understand progress without making the UI feel like a carousel.
+
+---
+
+# 21. BRAND DESCRIPTION AREA
+
+Create a secondary editorial text area.
+
+When the active brand changes:
+
+```text
+BRAND NAME
+
+Short brand description goes here.
+
+CATEGORY
+Premium / Travel / Outdoor
+
+EXPLORE BRAND →
+```
+
+Use smooth text replacement.
+
+Possible animation:
+
+```text
+old content
+↓
+fade + slide away
+↓
+new content
+↓
+fade + slide in
+```
+
+Do not cause layout jumps.
+
+---
+
+# 22. BRAND LOGO WALL — OPTIONAL SECONDARY LAYER
+
+Add a very subtle layer of all brand names in the background.
+
+Example:
+
+```text
+BRAND A
+      BRAND B
+BRAND C
+        BRAND D
+BRAND E
+```
+
+These should be extremely faint.
+
+When a brand becomes active, its background word can become slightly more visible.
+
+This creates an editorial magazine-like feel.
+
+---
+
+# 23. MOBILE DESIGN
+
+Do NOT simply shrink the desktop orbital layout.
+
+On mobile, transform the experience into a:
+
+## 3D Vertical Brand Stack
+
+Structure:
+
+```text
+OUR BRANDS
+
+      ☂
+
+BRAND 01
+──────────────
+
+BRAND 02
+──────────────
+
+BRAND 03
+──────────────
+```
+
+Cards exist in 3D depth and move through the viewport.
+
+As the user scrolls:
+
+```text
+back
+ ↓
+middle
+ ↓
+front
+ ↓
+active
+ ↓
+back
+```
+
+The umbrella remains visible near the center/top portion of the experience.
+
+---
+
+# 24. MOBILE BRAND FOCUS
+
+On mobile, the active brand should occupy approximately:
+
+```text
+60–70% of viewport width
+```
+
+while inactive brands remain partially visible.
+
+This gives the user a visual understanding of the 3D stack.
+
+Avoid tiny unreadable brand cards.
+
+---
+
+# 25. RESPONSIVE BEHAVIOR
+
+Support:
+
+```text
+<480px
+480–767px
+768–1023px
+1024–1439px
+1440px+
+```
+
+Desktop:
+
+* wide orbital composition
+* 3D camera
+* large depth
+
+Tablet:
+
+* reduced orbit radius
+* reduced card size
+
+Mobile:
+
+* vertical orbital/stack behavior
+* reduced camera movement
+* simplified lighting
+
+---
+
+# 26. SCROLL LENGTH
+
+Use enough scroll distance to make each brand transition feel intentional.
+
+Approximately:
+
+```text
+100vh – 160vh
+```
+
+or dynamically calculate based on the number of brands.
+
+Avoid making the section excessively long.
+
+---
+
+# 27. TRANSITION INTO NEXT SECTION
+
+At the end:
+
+The active brand moves back into orbit.
+
+All brands gradually move backward.
+
+Umbrella returns to a stable position.
+
+Camera pulls out.
+
+The orbit begins moving toward the side.
+
+Then transition smoothly into:
+
+```text
+WHY CHOOSE US
+```
+
+Do not abruptly destroy the 3D scene.
+
+---
+
+# 28. PREMIUM ALTERNATIVE — BRAND PLANETS
+
+If the orbital card design looks too conventional, implement an alternative visual direction:
+
+### “BRAND PLANETS”
+
+Each brand becomes a small 3D planet/orbital object.
+
+```text
+            ◉ Brand A
+
+     ◉ Brand B          ◉ Brand C
+
+
+                 ☂
+
+
+     ◉ Brand D          ◉ Brand E
+
+            ◉ Brand F
+```
+
+Each brand could contain:
+
+* logo
+* image texture
+* subtle ring
+* brand number
+
+Scrolling causes the brand planets to orbit the umbrella.
+
+The active brand grows and becomes a large visual object.
+
+This concept should only be used if it remains elegant and premium rather than looking like a game interface.
+
+---
+
+# 29. EVEN MORE UNIQUE OPTION — UMBRELLA CANOPY SYSTEM
+
+Create a conceptual visual where the umbrella canopy itself becomes the organizing structure.
+
+The brands appear as small floating elements around the canopy ribs.
+
+Concept:
+
+```text
+                 BRAND
+                   |
+            BRAND  |  BRAND
+                \  |  /
+                 \ | /
+                  ☂
+                 /|\
+                / | \
+          BRAND   |   BRAND
+                  |
+                BRAND
+```
+
+As the umbrella rotates, the brands rotate around it.
+
+Each rib can subtly connect to one brand.
+
+When scrolling reaches a brand:
+
+* that brand detaches from the canopy
+* moves toward the viewer
+* expands
+* reveals content
+* returns to the umbrella
+
+This is a highly thematic approach because the **umbrella itself visually represents the brand ecosystem**.
+
+Use this concept when it can be implemented cleanly with the supplied GLB.
+
+---
+
+# 30. RECOMMENDED CONCEPT
+
+Prioritize this order:
+
+### First choice
+
+**3D Brand Orbit + Breakout Cards**
+
+### Second choice
+
+**Umbrella Canopy Brand System**
+
+### Third choice
+
+**3D Brand Planets**
+
+Choose whichever provides the most elegant visual result after considering the actual GLB model, available brand logos, and performance.
+
+Do NOT combine all three concepts simultaneously.
+
+---
+
+# 31. PERFORMANCE
+
+Use:
+
+* one persistent Three.js scene
+* one umbrella GLB
+* reusable brand objects
+* compressed images
+* lazy-loaded brand imagery
+* capped device pixel ratio
+* adaptive quality
+* minimal post-processing
+* no unnecessary React state updates per animation frame
+
+Do not recreate the 3D scene on each scroll section.
+
+---
+
+# 32. ACCESSIBILITY
+
+Support:
+
+```css
+@media (prefers-reduced-motion: reduce)
+```
+
+When enabled:
+
+* disable orbital rotation
+* remove aggressive camera movement
+* remove intense parallax
+* keep brands readable
+* preserve all links and information
+
+Every brand must be accessible via keyboard.
+
+---
+
+# 33. DATA-DRIVEN STRUCTURE
+
+Create a reusable structure such as:
+
+```typescript
+const brands = [
+  {
+    id: 1,
+    name: "Brand Name",
+    logo: "/brands/brand-1.svg",
+    image: "/brands/brand-1.webp",
+    description: "Short description...",
+    category: "Premium Collection",
+    link: "/brands/brand-name"
+  }
+]
+```
+
+The visual positions should be generated dynamically.
+
+Do not manually position every brand with duplicated markup.
+
+---
+
+# 34. FINAL VISUAL EXPERIENCE
+
+The section should communicate:
+
+```text
+ONE COMPANY
+      ↓
+ONE UMBRELLA
+      ↓
+MULTIPLE BRANDS
+      ↓
+ONE CONNECTED ECOSYSTEM
+```
+
+The user should visually understand this relationship without needing a large amount of text.
+
+---
+
+# 35. FINAL QUALITY TARGET
+
+The final section should feel like:
+
+**“I am entering a 3D universe of umbrella brands.”**
+
+It should be:
+
+* cinematic
+* premium
+* minimal
+* sophisticated
+* interactive
+* responsive
+* fast
+* visually memorable
+
+Most importantly:
+
+**Do not create a normal Our Brands section with a 3D umbrella placed behind it.**
+
+Build the entire section around the idea that the **umbrella is the central object and every brand exists within its orbit.**

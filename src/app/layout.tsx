@@ -29,7 +29,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#f3f3f3] text-zinc-900 selection:bg-[#ed2690] selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#050505] text-zinc-100 selection:bg-[#ed2690] selection:text-white">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

@@ -35,8 +35,8 @@ export default function WhoWeAreSection() {
       if (contentRef.current) {
         gsap.from(contentRef.current.children, {
           scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 80%",
+            trigger: section,
+            start: "top 85%",
             toggleActions: "play none none none",
             once: true,
           },
