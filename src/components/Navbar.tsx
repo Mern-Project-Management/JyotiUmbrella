@@ -2,11 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Sparkles, ChevronRight, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { Sparkles, ChevronRight, Menu, X, ChevronDown } from "lucide-react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
+  const [blogsDropdownOpen, setBlogsDropdownOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,41 +56,80 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-wide uppercase text-zinc-800">
           <a
-            href="#who-we-are"
+            href="/#who-we-are"
             className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
           >
             Who We Are
           </a>
-          <a
-            href="#product-categories"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
+          
+          {/* Products Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setProductsDropdownOpen(true)}
+            onMouseLeave={() => setProductsDropdownOpen(false)}
           >
-            Categories
-          </a>
+            <button className="flex items-center gap-1 hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all">
+              Products
+              <ChevronDown className="w-3.5 h-3.5" />
+            </button>
+            {productsDropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-56 bg-white border border-zinc-200 rounded-xl shadow-xl z-50 overflow-hidden">
+                <Link
+                  href="/products"
+                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors border-b border-zinc-100"
+                >
+                  All Categories
+                </Link>
+                <Link
+                  href="/#product-categories"
+                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors"
+                >
+                  3D Showcase
+                </Link>
+              </div>
+            )}
+          </div>
+
           <a
-            href="#our-brands"
+            href="/#our-brands"
             className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
           >
             Brands
           </a>
           <a
-            href="#why-choose-us"
+            href="/#why-choose-us"
             className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
           >
             Why Us
           </a>
-          <a
-            href="#feature-products"
-            className="hover:text-[#ed2690] transition-colors"
+          
+          {/* Blogs Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setBlogsDropdownOpen(true)}
+            onMouseLeave={() => setBlogsDropdownOpen(false)}
           >
-            3D Studio
-          </a>
-          <a
-            href="#blogs"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
-          >
-            Journal
-          </a>
+            <button className="flex items-center gap-1 hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all">
+              Journal
+              <ChevronDown className="w-3.5 h-3.5" />
+            </button>
+            {blogsDropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-56 bg-white border border-zinc-200 rounded-xl shadow-xl z-50 overflow-hidden">
+                <Link
+                  href="/blogs"
+                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors border-b border-zinc-100"
+                >
+                  All Articles
+                </Link>
+                <Link
+                  href="/#blogs"
+                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors"
+                >
+                  Featured Stories
+                </Link>
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* CTA Button */}
@@ -118,53 +160,74 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-zinc-200 px-6 py-6 space-y-4 text-center shadow-lg text-zinc-900">
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-zinc-200 px-6 py-6 space-y-3 text-left shadow-lg text-zinc-900">
           <a
-            href="#who-we-are"
+            href="/#who-we-are"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-zinc-700 hover:text-black py-2 font-medium"
           >
             Who We Are
           </a>
+          
+          <div className="border-t border-zinc-200 pt-2">
+            <div className="text-xs uppercase tracking-wider text-zinc-500 font-bold mb-2 px-2">
+              Products
+            </div>
+            <Link
+              href="/products"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+            >
+              All Categories
+            </Link>
+            <a
+              href="/#product-categories"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+            >
+              3D Showcase
+            </a>
+          </div>
+
           <a
-            href="#product-categories"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
-          >
-            Product Categories
-          </a>
-          <a
-            href="#our-brands"
+            href="/#our-brands"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-zinc-700 hover:text-black py-2 font-medium"
           >
             Our Brands
           </a>
           <a
-            href="#why-choose-us"
+            href="/#why-choose-us"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-zinc-700 hover:text-black py-2 font-medium"
           >
             Why Choose Us
           </a>
-          <a
-            href="#feature-products"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-[#ed2690] py-2 font-medium"
-          >
-            3D Feature Products
-          </a>
-          <a
-            href="#blogs"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
-          >
-            Storm Journal
-          </a>
+          
+          <div className="border-t border-zinc-200 pt-2">
+            <div className="text-xs uppercase tracking-wider text-zinc-500 font-bold mb-2 px-2">
+              Journal
+            </div>
+            <Link
+              href="/blogs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+            >
+              All Articles
+            </Link>
+            <a
+              href="/#blogs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+            >
+              Featured Stories
+            </a>
+          </div>
+
           <a
             href="#cta"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-900 font-bold py-2"
+            className="block text-zinc-900 font-bold py-3 mt-4 bg-zinc-100 rounded-lg text-center"
           >
             Inquire / Catalog
           </a>

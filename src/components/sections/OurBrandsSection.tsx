@@ -178,7 +178,7 @@ function OrbitingUmbrella() {
           />
         ))}
         {/* Handle shaft */}
-        <line x1={0} y1={0} x2={0} y2={22} stroke="#111" strokeWidth="1.4" strokeLinecap="round" />
+        <line x1={0} y1={0} x2={10} y2={22} stroke="#111" strokeWidth="1.4" strokeLinecap="round" />
         {/* Handle hook */}
         <path
           d="M0,22 Q4,28 0,32"
@@ -291,7 +291,7 @@ export default function OurBrandsSection() {
       ref={sectionRef}
       id="our-brands"
       className="relative w-full bg-[#040404]"
-      style={{ height: "180vh" }}
+      style={{ minHeight: "100vh" }}
     >
       {/* ── PINNED VIEWPORT ──────────────────────────────────────────────────── */}
       <div
@@ -353,7 +353,7 @@ export default function OurBrandsSection() {
         >
           {/* Main orbit ellipse centered at 68% (136/200) */}
           <ellipse
-            cx="136" cy="50"
+            cx="126" cy="70"
             rx="54" ry="19"
             fill="none"
             stroke="rgba(255,255,255,0.065)"
@@ -362,7 +362,7 @@ export default function OurBrandsSection() {
           />
           {/* Inner accent halo */}
           <ellipse
-            cx="136" cy="50"
+            cx="126" cy="70"
             rx="14" ry="5"
             fill="none"
             stroke="rgba(255,255,255,0.038)"
@@ -412,7 +412,7 @@ export default function OurBrandsSection() {
         <div
           id="brand-orbit-center"
           className="absolute pointer-events-none"
-          style={{ top: "50%", left: "68%", zIndex: 20 }}
+          style={{ top: "50%", left: "65%", zIndex: 20 }}
           aria-label="Brand orbit"
         >
           {BRANDS.map((brand, i) => (
@@ -474,19 +474,6 @@ export default function OurBrandsSection() {
               aria-selected={brand === activeBrand}
             />
           ))}
-        </div>
-
-        {/* ── "UNDER ONE UMBRELLA" TAGLINE (center-bottom: 25px from bottom) ── */}
-        <div
-          className="absolute z-30 hidden lg:block"
-          style={{ bottom: "25px", left: "50%", transform: "translateX(-50%)" }}
-        >
-          <p
-            className="text-[8px] font-mono uppercase tracking-[0.42em] whitespace-nowrap"
-            style={{ color: "rgba(255,255,255,0.14)" }}
-          >
-            Under one umbrella
-          </p>
         </div>
 
       </div>

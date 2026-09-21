@@ -271,7 +271,7 @@ export default function ProductCategoriesSection() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -471,12 +471,12 @@ export default function ProductCategoriesSection() {
     window.addEventListener("resize", handleResize);
 
     // Continuous Animation Loop (Floating, Breathing, Subtle Ambient Parallax)
-    const clock = new THREE.Clock();
+    let startTime = Date.now();
     const renderLoop = () => {
       if (isDisposed) return;
       animId = requestAnimationFrame(renderLoop);
 
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (Date.now() - startTime) * 0.001; // Convert to seconds
       const state = threeStateRef.current;
 
       // Micro-animation: Gentle floating breathing wave

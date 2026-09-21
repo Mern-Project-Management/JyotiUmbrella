@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "slug": "cleaning-tips-for-home",
+    "title": "Cleaning Tips for Home",
+    "excerpt": "Discover effective cleaning tips for every room in your house.",
+    "date": "2026-09-01",
+    "image": "https://demo.hyginelab.in/images/blog1.jpg",
+    "content": "<p>Full blog content goes here...</p>"
+  },
+  {
+    "id": 2,
+    "slug": "how-to-choose-the-right-umbrella",
+    "title": "How to Choose the Right Umbrella",
+    "excerpt": "A guide to selecting the perfect umbrella for any weather.",
+    "date": "2026-08-20",
+    "image": "https://demo.hyginelab.in/images/blog2.jpg",
+    "content": "<p>Full blog content goes here...</p>"
+  }
+]

@@ -15,7 +15,22 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "logo.clearbit.com",
       },
+      {
+        protocol: "https",
+        hostname: "eseriesumbrella.com",
+      },
+      {
+        protocol: "https",
+        hostname: "demo.hyginelab.in",
+      },
     ],
+  },
+  // Optimize build performance and memory usage
+  experimental: {
+    // @ts-ignore - turbo config not in types yet
+    turbo: {
+      memoryLimit: 4096, // Set memory limit to 4GB
+    },
   },
 };
 

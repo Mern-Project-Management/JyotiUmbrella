@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { clone as cloneModel } from "three/examples/jsm/utils/SkeletonUtils.js";
 
 export default function PersistentUmbrellaCanvas() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -32,7 +31,6 @@ export default function PersistentUmbrellaCanvas() {
   });
 
   const mouseOffsetRef = useRef({ x: 0, y: 0 });
-  const [isLoaded, setIsLoaded] = useState(false);
 
   // Animation scrub refs for opening/closing the umbrella during scroll
   const centerMixerRef = useRef<THREE.AnimationMixer | null>(null);
@@ -71,7 +69,7 @@ export default function PersistentUmbrellaCanvas() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     // 2. Scene & Groups for single persistent umbrella
@@ -227,8 +225,6 @@ export default function PersistentUmbrellaCanvas() {
             centerActionRef.current = centerAction;
           }
         }
-
-        setIsLoaded(true);
       },
       undefined,
       (err) => {
@@ -307,10 +303,10 @@ export default function PersistentUmbrellaCanvas() {
       const orbitEl = document.getElementById("brand-orbit-center");
       const orbitPos = getDockWorldPos(orbitEl);
       const defaultBrandsX = 0.52 * xFactor;
-      const defaultBrandsY = 0.24;
+      const defaultBrandsY = 0.0; // Changed from 0.24 to center vertically
       const brandsWorldX = orbitPos ? orbitPos.x : defaultBrandsX;
-      // Position umbrella 20% higher so the bottom part of the handle rests in the center circle
-      const brandsWorldY = orbitPos ? orbitPos.y + 0.24 : defaultBrandsY;
+      // Position umbrella 5% higher (negative Y moves up) to match requirement
+      const brandsWorldY = orbitPos ? orbitPos.y + 0.15 : defaultBrandsY;
 
       // A. In Who We Are (catRect.top > 0 means Categories section hasn't reached top yet)
       if (catRect && catRect.top > 0) {
@@ -353,29 +349,46 @@ export default function PersistentUmbrellaCanvas() {
         targetTransformRef.current.scale = lerp(0.86, 0.92, p);
         targetTransformRef.current.opacity = p;
       }
-      // D. Inside Our Brands: Fixed at the exact orbit center
-      else if (brandsRect && brandsRect.top <= 0 && (!whyRect || whyRect.top > windowH)) {
+      // D. Inside Our Brands: Completely fixed at orbit center - no movement at all
+      else if (brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0) {
         targetCanopyColorRef.current.set("#ca8a04"); // Premium category yellow
+        // Lock position completely - no interpolation, no updates during scroll
         targetTransformRef.current.x = brandsWorldX;
         targetTransformRef.current.y = brandsWorldY;
         targetTransformRef.current.z = 0.0;
         targetTransformRef.current.rx = 0.15;
-        targetTransformRef.current.ry = 1.2;
+        targetTransformRef.current.ry = 1.2; // This will be overridden in render loop for continuous rotation
         targetTransformRef.current.rz = 0.0;
         targetTransformRef.current.scale = 0.92;
         targetTransformRef.current.opacity = 1.0;
       }
-      // E. Past Our Brands (Why Choose Us and subsequent sections):
-      // Stays fixed at brands position but hidden — no movement to other sections!
-      else {
-        targetCanopyColorRef.current.set("#ca8a04");
-        targetTransformRef.current.x = brandsWorldX;
-        targetTransformRef.current.y = brandsWorldY;
+      // E. Transitioning to Why Choose Us (umbrella moves to left side)
+      else if (whyRect && whyRect.top > 0 && whyRect.top <= windowH) {
+        targetCanopyColorRef.current.set("#141416"); // Black for Why Choose Us
+        const p = Math.max(0, Math.min(1, (windowH - whyRect.top) / windowH));
+        targetTransformRef.current.x = lerp(brandsWorldX, -0.6 * xFactor, p);
+        targetTransformRef.current.y = lerp(brandsWorldY, -0.05, p);
         targetTransformRef.current.z = 0.0;
-        targetTransformRef.current.rx = 0.15;
-        targetTransformRef.current.ry = 1.2;
-        targetTransformRef.current.rz = 0.0;
-        targetTransformRef.current.scale = 0.92;
+        targetTransformRef.current.rx = lerp(0.15, 0.28, p);
+        targetTransformRef.current.ry = lerp(1.2, 3.1, p);
+        targetTransformRef.current.rz = lerp(0.0, -0.12, p);
+        targetTransformRef.current.scale = lerp(0.92, 0.95, p);
+        targetTransformRef.current.opacity = 1.0;
+      }
+      // F. Inside Why Choose Us and beyond
+      else if (whyRect && whyRect.top <= 0) {
+        targetCanopyColorRef.current.set("#141416");
+        targetTransformRef.current.x = -0.6 * xFactor;
+        targetTransformRef.current.y = -0.05;
+        targetTransformRef.current.z = 0.0;
+        targetTransformRef.current.rx = 0.28;
+        targetTransformRef.current.ry = 3.1;
+        targetTransformRef.current.rz = -0.12;
+        targetTransformRef.current.scale = 0.95;
+        targetTransformRef.current.opacity = 1.0;
+      }
+      // G. Fallback
+      else {
         targetTransformRef.current.opacity = 0.0;
       }
 
@@ -436,11 +449,13 @@ export default function PersistentUmbrellaCanvas() {
     // 10. Smooth Render Loop
     let animId: number;
     let autoSpin = 0;
+    let startTime = Date.now();
 
     const render = () => {
       if (isDisposed) return;
       animId = requestAnimationFrame(render);
 
+      const elapsed = (Date.now() - startTime) * 0.001; // time in seconds
       autoSpin += 0.0008; // very gentle ambient drift, no fast spinning
 
       const target = targetTransformRef.current;
@@ -486,17 +501,62 @@ export default function PersistentUmbrellaCanvas() {
 
       if (groupCenter) {
         groupCenter.visible = cur.opacity > 0.01;
-        groupCenter.position.set(
-          cur.x + mouseOffsetRef.current.x,
-          cur.y + mouseOffsetRef.current.y,
-          cur.z
-        );
-        groupCenter.rotation.set(
-          cur.rx - mouseOffsetRef.current.y * 0.15,
-          cur.ry + mouseOffsetRef.current.x * 0.25,
-          cur.rz
-        );
-        groupCenter.scale.setScalar(cur.scale);
+        
+        // Check which section we're in
+        const whoWeAreEl = document.getElementById("who-we-are");
+        const brandsEl = document.getElementById("our-brands");
+        const whoRect = whoWeAreEl ? whoWeAreEl.getBoundingClientRect() : null;
+        const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
+        
+        const isInWhoWeAre = whoRect && whoRect.top < window.innerHeight && whoRect.bottom > 0;
+        const isInBrands = brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0;
+        
+        // In Who We Are: rotate continuously but follow interpolated position
+        if (isInWhoWeAre) {
+          groupCenter.position.set(
+            cur.x + mouseOffsetRef.current.x,
+            cur.y + mouseOffsetRef.current.y,
+            cur.z
+          );
+          groupCenter.rotation.set(
+            cur.rx - mouseOffsetRef.current.y * 0.15,
+            elapsed * 0.25, // Continuous Y-axis rotation
+            cur.rz
+          );
+          groupCenter.scale.setScalar(cur.scale);
+        }
+        // In Our Brands: completely fix position (no mouse parallax, no interpolation, no movement)
+        else if (isInBrands) {
+          // Completely locked position - using the orbit center position directly
+          const xFactor = window.innerWidth < 768 ? 0.0 : 1.0;
+          const orbitEl = document.getElementById("brand-orbit-center");
+          const orbitPos = getDockWorldPos(orbitEl);
+          const fixedX = orbitPos ? orbitPos.x : 0.52 * xFactor;
+          // Position 5% higher than orbit center for upper sticky placement
+          const fixedY = orbitPos ? orbitPos.y + 0.15 : 0.0;
+          
+          groupCenter.position.set(fixedX, fixedY, 0.0);
+          groupCenter.rotation.set(
+            0.15, // Fixed tilt
+            elapsed * 0.3, // Continuous 360° Y-axis rotation like the sun
+            0
+          );
+          groupCenter.scale.setScalar(0.92);
+        }
+        // Other sections: use smooth interpolation with mouse parallax
+        else {
+          groupCenter.position.set(
+            cur.x + mouseOffsetRef.current.x,
+            cur.y + mouseOffsetRef.current.y,
+            cur.z
+          );
+          groupCenter.rotation.set(
+            cur.rx - mouseOffsetRef.current.y * 0.15,
+            cur.ry + mouseOffsetRef.current.x * 0.25,
+            cur.rz
+          );
+          groupCenter.scale.setScalar(cur.scale);
+        }
       }
 
       // Self-healing render: if morphTargetInfluences is undefined on any mesh,
