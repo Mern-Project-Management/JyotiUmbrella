@@ -78,7 +78,7 @@ export default function WhoWeAreSection() {
               Crafting Shelter. Defining Style.
             </div>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight text-white leading-[1.05] mb-8 whitespace-nowrap">
+            <h2 className="main-title text-white mb-8 whitespace-nowrap">
               Who We <strong className="font-bold">Are.</strong>
             </h2>
 

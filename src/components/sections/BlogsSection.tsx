@@ -107,7 +107,7 @@ export default function BlogsSection() {
             Stories, Guides &amp; Inspiration
           </div>
 
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-black leading-[1.04] mb-6">
+          <h2 className="main-title text-black mb-6">
             From the World of <strong className="font-bold">Umbrellas.</strong>
           </h2>
 

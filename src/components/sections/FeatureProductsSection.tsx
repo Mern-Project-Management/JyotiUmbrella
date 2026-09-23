@@ -117,7 +117,7 @@ export default function FeatureProductsSection() {
             Made to Stand Out
           </div>
 
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-white leading-[1.04] mb-6">
+          <h2 className="main-title text-white mb-6">
             Featured <strong className="font-bold">Products.</strong>
           </h2>
 

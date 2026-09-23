@@ -362,30 +362,15 @@ export default function PersistentUmbrellaCanvas() {
         targetTransformRef.current.scale = 0.92;
         targetTransformRef.current.opacity = 1.0;
       }
-      // E. Transitioning to Why Choose Us (umbrella moves to left side)
+      // E. Transitioning to Why Choose Us — hide 3D umbrella (full-screen video section)
       else if (whyRect && whyRect.top > 0 && whyRect.top <= windowH) {
-        targetCanopyColorRef.current.set("#141416"); // Black for Why Choose Us
-        const p = Math.max(0, Math.min(1, (windowH - whyRect.top) / windowH));
-        targetTransformRef.current.x = lerp(brandsWorldX, -0.6 * xFactor, p);
-        targetTransformRef.current.y = lerp(brandsWorldY, -0.05, p);
-        targetTransformRef.current.z = 0.0;
-        targetTransformRef.current.rx = lerp(0.15, 0.28, p);
-        targetTransformRef.current.ry = lerp(1.2, 3.1, p);
-        targetTransformRef.current.rz = lerp(0.0, -0.12, p);
-        targetTransformRef.current.scale = lerp(0.92, 0.95, p);
-        targetTransformRef.current.opacity = 1.0;
+        // Fade out as the Why Choose Us section approaches (video takes over full screen)
+        const p = Math.max(0, Math.min(1, (windowH - whyRect.top) / (windowH * 0.4)));
+        targetTransformRef.current.opacity = 1.0 - p;
       }
-      // F. Inside Why Choose Us and beyond
+      // F. Inside Why Choose Us and beyond — 3D umbrella fully hidden
       else if (whyRect && whyRect.top <= 0) {
-        targetCanopyColorRef.current.set("#141416");
-        targetTransformRef.current.x = -0.6 * xFactor;
-        targetTransformRef.current.y = -0.05;
-        targetTransformRef.current.z = 0.0;
-        targetTransformRef.current.rx = 0.28;
-        targetTransformRef.current.ry = 3.1;
-        targetTransformRef.current.rz = -0.12;
-        targetTransformRef.current.scale = 0.95;
-        targetTransformRef.current.opacity = 1.0;
+        targetTransformRef.current.opacity = 0.0;
       }
       // G. Fallback
       else {

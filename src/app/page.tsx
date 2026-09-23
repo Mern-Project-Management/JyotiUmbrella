@@ -7,6 +7,7 @@ import WhoWeAreSection from "@/components/sections/WhoWeAreSection";
 import ProductCategoriesSection from "@/components/sections/ProductCategoriesSection";
 import OurBrandsSection from "@/components/sections/OurBrandsSection";
 import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
+import WhyChooseUs2 from "@/components/sections/WhyChooseUs2";
 import FeatureProductsSection from "@/components/sections/FeatureProductsSection";
 import TestimonialSection from "@/components/sections/TestimonialSection";
 import CtaNewSection from "@/components/sections/CtaNewSection";
@@ -40,8 +41,11 @@ export default function Home() {
       {/* 4. Section 3: Our Brands (White / Light Module · Umbrella Center Orbit) */}
       <OurBrandsSection />
 
-      {/* 5. Section 4: Why Choose Us (Black / Dark Module · Umbrella Right) */}
-      <WhyChooseUsSection />
+      {/* 5. Section 4: Why Choose Us — scroll video */}
+      {/* <WhyChooseUsSection /> */}
+
+      {/* 5b. Why Choose Us 2 — marquee cards */}
+      <WhyChooseUs2 />
 
       {/* 6. Section 5: Feature Products (White / Light Module · Umbrella Left + Push-in) */}
       <FeatureProductsSection />

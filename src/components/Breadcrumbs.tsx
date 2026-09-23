@@ -10,9 +10,50 @@ interface BreadcrumbItem {
 
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
+  variant?: "default" | "light";
 }
 
-export default function Breadcrumbs({ items }: BreadcrumbsProps) {
+export default function Breadcrumbs({ items, variant = "default" }: BreadcrumbsProps) {
+  // Prevent duplicate 'Home' if first item is already 'Home'
+  const displayItems = items.filter(
+    (item, idx) => !(idx === 0 && item.label.trim().toLowerCase() === "home")
+  );
+
+  if (variant === "light") {
+    return (
+      <nav aria-label="Breadcrumb">
+        <ol className="flex items-center flex-wrap gap-2 text-sm">
+          <li>
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-[#ec2991]/60 hover:text-white transition-colors"
+            >
+              <Home className="w-4 h-4" />
+              <span className="font-medium">Home</span>
+            </Link>
+          </li>
+          {displayItems.map((item, index) => (
+            <li key={index} className="flex items-center gap-2">
+              <ChevronRight className="w-4 h-4 text-[#ec2991]/60" />
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="text-[#ec2991]/60 hover:text-white transition-colors font-medium"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <span className="text-[#ec2991] font-medium">
+                  {item.label}
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    );
+  }
+
   return (
     <nav
       aria-label="Breadcrumb"

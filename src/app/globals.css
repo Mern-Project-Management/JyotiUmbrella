@@ -4,6 +4,31 @@
   --background: #f3f3f3;
   --foreground: #09090b;
   --accent: #ed2690;
+
+  /* Main Title Typography System - Signature 'Who We Are' Format */
+  --font-main-title: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --main-title-size: clamp(2.25rem, 5vw + 0.25rem, 4.5rem);
+  --main-title-line-height: 1.05;
+  --main-title-letter-spacing: -0.035em;
+}
+
+/* Standardized Main Title Class for All Pages */
+.main-title,
+.main-title-typography {
+  font-family: var(--font-main-title);
+  font-size: var(--main-title-size);
+  line-height: var(--main-title-line-height);
+  letter-spacing: var(--main-title-letter-spacing);
+  font-weight: 300;
+}
+
+.main-title strong,
+.main-title b,
+.main-title .title-bold,
+.main-title-typography strong,
+.main-title-typography b,
+.main-title-typography .title-bold {
+  font-weight: 800;
 }
 
 body {
@@ -235,3 +260,23 @@ body {
   animation: border-fill-seq-i 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* ── WhyChooseUs2 vertical marquee animations ─────────────────────────────── */
+@keyframes marquee-up {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-33.333%); }
+}
+@keyframes marquee-down {
+  0%   { transform: translateY(-33.333%); }
+  100% { transform: translateY(0); }
+}
+
+.marquee-up {
+  animation: marquee-up 23.03s linear infinite; /* 2% faster: 23.5 * 0.98 = 23.03s */
+}
+.marquee-down {
+  animation: marquee-down 26.85s linear infinite; /* 2% faster: 27.4 * 0.98 = 26.85s */
+}
+.marquee-up:hover,
+.marquee-down:hover {
+  animation-play-state: paused;
+}

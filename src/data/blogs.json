@@ -2,19 +2,56 @@
   {
     "id": 1,
     "slug": "cleaning-tips-for-home",
-    "title": "Cleaning Tips for Home",
-    "excerpt": "Discover effective cleaning tips for every room in your house.",
+    "title": "Cleaning Tips & Umbrella Care for Home",
+    "category": "Maintenance",
+    "readTime": "5 min read",
+    "excerpt": "Discover effective maintenance rituals and cleaning tips to preserve canopy water-repellency and extend the life of your umbrellas.",
     "date": "2026-09-01",
-    "image": "https://demo.hyginelab.in/images/blog1.jpg",
-    "content": "<p>Full blog content goes here...</p>"
+    "image": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=1200&auto=format&fit=crop",
+    "content": "<p>Discover effective maintenance rituals and cleaning tips to preserve canopy water-repellency and extend the life of your umbrellas.</p>"
   },
   {
     "id": 2,
     "slug": "how-to-choose-the-right-umbrella",
-    "title": "How to Choose the Right Umbrella",
-    "excerpt": "A guide to selecting the perfect umbrella for any weather.",
+    "title": "How to Choose the Right Umbrella for Every Season",
+    "category": "Buying Guide",
+    "readTime": "6 min read",
+    "excerpt": "From wind tunnel ratings to canopy diameter and frame mechanics, here is how to pick the ideal weather protection companion.",
     "date": "2026-08-20",
-    "image": "https://demo.hyginelab.in/images/blog2.jpg",
-    "content": "<p>Full blog content goes here...</p>"
+    "image": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop",
+    "content": "<p>From wind tunnel ratings to canopy diameter and frame mechanics, here is how to pick the ideal weather protection companion.</p>"
+  },
+  {
+    "id": 3,
+    "slug": "umbrella-fashion-trends",
+    "title": "Umbrella Fashion Trends: Elegance Meets Utility",
+    "category": "Style & Design",
+    "readTime": "4 min read",
+    "excerpt": "Explore contemporary aesthetics, vibrant color palettes, and runway-inspired silhouettes that redefine modern rainwear styling.",
+    "date": "2026-09-15",
+    "image": "https://images.unsplash.com/photo-1535911062114-764574491173?q=80&w=1200&auto=format&fit=crop",
+    "content": "<p>Explore contemporary aesthetics, vibrant color palettes, and runway-inspired silhouettes that redefine modern rainwear styling.</p>"
+  },
+  {
+    "id": 4,
+    "slug": "protecting-your-umbrella",
+    "title": "Protecting Your Umbrella Investment & Wind Durability",
+    "category": "Durability",
+    "readTime": "5 min read",
+    "excerpt": "Learn essential tips on proper tension release, rust prevention, and fiberglass rib preservation against stormy squalls.",
+    "date": "2026-09-10",
+    "image": "https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=1200&auto=format&fit=crop",
+    "content": "<p>Learn essential tips on proper tension release, rust prevention, and fiberglass rib preservation against stormy squalls.</p>"
+  },
+  {
+    "id": 5,
+    "slug": "rainy-day-essentials",
+    "title": "Monsoon & Rainy Day Essentials for Urban Commuters",
+    "category": "Lifestyle",
+    "readTime": "4 min read",
+    "excerpt": "Discover must-have commute accessories and practical strategies for staying impeccably dry and comfortable during wet weather.",
+    "date": "2026-09-05",
+    "image": "https://images.unsplash.com/photo-1521133573892-e44906baee46?q=80&w=1200&auto=format&fit=crop",
+    "content": "<p>Discover must-have commute accessories and practical strategies for staying impeccably dry and comfortable during wet weather.</p>"
   }
 ]

@@ -34,7 +34,7 @@ export default function CategoryDetailPage({
     <>
       <Navbar />
       
-      <main className="min-h-screen bg-white pt-20">
+      <main className="min-h-screen bg-white pt-24 md:pt-28">
         {/* Breadcrumbs */}
         <Breadcrumbs
           items={[
@@ -201,100 +201,5 @@ export default function CategoryDetailPage({
 
       <FooterNew />
     </>
-  );
-}
-
-
-      {/* Products Grid */}
-      <section className="py-20 px-6 md:px-12 bg-zinc-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 mb-4">
-              Explore Our Collection
-            </h2>
-            <p className="text-zinc-600 max-w-2xl mx-auto">
-              Each product is meticulously engineered with premium materials and
-              tested to exceed industry standards.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {mockProducts.map((product) => (
-              <div
-                key={product.id}
-                className="group bg-white rounded-xl overflow-hidden border border-zinc-200 hover:border-[#ed2690] hover:shadow-xl transition-all duration-300"
-              >
-                <div
-                  className="h-48 relative overflow-hidden"
-                  style={{
-                    background: `linear-gradient(135deg, ${category.theme.color}33 0%, ${category.theme.color}11 100%)`,
-                  }}
-                >
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Sparkles className="w-16 h-16 text-zinc-300 group-hover:text-[#ed2690] transition-colors" />
-                  </div>
-                </div>
-
-                <div className="p-4">
-                  <h3 className="font-bold text-zinc-900 mb-2 group-hover:text-[#ed2690] transition-colors">
-                    {product.name}
-                  </h3>
-                  <p className="text-2xl font-black text-[#ed2690] mb-3">
-                    ${product.price}
-                  </p>
-
-                  <div className="space-y-1 mb-4">
-                    {product.features.map((feature, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-2 text-xs text-zinc-600"
-                      >
-                        <Shield className="w-3 h-3 text-zinc-400 mt-0.5 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <button className="w-full py-2.5 rounded-lg bg-zinc-900 text-white text-sm font-semibold hover:bg-[#ed2690] transition-all">
-                    View Details
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Related Categories */}
-      <section className="py-20 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-zinc-900 mb-8">
-            You May Also Like
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRODUCT_CATEGORIES.filter((cat) => cat.id !== category.id)
-              .slice(0, 3)
-              .map((cat) => (
-                <Link
-                  href={`/products/${cat.slug}`}
-                  key={cat.id}
-                  className="group bg-white rounded-xl p-6 border border-zinc-200 hover:border-[#ed2690] hover:shadow-lg transition-all"
-                >
-                  <div
-                    className="w-12 h-12 rounded-lg mb-4 flex items-center justify-center text-white font-bold"
-                    style={{ backgroundColor: cat.theme.color }}
-                  >
-                    {cat.id}
-                  </div>
-                  <h3 className="text-xl font-bold text-zinc-900 mb-2 group-hover:text-[#ed2690] transition-colors">
-                    {cat.name}
-                  </h3>
-                  <p className="text-sm text-zinc-600">{cat.headline}</p>
-                </Link>
-              ))}
-          </div>
-        </div>
-      </section>
-    </main>
   );
 }
