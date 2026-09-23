@@ -50,7 +50,7 @@ export default function Navbar() {
       <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Brand Logo - Increased size with zero py */}
         <a
-          href="#"
+          href="/"
           className="flex items-center py-0 group transition-transform duration-300 hover:opacity-90 active:scale-95"
           aria-label="Jyoti Umbrellas Home"
         >

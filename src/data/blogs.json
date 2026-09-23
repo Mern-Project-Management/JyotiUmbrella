@@ -2,7 +2,7 @@
   {
     "id": 1,
     "slug": "cleaning-tips-for-home",
-    "title": "Cleaning Tips & Umbrella Care for Home",
+    "title": "Cleaning Tips for Home",
     "category": "Maintenance",
     "readTime": "5 min read",
     "excerpt": "Discover effective maintenance rituals and cleaning tips to preserve canopy water-repellency and extend the life of your umbrellas.",
@@ -13,7 +13,7 @@
   {
     "id": 2,
     "slug": "how-to-choose-the-right-umbrella",
-    "title": "How to Choose the Right Umbrella for Every Season",
+    "title": "How to Choose the Right Umbrella",
     "category": "Buying Guide",
     "readTime": "6 min read",
     "excerpt": "From wind tunnel ratings to canopy diameter and frame mechanics, here is how to pick the ideal weather protection companion.",
@@ -24,7 +24,7 @@
   {
     "id": 3,
     "slug": "umbrella-fashion-trends",
-    "title": "Umbrella Fashion Trends: Elegance Meets Utility",
+    "title": "Umbrella Fashion Trends",
     "category": "Style & Design",
     "readTime": "4 min read",
     "excerpt": "Explore contemporary aesthetics, vibrant color palettes, and runway-inspired silhouettes that redefine modern rainwear styling.",
@@ -35,7 +35,7 @@
   {
     "id": 4,
     "slug": "protecting-your-umbrella",
-    "title": "Protecting Your Umbrella Investment & Wind Durability",
+    "title": "Protecting Your Umbrella",
     "category": "Durability",
     "readTime": "5 min read",
     "excerpt": "Learn essential tips on proper tension release, rust prevention, and fiberglass rib preservation against stormy squalls.",
@@ -46,8 +46,8 @@
   {
     "id": 5,
     "slug": "rainy-day-essentials",
-    "title": "Monsoon & Rainy Day Essentials for Urban Commuters",
-    "category": "Lifestyle",
+    "title": "Rainy Day Essentials",
+      "category": "Lifestyle",
     "readTime": "4 min read",
     "excerpt": "Discover must-have commute accessories and practical strategies for staying impeccably dry and comfortable during wet weather.",
     "date": "2026-09-05",

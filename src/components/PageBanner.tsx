@@ -7,6 +7,7 @@ interface PageBannerProps {
   description: string;
   breadcrumbItems: Array<{ label: string; href?: string }>;
   icon?: React.ReactNode;
+  highlightText?: string;
 }
 
 export default function PageBanner({
@@ -15,16 +16,20 @@ export default function PageBanner({
   description,
   breadcrumbItems,
   icon,
+  highlightText,
 }: PageBannerProps) {
+  const trimmed = title.trim();
+  const lastSpace = trimmed.lastIndexOf(" ");
+
   return (
-    <div className="relative w-full min-h-[520px] md:min-h-[560px] lg:min-h-[580px] overflow-hidden mb-12 flex flex-col justify-center pt-28 sm:pt-32 md:pt-36 pb-14">
+    <div className="relative w-full min-h-[480px] md:min-h-[380px] lg:min-h-[460px] overflow-hidden mb-12 flex flex-col justify-center pt-28 sm:pt-32 md:pt-28 lg:pt-30 pb-10 md:pb-12">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
           src="/banner.png"
           alt="Umbrella Background"
           fill
-          className="object-cover"
+          className="object-cover md:object-[70%_center] xl:object-center"
           priority
         />
         {/* Overlay gradient */}
@@ -52,12 +57,28 @@ export default function PageBanner({
 
             {/* Title - Managed via root .main-title typography */}
             <h1 className="main-title text-white mb-6 drop-shadow-2xl">
-              <span className="font-light">
-                {title.includes(" ") ? title.slice(0, title.lastIndexOf(" ")) + " " : ""}
-              </span>
-              <strong className="font-extrabold text-white">
-                {title.includes(" ") ? title.slice(title.lastIndexOf(" ") + 1) : title}
-              </strong>
+              {highlightText && trimmed.includes(highlightText) ? (
+                <>
+                  <span className="font-light">
+                    {trimmed.slice(0, trimmed.indexOf(highlightText))}
+                  </span>
+                  <span className="font-semibold text-[#ed2891]">
+                    {highlightText}
+                  </span>
+                  <span className="font-light">
+                    {trimmed.slice(trimmed.indexOf(highlightText) + highlightText.length)}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="font-light">
+                    {lastSpace !== -1 ? trimmed.slice(0, lastSpace) + " " : ""}
+                  </span>
+                  <span className="font-semibold text-[#ed2891]">
+                    {lastSpace !== -1 ? trimmed.slice(lastSpace + 1) : trimmed}
+                  </span>
+                </>
+              )}
             </h1>
 
             {/* Description */}

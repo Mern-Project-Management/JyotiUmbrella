@@ -1,170 +1,374 @@
 "use client";
 
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Navigation,
+  CheckCircle2,
+  ExternalLink,
+  MessageSquare,
+  Sparkles,
+} from "lucide-react";
 
 export default function ContactUsPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "General Inquiry",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate submission
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "General Inquiry",
+        message: "",
+      });
+      setTimeout(() => setIsSubmitted(false), 6000);
+    }, 700);
+  };
+
   return (
     <>
       <Navbar />
-      
-      <main className="min-h-screen bg-[#dacfc5]">
-        {/* Banner */}
+
+      <main className="min-h-screen bg-[#f8fafc] relative overflow-hidden">
+        {/* Banner with clean breadcrumbs */}
         <PageBanner
           title="Contact Us"
           subtitle="Get in Touch"
-          description="Have questions about our products or services? We're here to help. Reach out to our team and we'll get back to you promptly."
+          description="Have questions about our umbrellas, custom manufacturing, or corporate gifting? We're here to help you weather every forecast."
           breadcrumbItems={[{ label: "Contact Us" }]}
-          icon={<Mail className="w-8 h-8 text-[#7faa8a]" />}
+          icon={<Mail className="w-8 h-8 text-[#ed2690]" />}
         />
 
-        {/* Contact Information & Form */}
-        <section className="px-6 md:px-12 pb-24">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-12">
-              
-              {/* Contact Information */}
-              <div className="space-y-8">
-                <div className="bg-white/40 backdrop-blur-md rounded-2xl p-8 border border-white/60 shadow-xl">
-                  <h2 className="text-2xl font-light text-zinc-900 mb-6 tracking-tight">Contact Information</h2>
-                  
-                  <div className="space-y-6">
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-[#7faa8a]/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Phone className="w-5 h-5 text-[#7faa8a]" />
-                      </div>
-                      <div>
-                        <h3 className="font-light text-zinc-900 mb-1">Phone</h3>
-                        <p className="text-zinc-600 font-light">+91 (XXX) XXX-XXXX</p>
-                        <p className="text-zinc-600 font-light">+91 (XXX) XXX-XXXX</p>
-                      </div>
-                    </div>
+        {/* Ambient atmospheric glow orbs - soft 15% touch */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+          <div className="absolute top-[28%] right-[8%] w-[550px] h-[550px] bg-[#ed2690]/[0.025] rounded-full blur-[120px]" />
+          <div className="absolute top-[60%] left-[5%] w-[500px] h-[500px] bg-slate-200/[0.12] rounded-full blur-[100px]" />
+        </div>
 
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-[#ce615b]/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Mail className="w-5 h-5 text-[#ce615b]" />
-                      </div>
-                      <div>
-                        <h3 className="font-light text-zinc-900 mb-1">Email</h3>
-                        <p className="text-zinc-600 font-light">info@jyotiumbrella.com</p>
-                        <p className="text-zinc-600 font-light">sales@jyotiumbrella.com</p>
-                      </div>
-                    </div>
+        {/* Main Content Area strictly max-w-[1408px] matching Navbar & PageBanner */}
+        <div className="relative z-10 w-full max-w-[1408px] mx-auto px-6 md:px-12 pb-24 space-y-20">
+          {/* Top Section: Contact Info Cards + Send Message Form */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Column: Contact Information Cards (5 cols) */}
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ed2690] mb-3">
+                  <span className="text-sm">❖</span>
+                  <span>CONNECT WITH US</span>
+                </div>
+                <h2 className="text-[#0f172a] text-3xl sm:text-4xl font-medium tracking-tight mb-4">
+                  Let’s Start a <span className="font-bold text-[#ed2690]">Conversation.</span>
+                </h2>
+                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                  Whether you need bulk distribution, bespoke canopy branding, or quick retail assistance, our dedicated team is at your service.
+                </p>
+              </div>
 
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-[#7faa8a]/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <MapPin className="w-5 h-5 text-[#7faa8a]" />
+              {/* Contact Cards */}
+              <div className="space-y-4 pt-2">
+                {/* Phone Card */}
+                <a
+                  href="tel:+919820000000"
+                  className="group block bg-white rounded-2xl sm:rounded-3xl p-6 border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#ed2690]/10 flex items-center justify-center flex-shrink-0 text-[#ed2690] group-hover:bg-[#ed2690] group-hover:text-white transition-colors duration-300">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
+                        Phone &amp; WhatsApp
                       </div>
-                      <div>
-                        <h3 className="font-light text-zinc-900 mb-1">Address</h3>
-                        <p className="text-zinc-600 font-light">
-                          Jyoti Umbrella Manufacturing Unit<br />
-                          Industrial Area, Phase-II<br />
-                          Mumbai, Maharashtra - 400001<br />
-                          India
-                        </p>
+                      <div className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors">
+                        +91 98200 00000
                       </div>
+                      <div className="text-sm text-zinc-600 font-medium">
+                        +91 (22) 2345 6789
+                      </div>
+                      <p className="text-xs text-zinc-400 mt-1">
+                        Mon to Sat, 9:30 AM – 6:30 PM IST
+                      </p>
                     </div>
                   </div>
-                </div>
+                </a>
 
-                <div className="bg-white/40 backdrop-blur-md rounded-2xl p-8 border border-white/60 text-zinc-900">
-                  <h3 className="text-xl font-light mb-3 tracking-tight">Business Hours</h3>
-                  <div className="space-y-2 text-sm font-light">
-                    <div className="flex justify-between">
-                      <span>Monday - Friday</span>
-                      <span className="font-normal">9:00 AM - 6:00 PM</span>
+                {/* Email Card */}
+                <a
+                  href="mailto:info@jyotiumbrella.com"
+                  className="group block bg-white rounded-2xl sm:rounded-3xl p-6 border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#ed2690]/10 flex items-center justify-center flex-shrink-0 text-[#ed2690] group-hover:bg-[#ed2690] group-hover:text-white transition-colors duration-300">
+                      <Mail className="w-5 h-5" />
                     </div>
-                    <div className="flex justify-between">
-                      <span>Saturday</span>
-                      <span className="font-normal">9:00 AM - 2:00 PM</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
+                        Email Inquiries
+                      </div>
+                      <div className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors truncate">
+                        info@jyotiumbrella.com
+                      </div>
+                      <div className="text-sm text-zinc-600 font-medium truncate">
+                        sales@jyotiumbrella.com
+                      </div>
+                      <p className="text-xs text-zinc-400 mt-1">
+                        Expect a response within 2–4 business hours
+                      </p>
                     </div>
-                    <div className="flex justify-between">
-                      <span>Sunday</span>
-                      <span className="font-normal">Closed</span>
+                  </div>
+                </a>
+
+                {/* Address Card */}
+                <div className="group bg-white rounded-2xl sm:rounded-3xl p-6 border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#ed2690]/10 flex items-center justify-center flex-shrink-0 text-[#ed2690] group-hover:bg-[#ed2690] group-hover:text-white transition-colors duration-300">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
+                        Headquarters &amp; Works
+                      </div>
+                      <h3 className="text-base font-bold text-zinc-900 mb-1">
+                        Jyoti Umbrella Manufacturing Unit
+                      </h3>
+                      <p className="text-sm text-zinc-600 leading-relaxed font-normal">
+                        Industrial Area, Phase-II, Mumbai,<br />
+                        Maharashtra - 400001, India
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Contact Form */}
-              <div className="bg-white/40 backdrop-blur-md rounded-2xl p-8 border border-white/60 shadow-xl">
-                <h2 className="text-2xl font-light text-zinc-900 mb-6 tracking-tight">Send us a Message</h2>
-                
-                <form className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-light text-zinc-700 mb-2">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-zinc-200 bg-white/60 focus:border-[#ed2690] focus:outline-none focus:ring-2 focus:ring-[#ed2690]/20 transition-all font-light"
-                      placeholder="John Doe"
-                    />
+              {/* Trust badges */}
+              <div className="p-5 rounded-2xl bg-zinc-100/70 border border-zinc-200/80 flex items-center justify-between gap-4 text-xs font-medium text-zinc-700">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#ed2690]" />
+                  <span>Direct Factory</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#ed2690]" />
+                  <span>Pan-India Delivery</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#ed2690]" />
+                  <span>OEM Support</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Contact Form (7 cols) */}
+            <div className="lg:col-span-7">
+              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-zinc-200/90 shadow-xl relative overflow-hidden">
+                {/* Subtle top accent border with 15% pink center glow */}
+                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-zinc-900 via-[#ed2690] to-zinc-900" />
+
+                <div className="mb-8">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ed2690] mb-2">
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>SEND US A MESSAGE</span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">
+                    How Can We Help You?
+                  </h3>
+                  <p className="text-sm text-zinc-500 mt-1">
+                    Fill out the form below and our dedicated umbrella consultant will get back to you shortly.
+                  </p>
+                </div>
+
+                {isSubmitted && (
+                  <div className="mb-6 p-4 rounded-2xl bg-zinc-100 border border-zinc-300 flex items-center gap-3 text-zinc-800 text-sm font-medium animate-fadeIn">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <span>Thank you! Your message has been received. Our team will contact you shortly.</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                        Full Name <span className="text-[#ed2690]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal"
+                        placeholder="e.g. Rahul Sharma"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                        Email Address <span className="text-[#ed2690]">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal"
+                        placeholder="rahul@example.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal"
+                        placeholder="+91 XXXXX XXXXX"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                        Inquiry Type <span className="text-[#ed2690]">*</span>
+                      </label>
+                      <select
+                        value={formData.subject}
+                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal cursor-pointer"
+                      >
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Bulk & Wholesale Orders">Bulk &amp; Wholesale Orders</option>
+                        <option value="Corporate Gifting & Branding">Corporate Gifting &amp; Branding</option>
+                        <option value="Custom Umbrella Manufacturing">Custom Umbrella Manufacturing</option>
+                        <option value="Distributor / Dealership">Distributor / Dealership</option>
+                      </select>
+                    </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-light text-zinc-700 mb-2">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-zinc-200 bg-white/60 focus:border-[#ed2690] focus:outline-none focus:ring-2 focus:ring-[#ed2690]/20 transition-all font-light"
-                      placeholder="john@example.com"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-light text-zinc-700 mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      className="w-full px-4 py-3 rounded-lg border border-zinc-200 bg-white/60 focus:border-[#ed2690] focus:outline-none focus:ring-2 focus:ring-[#ed2690]/20 transition-all font-light"
-                      placeholder="+91 XXXXX XXXXX"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-light text-zinc-700 mb-2">
-                      Subject *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-zinc-200 bg-white/60 focus:border-[#ed2690] focus:outline-none focus:ring-2 focus:ring-[#ed2690]/20 transition-all font-light"
-                      placeholder="Inquiry about products"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-light text-zinc-700 mb-2">
-                      Message *
+                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                      Your Message <span className="text-[#ed2690]">*</span>
                     </label>
                     <textarea
                       required
-                      rows={5}
-                      className="w-full px-4 py-3 rounded-lg border border-zinc-200 bg-white/60 focus:border-[#ed2690] focus:outline-none focus:ring-2 focus:ring-[#ed2690]/20 transition-all resize-none font-light"
-                      placeholder="Tell us how we can help..."
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all resize-none text-sm font-normal"
+                      placeholder="Share details regarding your umbrella requirements, quantities, or questions..."
                     />
                   </div>
 
+                  {/* Black Gray Color Button - Centered with 80% width */}
                   <button
                     type="submit"
-                    className="w-full bg-[#7faa8a] hover:bg-[#6d9479] text-white font-light py-4 px-6 rounded-lg transition-all flex items-center justify-center gap-2 group shadow-lg"
+                    disabled={isSubmitting}
+                    className="w-[80%] mx-auto bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white font-semibold py-4 px-6 rounded-2xl transition-all duration-200 flex items-center justify-center gap-2 group shadow-lg shadow-zinc-900/20 hover:shadow-xl hover:shadow-zinc-900/30 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <span>Send Message</span>
+                    <span>{isSubmitting ? "Sending Your Message..." : "Send Message"}</span>
                     <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
+
+                  <p className="text-center text-xs text-zinc-400 pt-1 font-normal">
+                    We respect your privacy. No spam guaranteed.
+                  </p>
                 </form>
               </div>
             </div>
           </div>
-        </section>
+
+          {/* Bottom Section: Location & Map Section */}
+          <div className="pt-4 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ed2690] mb-2">
+                  <Navigation className="w-3.5 h-3.5" />
+                  <span>OUR FACTORY LOCATION</span>
+                </div>
+                <h2 className="text-[#0f172a] text-3xl sm:text-4xl font-medium tracking-tight">
+                  Locate Us in <span className="font-bold text-[#ed2690]">Mumbai.</span>
+                </h2>
+              </div>
+              <a
+                href="https://maps.google.com/?q=Mumbai,Maharashtra,India"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-[#ed2690] transition-colors group"
+              >
+                <span>Open in Google Maps</span>
+                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
+
+            {/* Embedded Interactive Map Card */}
+            <div className="relative w-full rounded-3xl overflow-hidden border border-zinc-200/90 shadow-xl bg-zinc-100 h-[420px] sm:h-[480px]">
+              <iframe
+                title="Jyoti Umbrella Headquarters Location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120638.16327771746!2d72.8258337!3d19.0825223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full"
+              />
+
+              {/* Floating Address Badge on Map */}
+              <div className="absolute bottom-5 left-5 right-5 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md rounded-2xl p-5 border border-zinc-200/90 shadow-2xl z-10">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-zinc-900 text-white flex items-center justify-center shrink-0 shadow-md">
+                    <MapPin className="w-5 h-5 text-[#ed2690]" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#ed2690] mb-0.5">
+                      <Sparkles className="w-3 h-3" />
+                      <span>Jyoti Umbrella Works</span>
+                    </div>
+                    <p className="text-sm font-bold text-zinc-900 leading-snug">
+                      Industrial Area, Phase-II, Mumbai
+                    </p>
+                    <p className="text-xs text-zinc-500 mt-0.5">
+                      Maharashtra - 400001, India
+                    </p>
+                    <div className="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between">
+                      <span className="text-xs text-zinc-500 font-medium">Walk-ins with appointment</span>
+                      <a
+                        href="https://maps.google.com/?q=Mumbai,Maharashtra,India"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#ed2690] hover:underline"
+                      >
+                        Directions <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </main>
 
       <FooterNew />
