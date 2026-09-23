@@ -61,58 +61,36 @@ const RIGHT_CARDS = [FEATURES[1], FEATURES[3], FEATURES[5]];
 type Feature = (typeof FEATURES)[number];
 
 // ── Individual Card ────────────────────────────────────────────────────────────
-function FeatureCard({ feat, dark = false }: { feat: Feature; dark?: boolean }) {
+function FeatureCard({ feat, highlighted = false }: { feat: Feature; highlighted?: boolean }) {
   const Icon = feat.icon;
   return (
     <div
-      className={`relative w-full rounded-2xl p-8 border group flex-shrink-0 ${
-        dark
-          ? "bg-zinc-950 border-zinc-800 hover:border-zinc-600"
-          : "bg-white border-zinc-100 hover:border-zinc-300"
-      }`}
+      className="relative w-full rounded-2xl p-8 border group flex-shrink-0 bg-white border-zinc-200/90 hover:border-zinc-400 transition-all duration-300"
       style={{
-        boxShadow: dark
-          ? "0 8px 32px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04)"
-          : "0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04)",
-        transition: "border-color 0.3s, box-shadow 0.3s",
+        boxShadow: "0 4px 20px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02)",
       }}
     >
       {/* Number tag top-right */}
-      <span
-        className={`absolute top-5 right-6 text-[12px] font-mono font-bold tracking-widest ${
-          dark ? "text-zinc-700" : "text-zinc-200"
-        }`}
-      >
+      <span className="absolute top-5 right-6 text-[12px] font-mono font-bold tracking-widest text-zinc-300 group-hover:text-[#ed2690] transition-colors">
         {feat.tag}
       </span>
 
       {/* Icon chip */}
       <div
-        className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300"
-        style={{ background: dark ? "rgba(255,255,255,0.06)" : "#0a0a0a" }}
+        className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-zinc-900 group-hover:bg-[#ed2690] group-hover:scale-105 transition-all duration-300 shadow-xs"
       >
         <Icon className="w-[24px] h-[24px] text-white" />
       </div>
 
-      <h3
-        className={`text-[18px] font-bold mb-3 leading-snug tracking-tight ${
-          dark ? "text-white" : "text-zinc-950"
-        }`}
-      >
+      <h3 className="text-[18px] font-bold mb-3 leading-snug tracking-tight text-zinc-950">
         {feat.title}
       </h3>
-      <p className={`text-[14.5px] leading-relaxed ${
-        dark ? "text-zinc-500" : "text-zinc-500"
-      }`}>
+      <p className="text-[14.5px] leading-relaxed text-zinc-600 font-normal">
         {feat.description}
       </p>
 
       {/* Animated bottom accent */}
-      <div
-        className={`absolute bottom-0 inset-x-5 h-px scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ${
-          dark ? "bg-white/20" : "bg-zinc-900/15"
-        }`}
-      />
+      <div className="absolute bottom-0 inset-x-5 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 bg-[#ed2690]" />
     </div>
   );
 }
@@ -128,7 +106,6 @@ function MarqueeColumn({
   // Triple the cards — animation shifts by 33.333% so it loops seamlessly
   const tripled = [...cards, ...cards, ...cards];
   const cls = direction === "up" ? "marquee-up" : "marquee-down";
-  const isDark = direction === "up";
 
   return (
     <div
@@ -142,7 +119,7 @@ function MarqueeColumn({
     >
       <div className={`flex flex-col gap-5 ${cls}`}>
         {tripled.map((feat, i) => (
-          <FeatureCard key={i} feat={feat} dark={isDark} />
+          <FeatureCard key={i} feat={feat} highlighted={i % 2 === 0} />
         ))}
       </div>
     </div>
@@ -154,14 +131,14 @@ export default function WhyChooseUs2() {
   return (
     <section
       id="why-choose-us-2"
-      className="relative w-full overflow-hidden bg-[#050505] py-20 sm:py-28"
+      className="relative w-full overflow-hidden bg-[#f8fafc] text-zinc-900 py-20 sm:py-28 border-t border-zinc-200/80"
     >
       {/* Dot grid background */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-30"
+        className="absolute inset-0 pointer-events-none opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.10) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px)",
           backgroundSize: "36px 36px",
         }}
       />
@@ -171,7 +148,7 @@ export default function WhyChooseUs2() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 55% 65% at 50% 50%, rgba(255,255,255,0.055) 0%, transparent 70%)",
+            "radial-gradient(ellipse 55% 65% at 50% 50%, rgba(237,38,144,0.035) 0%, transparent 70%)",
         }}
       />
 
@@ -179,7 +156,7 @@ export default function WhyChooseUs2() {
         {/* ── 3-column layout ─────────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px_1fr] xl:grid-cols-[1fr_440px_1fr] gap-6 lg:gap-12 items-center">
 
-          {/* LEFT — cards scroll bottom→top (dark) - Shows cards 0, 2, 4 */}
+          {/* LEFT — cards scroll bottom→top - Shows cards 0, 2, 4 */}
           <div className="hidden lg:block h-[720px]">
             <MarqueeColumn cards={LEFT_CARDS} direction="up" />
           </div>
@@ -187,24 +164,24 @@ export default function WhyChooseUs2() {
           {/* CENTRE — static hero content */}
           <div className="flex flex-col items-center justify-center text-center py-12 lg:py-0">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[9px] font-mono tracking-[0.3em] uppercase text-zinc-500 mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-white/50 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-zinc-200 bg-white text-[9px] font-mono tracking-[0.3em] uppercase text-zinc-500 mb-8 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
               04 — Why Choose Us
             </div>
 
             {/* Heading */}
-            <h2 className="text-5xl sm:text-6xl xl:text-[68px] font-extralight tracking-tight text-white leading-[1.02] mb-1">
+            <h2 className="text-5xl sm:text-6xl xl:text-[68px] font-extralight tracking-tight text-zinc-950 leading-[1.02] mb-1">
               Why
             </h2>
-            <h2 className="text-5xl sm:text-6xl xl:text-[68px] font-black tracking-tight text-white leading-[1.02] mb-8">
+            <h2 className="text-5xl sm:text-6xl xl:text-[68px] font-black tracking-tight text-black leading-[1.02] mb-8">
               Choose Us.
             </h2>
 
             {/* Thin rule */}
-            <div className="w-10 h-px bg-white/20 mb-7" />
+            <div className="w-10 h-px bg-[#ed2690] mb-7" />
 
             {/* Description */}
-            <p className="text-[13px] text-zinc-400 leading-[1.75] font-light max-w-[290px] mb-10">
+            <p className="text-[13px] text-zinc-600 leading-[1.75] font-normal max-w-[290px] mb-10">
               Built for weather. Designed for life. Every Jyoti umbrella
               combines precision engineering with premium materials for
               lasting performance.
@@ -218,11 +195,10 @@ export default function WhyChooseUs2() {
               ].map((s, i) => (
                 <div
                   key={i}
-                  className="rounded-2xl border border-white/8 p-4 text-center"
-                  style={{ background: "rgba(255,255,255,0.03)" }}
+                  className="rounded-2xl border border-zinc-200 bg-white p-4 text-center shadow-xs"
                 >
-                  <p className="text-[22px] font-black text-white leading-none">{s.num}</p>
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-zinc-600 mt-1">
+                  <p className="text-[22px] font-black text-zinc-950 leading-none">{s.num}</p>
+                  <p className="text-[9px] font-mono uppercase tracking-widest text-zinc-500 mt-1">
                     {s.label}
                   </p>
                 </div>
@@ -231,14 +207,10 @@ export default function WhyChooseUs2() {
 
             {/* CTA */}
             <a
-              href="#contact"
-              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white text-black text-[11px] font-bold tracking-widest uppercase hover:bg-zinc-100 transition-all duration-300 group"
-              style={{
-                boxShadow:
-                  "0 0 0 1px rgba(255,255,255,0.08), 0 8px 28px rgba(255,255,255,0.07)",
-              }}
+              href="/contact-us"
+              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-zinc-900 text-white text-[11px] font-bold tracking-widest uppercase hover:bg-[#ed2690] transition-all duration-300 shadow-md group cursor-pointer"
             >
-              Explore Collection
+              <span>Explore Collection</span>
               <svg
                 className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
                 fill="none"
@@ -251,7 +223,7 @@ export default function WhyChooseUs2() {
             </a>
           </div>
 
-          {/* RIGHT — cards scroll top→bottom (light) - Shows cards 1, 3, 5 */}
+          {/* RIGHT — cards scroll top→bottom - Shows cards 1, 3, 5 */}
           <div className="hidden lg:block h-[720px]">
             <MarqueeColumn cards={RIGHT_CARDS} direction="down" />
           </div>
@@ -259,7 +231,7 @@ export default function WhyChooseUs2() {
           {/* MOBILE — flat 2-col grid */}
           <div className="lg:hidden col-span-full grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             {FEATURES.map((feat, i) => (
-              <FeatureCard key={i} feat={feat} dark={i % 2 === 0} />
+              <FeatureCard key={i} feat={feat} />
             ))}
           </div>
         </div>

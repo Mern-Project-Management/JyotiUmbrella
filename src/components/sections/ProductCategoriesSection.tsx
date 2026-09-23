@@ -301,19 +301,19 @@ export default function ProductCategoriesSection() {
     rimLight.position.set(0, 2.2, -3);
     scene.add(rimLight);
 
-    // Floor shadow plate
+    // Floor shadow plate (soft contact shadow on light floor)
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(8, 8),
-      new THREE.ShadowMaterial({ opacity: 0.35 })
+      new THREE.ShadowMaterial({ opacity: 0.14 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.85;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Studio Reflection Environment via PMREM
+    // Studio Reflection Environment via PMREM - Pristine light luxury studio
     const studio = new THREE.Scene();
-    studio.background = new THREE.Color(0x181a1e);
+    studio.background = new THREE.Color(0xf1f5f9);
     const cardGeom = new THREE.PlaneGeometry(2, 3);
     const card1 = new THREE.Mesh(
       cardGeom,
@@ -325,7 +325,7 @@ export default function ProductCategoriesSection() {
 
     const card2 = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 3),
-      new THREE.MeshBasicMaterial({ color: 0x999999, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xe2e8f0, side: THREE.DoubleSide })
     );
     card2.position.set(2, 2, 0);
     card2.lookAt(0, 0.5, 0);
@@ -334,7 +334,7 @@ export default function ProductCategoriesSection() {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const env = pmrem.fromScene(studio, 0.02);
     scene.environment = env.texture;
-    scene.environmentIntensity = 0.55;
+    scene.environmentIntensity = 0.75;
     pmrem.dispose();
 
     // Two independent groups for seamless right-to-left slider transitions
@@ -649,37 +649,37 @@ export default function ProductCategoriesSection() {
     <section
       ref={sectionRef}
       id="product-categories"
-      className="relative w-full bg-[#000000] text-white selection:bg-white selection:text-black"
+      className="relative w-full bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white"
       style={{ height: "320vh" }}
     >
       {/* ── PINNED 3D SHOWCASE VIEWPORT ── */}
       <div
         ref={pinContainerRef}
-        className="relative w-full h-screen overflow-hidden flex flex-col justify-between bg-[#000000]"
+        className="relative w-full h-screen overflow-hidden flex flex-col justify-between bg-[#f8fafc]"
       >
-        {/* Cinematic Ambient Background Lighting */}
+        {/* Soft Ambient Background Lighting */}
         <div
           className="absolute inset-0 pointer-events-none z-0"
           style={{
             background:
-              "radial-gradient(ellipse 75% 65% at 55% 50%, rgba(255,255,255,0.06) 0%, rgba(10,12,16,0.95) 75%, #000000 100%)",
+              "radial-gradient(ellipse 75% 65% at 55% 50%, rgba(255,255,255,0.95) 0%, rgba(241,245,249,0.85) 75%, #f8fafc 100%)",
           }}
         />
 
         {/* Faint Oversized Architectural Watermark */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
-          <span className="text-[18vw] font-black text-white/[0.02] tracking-[0.24em] uppercase whitespace-nowrap">
+          <span className="text-[18vw] font-black text-zinc-900/[0.035] tracking-[0.24em] uppercase whitespace-nowrap">
             COLLECTION
           </span>
         </div>
 
         {/* Precision Architectural Gridlines */}
         <div
-          className="absolute inset-0 pointer-events-none z-0 opacity-30"
+          className="absolute inset-0 pointer-events-none z-0 opacity-40"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)," +
-              "linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px)," +
+              "linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px)",
             backgroundSize: "64px 64px",
           }}
         />
@@ -689,27 +689,27 @@ export default function ProductCategoriesSection() {
           <div>
             <div className="flex items-center gap-2.5 mb-2">
               <span
-                className="w-2 h-2 rounded-full animate-pulse transition-colors duration-500"
+                className="w-2.5 h-2.5 rounded-full animate-pulse transition-colors duration-500 shadow-xs"
                 style={{ backgroundColor: activeCategory.theme.color }}
               />
-              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-zinc-400 font-bold">
+              <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-zinc-500 font-bold">
                 02 — Product Categories
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white leading-none">
-              Made for <strong className="font-black">every forecast.</strong>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-zinc-950 leading-none">
+              Made for <strong className="font-black text-black">every forecast.</strong>
             </h2>
           </div>
 
           <div className="flex items-center gap-4">
-            <p className="hidden md:block text-[11.5px] font-mono uppercase tracking-widest text-zinc-400 max-w-xs text-right leading-relaxed">
+            <p className="hidden md:block text-[11.5px] font-mono uppercase tracking-widest text-zinc-500 max-w-xs text-right leading-relaxed">
               Precision engineered architecture
               <br />
               curated for modern mobility.
             </p>
             {/* Active Category Number Indicator */}
-            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md">
-              <span className="text-xs font-mono font-bold text-white">
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 bg-white/90 backdrop-blur-md shadow-xs">
+              <span className="text-xs font-mono font-bold text-zinc-900">
                 {activeCategory.id}
               </span>
               <span className="text-[10px] font-mono text-zinc-400">/ 08</span>
@@ -731,39 +731,39 @@ export default function ProductCategoriesSection() {
             <div className="lg:col-span-5 pointer-events-auto">
               <div
                 ref={cardContainerRef}
-                className="relative flex flex-col p-6 sm:p-8 rounded-2xl bg-zinc-950/90 border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl transition-none max-w-md"
+                className="relative flex flex-col p-6 sm:p-8 rounded-2xl bg-white/95 border border-zinc-200/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-none max-w-md"
                 style={{ transform: "translateX(90px)", opacity: 0 }}
               >
                 {/* Meta Top Line */}
                 <div className="flex items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-2">
                     <span
-                      className="inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs font-black text-white transition-colors duration-500 shadow-sm"
+                      className="inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs font-black text-white transition-colors duration-500 shadow-xs"
                       style={{ backgroundColor: activeCategory.theme.color }}
                     >
                       {activeCategory.id}
                     </span>
-                    <span className="text-[9.5px] font-mono tracking-[0.24em] uppercase font-bold text-zinc-400">
+                    <span className="text-[9.5px] font-mono tracking-[0.24em] uppercase font-bold text-zinc-500">
                       {activeCategory.slug.replace(/-/g, " ")}
                     </span>
                   </div>
-                  <span className="text-[9px] font-mono tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-white text-black font-bold">
+                  <span className="text-[9px] font-mono tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 font-bold">
                     {activeCategory.tag}
                   </span>
                 </div>
 
                 {/* Category Name */}
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2 font-mono uppercase leading-tight">
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 mb-2 font-mono uppercase leading-tight">
                   {activeCategory.name}
                 </h3>
 
                 {/* Headline */}
-                <p className="text-xs font-mono uppercase tracking-wider text-zinc-300 mb-3 font-semibold">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#ed2690] mb-3 font-semibold">
                   {activeCategory.headline}
                 </p>
 
                 {/* Description */}
-                <p className="text-[13px] text-zinc-400 leading-relaxed mb-6">
+                <p className="text-[13px] text-zinc-600 leading-relaxed mb-6 font-normal">
                   {activeCategory.description}
                 </p>
 
@@ -772,7 +772,7 @@ export default function ProductCategoriesSection() {
                   {activeCategory.specs.map((spec) => (
                     <span
                       key={spec}
-                      className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 text-zinc-200"
+                      className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-zinc-50 border border-zinc-200 text-zinc-700"
                     >
                       {spec}
                     </span>
@@ -782,7 +782,7 @@ export default function ProductCategoriesSection() {
                 {/* High-Contrast CTA Button */}
                 <a
                   href={activeCategory.link}
-                  className="group flex items-center justify-between w-full rounded-xl px-5 py-3.5 bg-white text-black font-mono text-[11px] uppercase tracking-widest font-bold hover:bg-zinc-200 active:scale-[0.98] transition-all duration-200 shadow-md"
+                  className="group flex items-center justify-between w-full rounded-xl px-5 py-3.5 bg-zinc-900 text-white font-mono text-[11px] uppercase tracking-widest font-bold hover:bg-[#ed2690] hover:text-white active:scale-[0.98] transition-all duration-300 shadow-md"
                 >
                   <span>Explore Collection</span>
                   <span className="transform group-hover:translate-x-1 transition-transform duration-200">
@@ -798,23 +798,23 @@ export default function ProductCategoriesSection() {
         </div>
 
         {/* ── BOTTOM CONTROLS & CATEGORY STRIP ── */}
-        <footer className="relative z-20 w-full max-w-7xl mx-auto px-6 pb-[25px] pt-3 flex flex-col gap-2 border-t border-white/[0.08]">
-          {/* Category Quick Pills — no overflow, all fit in one row */}
-          <div className="flex items-center justify-between gap-1">
+        <footer className="relative z-20 w-full max-w-7xl mx-auto px-6 pb-[25px] pt-3 flex flex-col gap-2 border-t border-zinc-200/80">
+          {/* Category Quick Pills — all fit gracefully */}
+          <div className="flex items-center justify-between gap-1 overflow-x-auto scrollbar-none py-1">
             {PRODUCT_CATEGORIES.map((cat, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={cat.id}
                   onClick={() => selectCategory(idx)}
-                  className={`px-2.5 py-1 rounded-full font-mono text-[9px] tracking-wide uppercase transition-all duration-300 flex items-center gap-1 ${
+                  className={`px-2.5 py-1 rounded-full font-mono text-[9px] tracking-wide uppercase transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
                     isActive
-                      ? "bg-white text-black font-bold shadow-md scale-105"
-                      : "bg-white/[0.04] text-zinc-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]"
+                      ? "bg-zinc-900 text-white font-bold shadow-sm scale-105 border border-zinc-800"
+                      : "bg-white text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 border border-zinc-200 shadow-2xs"
                   }`}
                 >
                   <span
-                    className="w-1 h-1 rounded-full flex-shrink-0"
+                    className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                     style={{ backgroundColor: cat.theme.color }}
                   />
                   <span className="whitespace-nowrap">{cat.name.replace(" Umbrellas", "")}</span>
@@ -822,8 +822,6 @@ export default function ProductCategoriesSection() {
               );
             })}
           </div>
-
-      
         </footer>
       </div>
     </section>

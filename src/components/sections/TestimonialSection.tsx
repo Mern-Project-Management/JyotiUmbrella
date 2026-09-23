@@ -64,23 +64,23 @@ export default function TestimonialSection() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="relative w-full min-h-screen py-24 sm:py-32 bg-white text-black overflow-hidden border-t border-zinc-200"
+      className="relative w-full min-h-screen py-24 sm:py-32 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80"
     >
       <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 inline-flex items-center gap-3">
-            <span className="w-6 h-px bg-zinc-400" />
-            <span>06 — TESTIMONIALS</span>
-            <span className="w-6 h-px bg-zinc-400" />
+            <span className="w-6 h-px bg-[#ed2690]" />
+            <span className="font-bold">06 — TESTIMONIALS</span>
+            <span className="w-6 h-px bg-[#ed2690]" />
           </div>
 
-          <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 font-bold mb-3">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
             Trusted in Every Season
           </div>
 
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-black leading-[1.04]">
-            What Our <strong className="font-bold">Customers Say.</strong>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-zinc-950 leading-tight">
+            What Our <strong className="font-black text-black">Customers Say.</strong>
           </h2>
         </div>
 
@@ -99,15 +99,15 @@ export default function TestimonialSection() {
           {reviews.map((r, i) => (
             <div
               key={i}
-              className="p-8 rounded-2xl bg-zinc-50 border border-zinc-200/90 hover:border-black transition-all duration-300 flex flex-col justify-between hover:shadow-xl"
+              className="p-8 rounded-2xl bg-white border border-zinc-200/90 hover:border-zinc-400 transition-all duration-300 flex flex-col justify-between hover:shadow-xl shadow-xs"
             >
               <div>
-                {/* 5 Stars Rating */}
+                {/* 5 Stars Rating with Brand Pink */}
                 <div className="flex items-center gap-1.5 mb-6">
                   {Array.from({ length: r.rating }).map((_, starIdx) => (
                     <Star
                       key={starIdx}
-                      className="w-4 h-4 fill-black text-black"
+                      className="w-4 h-4 fill-[#ed2690] text-[#ed2690]"
                     />
                   ))}
                 </div>
@@ -117,12 +117,12 @@ export default function TestimonialSection() {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-zinc-200 flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-zinc-100 border border-zinc-300 flex items-center justify-center text-xs font-mono font-bold text-black tracking-widest shadow-sm">
+              <div className="pt-6 border-t border-zinc-100 flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-xs font-mono font-bold text-white tracking-widest shadow-xs">
                   {r.initials}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-black">{r.name}</h4>
+                  <h4 className="text-sm font-bold text-zinc-950">{r.name}</h4>
                   <p className="text-xs text-zinc-500 font-mono">
                     {r.designation}
                   </p>

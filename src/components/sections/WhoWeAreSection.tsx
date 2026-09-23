@@ -63,38 +63,47 @@ export default function WhoWeAreSection() {
     <section
       ref={sectionRef}
       id="who-we-are"
-      className="relative w-full min-h-screen py-16 sm:py-24 bg-[#080808] text-white overflow-hidden border-t border-zinc-900 flex flex-col justify-center"
+      className="relative w-full min-h-screen py-16 sm:py-24 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80 flex flex-col justify-center"
     >
+      {/* Soft luminous radial glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 75% 50%, rgba(237,38,144,0.035) 0%, transparent 65%)",
+        }}
+      />
+
       <div className="relative z-30 w-full max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Editorial Content (6 cols) */}
           <div ref={contentRef} className="lg:col-span-6 flex flex-col justify-center">
             <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 flex items-center gap-3">
-              <span className="w-6 h-px bg-zinc-700" />
-              <span>01 — WHO WE ARE</span>
+              <span className="w-6 h-px bg-[#ed2690]" />
+              <span className="font-bold">01 — WHO WE ARE</span>
             </div>
 
-            <div className="text-xs font-mono uppercase tracking-widest text-zinc-400 font-bold mb-3">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
               Crafting Shelter. Defining Style.
             </div>
 
-            <h2 className="main-title text-white mb-8 whitespace-nowrap">
-              Who We <strong className="font-bold">Are.</strong>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-zinc-950 mb-6 tracking-tight">
+              Who We <strong className="font-black text-black">Are.</strong>
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-normal mb-4 max-w-lg">
+            <p className="text-base sm:text-lg text-zinc-600 leading-relaxed font-normal mb-4 max-w-lg">
               We create premium umbrellas that combine thoughtful engineering, refined materials, and contemporary design. From everyday protection to statement pieces, every umbrella is designed to deliver reliable performance with an unmistakable sense of style.
             </p>
 
             <p className="text-sm text-zinc-500 leading-relaxed font-normal mb-8 max-w-lg">
-              Premium umbrellas designed for protection, durability and modern everyday living.
+              Precision engineered umbrellas designed for durability, generational protection and modern everyday living.
             </p>
 
             {/* Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-zinc-900 mb-8 max-w-xl">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-zinc-200 mb-8 max-w-xl">
               {stats.map((s, i) => (
-                <div key={i} className="flex flex-col">
-                  <div className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-1">
+                <div key={i} className="flex flex-col p-3 rounded-xl bg-white border border-zinc-200/80 shadow-xs">
+                  <div className="text-2xl sm:text-3xl font-black text-zinc-900 tracking-tight mb-1">
                     {s.value}
                   </div>
                   <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 leading-tight">
@@ -106,11 +115,11 @@ export default function WhoWeAreSection() {
 
             <div>
               <a
-                href="/about"
-                className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest font-bold text-white border-b-2 border-white pb-1 hover:text-zinc-300 hover:border-zinc-400 transition-all cursor-pointer"
+                href="/about-us"
+                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-zinc-900 text-white text-xs font-mono uppercase tracking-widest font-bold hover:bg-[#ed2690] transition-all duration-300 shadow-sm cursor-pointer"
               >
                 <span>Discover Our Story</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
               </a>
             </div>
           </div>

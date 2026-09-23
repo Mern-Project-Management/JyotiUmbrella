@@ -22,7 +22,7 @@ const PersistentUmbrellaCanvas = dynamic(
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#050505] text-white selection:bg-black selection:text-white overflow-x-hidden">
+    <main className="relative min-h-screen bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white overflow-x-hidden">
       {/* Fixed Persistent 3D Umbrella Canvas (Smoothly active across sections 1-9) */}
       <PersistentUmbrellaCanvas />
 

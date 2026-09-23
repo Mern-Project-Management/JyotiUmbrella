@@ -93,25 +93,25 @@ export default function BlogsSection() {
     <section
       ref={sectionRef}
       id="blogs"
-      className="relative w-full min-h-screen py-24 sm:py-32 bg-white text-black overflow-hidden border-t border-zinc-200"
+      className="relative w-full min-h-screen py-24 sm:py-32 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80"
     >
       <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-20">
           <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 flex items-center gap-3">
-            <span className="w-6 h-px bg-zinc-400" />
-            <span>08 — FROM THE WORLD OF UMBRELLAS</span>
+            <span className="w-6 h-px bg-[#ed2690]" />
+            <span className="font-bold">08 — FROM THE WORLD OF UMBRELLAS</span>
           </div>
 
-          <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 font-bold mb-3">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
             Stories, Guides &amp; Inspiration
           </div>
 
-          <h2 className="main-title text-black mb-6">
-            From the World of <strong className="font-bold">Umbrellas.</strong>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-zinc-950 mb-6 tracking-tight">
+            From the World of <strong className="font-black text-black">Umbrellas.</strong>
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-700 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-zinc-600 font-normal leading-relaxed">
             Discover useful guides, umbrella care tips, design stories and insights into the world of weather protection.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function BlogsSection() {
             <a
               key={post.id}
               href={post.link}
-              className="group relative rounded-2xl bg-zinc-50 border border-zinc-200/80 overflow-hidden hover:border-black transition-all duration-300 flex flex-col justify-between hover:shadow-xl"
+              className="group relative rounded-2xl bg-white border border-zinc-200/90 overflow-hidden hover:border-zinc-400 transition-all duration-300 flex flex-col justify-between hover:shadow-xl shadow-xs"
             >
               <div>
                 {/* Image Container with Zoom */}
@@ -137,26 +137,26 @@ export default function BlogsSection() {
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70" />
 
                   <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-black/80 backdrop-blur-md text-white border border-white/20 font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200 font-bold shadow-xs">
                       {post.category}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3 right-3 flex items-center gap-1.5 text-[10px] font-mono text-zinc-200">
-                    <Clock className="w-3 h-3" />
+                  <div className="absolute bottom-3 right-3 flex items-center gap-1.5 text-[10px] font-mono text-white/90 drop-shadow">
+                    <Clock className="w-3 h-3 text-[#ed2690]" />
                     <span>{post.readTime}</span>
                   </div>
                 </div>
 
                 <div className="p-6">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-2">
+                  <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-2 font-medium">
                     {post.date}
                   </div>
 
-                  <h3 className="text-lg font-bold tracking-tight text-black mb-3 group-hover:text-zinc-700 transition-colors line-clamp-2">
+                  <h3 className="text-lg font-bold tracking-tight text-zinc-950 mb-3 group-hover:text-[#ed2690] transition-colors line-clamp-2 leading-snug">
                     {post.title}
                   </h3>
 
@@ -167,7 +167,7 @@ export default function BlogsSection() {
               </div>
 
               <div className="p-6 pt-0">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-black font-bold group-hover:text-zinc-600 transition-colors">
+                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-900 font-bold group-hover:text-[#ed2690] transition-colors">
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

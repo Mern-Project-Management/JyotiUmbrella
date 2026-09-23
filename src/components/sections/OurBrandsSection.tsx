@@ -290,14 +290,13 @@ export default function OurBrandsSection() {
     <section
       ref={sectionRef}
       id="our-brands"
-      className="relative w-full bg-[#040404]"
+      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80"
       style={{ minHeight: "100vh" }}
     >
       {/* ── PINNED VIEWPORT ──────────────────────────────────────────────────── */}
       <div
         ref={pinRef}
-        className="sticky top-0 w-full h-screen overflow-hidden"
-        style={{ background: "#040404" }}
+        className="sticky top-0 w-full h-screen overflow-hidden bg-[#f8fafc]"
       >
 
         {/* ── BACKGROUND LAYER ─────────────────────────────────────────────── */}
@@ -306,26 +305,26 @@ export default function OurBrandsSection() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255,255,255,0.042) 0%, rgba(0,0,0,0) 68%)",
+              "radial-gradient(ellipse 55% 55% at 50% 50%, rgba(237,38,144,0.035) 0%, rgba(248,250,252,0) 70%)",
           }}
         />
         {/* Left edge soft vignette */}
         <div
           className="absolute inset-y-0 left-0 w-48 pointer-events-none"
-          style={{ background: "linear-gradient(to right, rgba(0,0,0,0.5), transparent)" }}
+          style={{ background: "linear-gradient(to right, rgba(248,250,252,0.8), transparent)" }}
         />
         {/* Right edge */}
         <div
           className="absolute inset-y-0 right-0 w-48 pointer-events-none"
-          style={{ background: "linear-gradient(to left, rgba(0,0,0,0.5), transparent)" }}
+          style={{ background: "linear-gradient(to left, rgba(248,250,252,0.8), transparent)" }}
         />
         {/* Subtle grid */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), " +
-              "linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)",
+              "linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), " +
+              "linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px)",
             backgroundSize: "68px 68px",
           }}
         />
@@ -335,7 +334,7 @@ export default function OurBrandsSection() {
             className="font-black select-none whitespace-nowrap"
             style={{
               fontSize: "18vw",
-              color: "rgba(255,255,255,0.02)",
+              color: "rgba(0,0,0,0.03)",
               letterSpacing: "0.2em",
             }}
           >
@@ -356,7 +355,7 @@ export default function OurBrandsSection() {
             cx="126" cy="70"
             rx="54" ry="19"
             fill="none"
-            stroke="rgba(255,255,255,0.065)"
+            stroke="rgba(0,0,0,0.09)"
             strokeWidth="0.22"
             strokeDasharray="1.2 2.2"
           />
@@ -365,41 +364,40 @@ export default function OurBrandsSection() {
             cx="126" cy="70"
             rx="14" ry="5"
             fill="none"
-            stroke="rgba(255,255,255,0.038)"
-            strokeWidth="0.1"
+            stroke="rgba(237,38,144,0.15)"
+            strokeWidth="0.12"
           />
           {/* Radial connector accents */}
-          <line x1="136" y1="50" x2="190" y2="50" stroke="rgba(255,255,255,0.025)" strokeWidth="0.08" strokeDasharray="0.4 1.5" />
-          <line x1="136" y1="50" x2="109" y2="33" stroke="rgba(255,255,255,0.018)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
-          <line x1="136" y1="50" x2="109" y2="67" stroke="rgba(255,255,255,0.018)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
+          <line x1="136" y1="50" x2="190" y2="50" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.4 1.5" />
+          <line x1="136" y1="50" x2="109" y2="33" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
+          <line x1="136" y1="50" x2="109" y2="67" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
         </svg>
 
         {/* ── SECTION HEADER (top) ─────────────────────────────────────────── */}
         <header className="absolute top-0 left-0 right-0 z-40 pt-20 sm:pt-24 lg:pt-28">
           <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex items-start justify-between">
-            {/* Left: label + headline (starting point matches navbar logo) */}
+            {/* Left: label + headline */}
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span
-                  className="w-5 h-px"
-                  style={{ background: "rgba(255,255,255,0.28)" }}
+                  className="w-5 h-px bg-[#ed2690]"
                 />
                 <span
-                  className="text-[9.5px] font-mono tracking-[0.34em] uppercase font-bold text-zinc-400"
+                  className="text-[9.5px] font-mono tracking-[0.34em] uppercase font-bold text-zinc-500"
                 >
                   03 — House of Brands
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-light text-white leading-tight tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-light text-zinc-950 leading-tight tracking-tight">
                 One umbrella.
                 <br />
-                <strong className="font-black">Multiple identities.</strong>
+                <strong className="font-black text-black">Multiple identities.</strong>
               </h2>
               <p
-                className="mt-2 text-[11.5px] leading-relaxed max-w-[28ch] hidden lg:block text-zinc-400"
+                className="mt-2 text-[11.5px] leading-relaxed max-w-[28ch] hidden lg:block text-zinc-500 font-normal"
               >
                 Discover the brands, collections and ideas that shape our
-                world of protection.
+                world of weather protection.
               </p>
             </div>
           </div>
@@ -428,12 +426,12 @@ export default function OurBrandsSection() {
               }}
             >
               <div
-                className="flex items-center justify-center p-3 rounded-lg"
+                className="flex items-center justify-center p-3.5 rounded-xl border border-zinc-200/90 hover:border-[#ed2690]/40 transition-colors"
                 style={{
-                  backgroundColor: "rgba(255, 255, 255, 0.95)",
-                  boxShadow: "0 8px 24px rgba(0,0,0,0.25)",
-                  width: "140px",
-                  height: "80px",
+                  backgroundColor: "#ffffff",
+                  boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+                  width: "144px",
+                  height: "84px",
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -463,11 +461,11 @@ export default function OurBrandsSection() {
             <div
               key={brand.id}
               ref={(el) => { activeDotRefs.current[i] = el; }}
-              className="h-0.75 rounded-full"
+              className="h-1 rounded-full transition-all duration-300"
               style={{
-                width: i === 0 ? 22 : 5,
-                opacity: i === 0 ? 0.88 : 0.2,
-                backgroundColor: "white",
+                width: i === 0 ? 22 : 6,
+                opacity: i === 0 ? 1 : 0.4,
+                backgroundColor: i === 0 ? "#ed2690" : "#cbd5e1",
                 willChange: "width, opacity",
               }}
               role="tab"

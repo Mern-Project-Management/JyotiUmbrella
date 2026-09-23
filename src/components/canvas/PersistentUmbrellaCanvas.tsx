@@ -90,11 +90,11 @@ export default function PersistentUmbrellaCanvas() {
     camera.position.set(0, 0, 2.75);
     camera.lookAt(0, 0, 0);
 
-    // 4. Studio Lighting Setup - Darker for Our Brands section
-    const hemiLight = new THREE.HemisphereLight(0xd1dbe1, 0x33343a, 0.6);
+    // 4. Studio Lighting Setup - Pristine studio illumination for light theme
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcdd6df, 1.15);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xf6f3ed, 2.0);
+    const keyLight = new THREE.DirectionalLight(0xfffbf5, 3.2);
     keyLight.position.set(-1.2, 3.2, 2.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -107,17 +107,27 @@ export default function PersistentUmbrellaCanvas() {
     keyLight.shadow.normalBias = 0.002;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xb4c5d2, 0.7);
+    const fillLight = new THREE.DirectionalLight(0xd9e5f0, 1.2);
     fillLight.position.set(3, 1, 2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xf0f6fc, 1.8);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 2.6);
     rimLight.position.set(0, 2.2, -2.8);
     scene.add(rimLight);
 
-    // 5. Studio Reflection Cards
+    // Floor contact shadow receiver
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 8),
+      new THREE.ShadowMaterial({ opacity: 0.14 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.75;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // 5. Studio Reflection Cards - Crisp light luxury studio environment
     const studio = new THREE.Scene();
-    studio.background = new THREE.Color(0x262b30);
+    studio.background = new THREE.Color(0xf1f5f9);
     const cardGeom = new THREE.PlaneGeometry(2, 3);
     const card1 = new THREE.Mesh(
       cardGeom,
@@ -129,7 +139,7 @@ export default function PersistentUmbrellaCanvas() {
 
     const card2 = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 3),
-      new THREE.MeshBasicMaterial({ color: 0xcccccc, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xe2e8f0, side: THREE.DoubleSide })
     );
     card2.position.set(2, 2, 0);
     card2.lookAt(0, 0.5, 0);
@@ -138,7 +148,7 @@ export default function PersistentUmbrellaCanvas() {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const env = pmrem.fromScene(studio, 0.02);
     scene.environment = env.texture;
-    scene.environmentIntensity = 0.45;
+    scene.environmentIntensity = 0.7;
     pmrem.dispose();
     studio.traverse((o) => {
       if (o instanceof THREE.Mesh) {
