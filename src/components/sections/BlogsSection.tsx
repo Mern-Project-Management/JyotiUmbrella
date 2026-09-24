@@ -1,89 +1,54 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import blogsData from "@/data/blogs.json";
 
 gsap.registerPlugin(ScrollTrigger);
+
+interface BlogItem {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  image: string;
+  category?: string;
+  readTime?: string;
+}
 
 export default function BlogsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const posts = [
-    {
-      id: "BLOG-001",
-      title: "How to Choose the Right Umbrella for the Monsoon",
-      slug: "how-to-choose-right-umbrella-monsoon",
-      category: "Buying Guide",
-      date: "2026-09-10",
-      readTime: "5 min read",
-      excerpt:
-        "From canopy size to frame strength, discover the key factors to consider before choosing your next umbrella.",
-      image:
-        "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=800&auto=format&fit=crop",
-      link: "/blog/how-to-choose-right-umbrella-monsoon",
-    },
-    {
-      id: "BLOG-002",
-      title: "The Anatomy of a Premium Umbrella",
-      slug: "anatomy-of-premium-umbrella",
-      category: "Design",
-      date: "2026-09-05",
-      readTime: "6 min read",
-      excerpt:
-        "Explore the materials, ribs, shaft, canopy and engineering that come together to create a premium umbrella.",
-      image:
-        "https://images.unsplash.com/photo-1542729453-31c2a7f9e5f7?q=80&w=800&auto=format&fit=crop",
-      link: "/blog/anatomy-of-premium-umbrella",
-    },
-    {
-      id: "BLOG-003",
-      title: "5 Simple Ways to Make Your Umbrella Last Longer",
-      slug: "ways-to-make-umbrella-last-longer",
-      category: "Umbrella Care",
-      date: "2026-08-28",
-      readTime: "4 min read",
-      excerpt:
-        "Proper drying, storage and handling can significantly improve the everyday life of your umbrella.",
-      image:
-        "https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=800&auto=format&fit=crop",
-      link: "/blog/ways-to-make-umbrella-last-longer",
-    },
-    {
-      id: "BLOG-004",
-      title: "Wind-Tunnel Testing: The 120 KM/H Standard",
-      slug: "wind-tunnel-testing-120-kmh",
-      category: "Engineering",
-      date: "2026-08-15",
-      readTime: "4 min read",
-      excerpt:
-        "How spring-loaded carbon ribs withstand high-velocity gale force winds without canopy inversion.",
-      image:
-        "https://images.unsplash.com/photo-1521133573892-e44906baee46?q=80&w=800&auto=format&fit=crop",
-      link: "/blog/wind-tunnel-testing-120-kmh",
-    },
-  ];
+  const blogs: BlogItem[] = (blogsData as BlogItem[]).slice(0, 3);
 
   useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
     const ctx = gsap.context(() => {
-      if (gridRef.current) {
-        gsap.from(gridRef.current.children, {
+      gsap.fromTo(
+        grid.children,
+        { y: 30, opacity: 0.2 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.1,
+          duration: 0.7,
+          ease: "power2.out",
           scrollTrigger: {
-            trigger: gridRef.current,
-            start: "top 85%",
+            trigger: grid,
+            start: "top 90%",
             toggleActions: "play none none none",
             once: true,
           },
-          y: 40,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 0.85,
-          ease: "power3.out",
-        });
-      }
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -93,87 +58,118 @@ export default function BlogsSection() {
     <section
       ref={sectionRef}
       id="blogs"
-      className="relative w-full min-h-screen py-24 sm:py-32 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80"
+      className="relative w-full py-24 sm:py-32 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80"
     >
+      {/* Subtle atmospheric ambient glow */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+        <div className="absolute top-[30%] right-[5%] w-[450px] h-[450px] bg-[#ed2690]/[0.035] rounded-full blur-[100px]" />
+        <div className="absolute bottom-[20%] left-[5%] w-[400px] h-[400px] bg-zinc-900/[0.02] rounded-full blur-[90px]" />
+      </div>
+
       <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 sm:mb-20">
-          <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 flex items-center gap-3">
-            <span className="w-6 h-px bg-[#ed2690]" />
-            <span className="font-bold">08 — FROM THE WORLD OF UMBRELLAS</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="max-w-2xl">
+            <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-4 flex items-center gap-3">
+              <span className="w-6 h-px bg-[#ed2690]" />
+              <span className="font-bold">08 — FROM THE WORLD OF UMBRELLAS</span>
+            </div>
+
+            <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
+              Stories, Guides &amp; Inspiration
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-zinc-950 mb-4">
+              From the World of <strong className="font-black text-black">Umbrellas.</strong>
+            </h2>
+
+            <p className="text-base text-zinc-600 font-normal leading-relaxed">
+              Discover useful guides, umbrella care tips, design stories and insights into the world of weather protection.
+            </p>
           </div>
 
-          <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
-            Stories, Guides &amp; Inspiration
-          </div>
-
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-zinc-950 mb-6 tracking-tight">
-            From the World of <strong className="font-black text-black">Umbrellas.</strong>
-          </h2>
-
-          <p className="text-base sm:text-lg text-zinc-600 font-normal leading-relaxed">
-            Discover useful guides, umbrella care tips, design stories and insights into the world of weather protection.
-          </p>
+          <Link
+            href="/blogs"
+            className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-white border border-zinc-200 text-zinc-900 text-xs font-mono uppercase tracking-wider font-bold hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all duration-300 shadow-xs self-start md:self-end group"
+          >
+            <span>View All Articles</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
 
-        {/* 4 Column Blog Grid with Images in Light Theme */}
+        {/* 3-Column Blog Grid (Exact design from the Blogs Page) */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {posts.map((post) => (
-            <a
-              key={post.id}
-              href={post.link}
-              className="group relative rounded-2xl bg-white border border-zinc-200/90 overflow-hidden hover:border-zinc-400 transition-all duration-300 flex flex-col justify-between hover:shadow-xl shadow-xs"
-            >
-              <div>
-                {/* Image Container with Zoom */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70" />
+          {blogs.map((blog) => {
+            const dateObj = new Date(blog.date);
+            const day = dateObj.toLocaleDateString("en-US", { day: "2-digit" });
+            const month = dateObj.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
 
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/95 backdrop-blur-md text-zinc-900 border border-zinc-200 font-bold shadow-xs">
-                      {post.category}
-                    </span>
+            return (
+              <Link
+                href={`/blogs/${blog.slug}`}
+                key={blog.id}
+                className="group bg-white rounded-3xl p-4 sm:p-5 border border-zinc-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Image Container with Stacked Date Badge */}
+                  <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden bg-zinc-100 mb-5">
+                    <Image
+                      src={blog.image}
+                      alt={blog.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60" />
+
+                    {/* Date Badge: Stacked day & month as in Blogs Page */}
+                    <div className="absolute top-3.5 left-3.5 rounded-xl bg-[#1e293b]/95 backdrop-blur-md text-white px-3 py-2 text-center min-w-[50px] shadow-lg border border-white/10 flex flex-col items-center justify-center">
+                      <span className="text-lg font-black leading-none">{day}</span>
+                      <span className="text-[10px] font-extrabold tracking-wider uppercase text-zinc-300 mt-0.5">
+                        {month}
+                      </span>
+                    </div>
+
+                    {/* Category tag */}
+                    {blog.category && (
+                      <div className="absolute top-3.5 right-3.5">
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-zinc-800 shadow-md backdrop-blur-sm">
+                          {blog.category}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="absolute bottom-3 right-3 flex items-center gap-1.5 text-[10px] font-mono text-white/90 drop-shadow">
-                    <Clock className="w-3 h-3 text-[#ed2690]" />
-                    <span>{post.readTime}</span>
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest mb-2 font-medium">
-                    {post.date}
-                  </div>
-
-                  <h3 className="text-lg font-bold tracking-tight text-zinc-950 mb-3 group-hover:text-[#ed2690] transition-colors line-clamp-2 leading-snug">
-                    {post.title}
+                  {/* Title */}
+                  <h3 className="text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors line-clamp-2 leading-snug mb-3">
+                    {blog.title}
                   </h3>
 
-                  <p className="text-xs text-zinc-600 font-normal leading-relaxed line-clamp-3">
-                    {post.excerpt}
+                  {/* Excerpt */}
+                  <p className="text-sm text-zinc-500 leading-relaxed line-clamp-2 font-normal mb-4">
+                    {blog.excerpt}
                   </p>
                 </div>
-              </div>
 
-              <div className="p-6 pt-0">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-900 font-bold group-hover:text-[#ed2690] transition-colors">
-                  <span>Read Article</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                {/* Divider & Read Full Article with Diagonal Arrow */}
+                <div className="pt-4 border-t border-zinc-100 flex items-center justify-between mt-auto">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ed2690] group-hover:gap-2.5 transition-all">
+                    <span>Read Full Article</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+
+                  {blog.readTime && (
+                    <span className="text-xs text-zinc-400 font-medium">
+                      {blog.readTime}
+                    </span>
+                  )}
                 </div>
-              </div>
-            </a>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

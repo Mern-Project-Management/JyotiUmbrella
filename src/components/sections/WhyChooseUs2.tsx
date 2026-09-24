@@ -65,7 +65,7 @@ function FeatureCard({ feat, highlighted = false }: { feat: Feature; highlighted
   const Icon = feat.icon;
   return (
     <div
-      className="relative w-full rounded-2xl p-8 border group flex-shrink-0 bg-white border-zinc-200/90 hover:border-zinc-400 transition-all duration-300"
+      className="relative w-full rounded-2xl p-6 sm:p-7 border group flex-shrink-0 bg-white border-zinc-200/90 hover:border-zinc-400 transition-all duration-300"
       style={{
         boxShadow: "0 4px 20px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02)",
       }}
@@ -75,17 +75,17 @@ function FeatureCard({ feat, highlighted = false }: { feat: Feature; highlighted
         {feat.tag}
       </span>
 
-      {/* Icon chip */}
-      <div
-        className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 bg-zinc-900 group-hover:bg-[#ed2690] group-hover:scale-105 transition-all duration-300 shadow-xs"
-      >
-        <Icon className="w-[24px] h-[24px] text-white" />
+      {/* Single Row: Logo/Icon Chip + Title */}
+      <div className="flex items-center gap-3.5 mb-3.5 pr-8">
+        <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 bg-zinc-900 group-hover:bg-[#ed2690] group-hover:scale-105 transition-all duration-300 shadow-xs">
+          <Icon className="w-[22px] h-[22px] text-white" />
+        </div>
+        <h3 className="text-[17px] sm:text-[18px] font-bold leading-snug tracking-tight text-zinc-950">
+          {feat.title}
+        </h3>
       </div>
 
-      <h3 className="text-[18px] font-bold mb-3 leading-snug tracking-tight text-zinc-950">
-        {feat.title}
-      </h3>
-      <p className="text-[14.5px] leading-relaxed text-zinc-600 font-normal">
+      <p className="text-[14px] leading-relaxed text-zinc-600 font-normal">
         {feat.description}
       </p>
 
@@ -130,15 +130,15 @@ function MarqueeColumn({
 export default function WhyChooseUs2() {
   return (
     <section
-      id="why-choose-us-2"
-      className="relative w-full overflow-hidden bg-[#f8fafc] text-zinc-900 py-20 sm:py-28 border-t border-zinc-200/80"
+      id="why-choose-us"
+      className="relative z-30 w-full overflow-hidden bg-[#f0e5d9] text-zinc-900 py-20 sm:py-28 border-t border-[#e4d7ca]"
     >
       {/* Dot grid background */}
       <div
         className="absolute inset-0 pointer-events-none opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)",
           backgroundSize: "36px 36px",
         }}
       />
@@ -148,7 +148,7 @@ export default function WhyChooseUs2() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 55% 65% at 50% 50%, rgba(237,38,144,0.035) 0%, transparent 70%)",
+            "radial-gradient(ellipse 55% 65% at 50% 50%, rgba(237,38,144,0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -169,12 +169,9 @@ export default function WhyChooseUs2() {
               04 — Why Choose Us
             </div>
 
-            {/* Heading */}
-            <h2 className="text-5xl sm:text-6xl xl:text-[68px] font-extralight tracking-tight text-zinc-950 leading-[1.02] mb-1">
-              Why
-            </h2>
-            <h2 className="text-5xl sm:text-6xl xl:text-[68px] font-black tracking-tight text-black leading-[1.02] mb-8">
-              Choose Us.
+            {/* Heading — Single row */}
+            <h2 className="text-4xl sm:text-5xl xl:text-[56px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
+              Why <span className="font-black text-black">Choose Us.</span>
             </h2>
 
             {/* Thin rule */}

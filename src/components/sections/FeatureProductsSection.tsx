@@ -839,9 +839,8 @@ export default function FeatureProductsSection() {
                 <button
                   key={prod.id}
                   onClick={() => navigateToProduct(idx)}
-                  className={`relative text-xs sm:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap cursor-pointer pb-2 ${
-                    isActive ? "text-white font-bold scale-105" : "text-white/60 hover:text-white"
-                  }`}
+                  className={`relative text-xs sm:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap cursor-pointer pb-2 ${isActive ? "text-white font-bold scale-105" : "text-white/60 hover:text-white"
+                    }`}
                 >
                   <span>{prod.name}</span>
                   {isActive && (

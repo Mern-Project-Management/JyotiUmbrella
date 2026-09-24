@@ -1,7 +1,11 @@
 export interface UmbrellaTheme {
-  color: string; // Single solid color for the whole umbrella canopy
-  metalColor?: string;
-  gripColor?: string;
+  color: string; // Primary canopy color
+  alternateColor?: string; // Alternating panel color for dual-canopy / two-tone design
+  edgeColor?: string; // Outer perimeter rim / border accent
+  threadColor?: string; // Rib stitching thread accent
+  metalColor?: string; // Central shaft, ribs, stretchers
+  gripColor?: string; // Handle grip base tone
+  handleType?: "automatic" | "compact" | "folding" | "golf" | "windproof" | "travel" | "premium" | "transparent";
   metalness: number;
   roughness: number;
   clearcoat?: number;
@@ -9,6 +13,9 @@ export interface UmbrellaTheme {
   opacity?: number;
   transparent?: boolean;
   scale: number;
+  openRatio?: number; // degree of canopy opening (0.0 to 1.0)
+  tiltX?: number; // custom display pitch
+  tiltZ?: number; // custom display roll
 }
 
 export interface ProductCategory {
@@ -37,11 +44,19 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     link: "/products/automatic-umbrellas",
     tag: "Performance",
     theme: {
-      color: "#111215", // 01: Default Classic Obsidian Black
-      metalColor: "#18181b",
-      metalness: 0.15,
-      roughness: 0.45,
-      scale: 1.05,
+      color: "#18181b", // 01: Obsidian Stealth Black
+      alternateColor: "#111215", // Deep carbon alternate panel
+      edgeColor: "#ed2690", // Cyber-pink signature perimeter accent
+      threadColor: "#3f3f46",
+      metalColor: "#52525b", // Brushed titanium hardware
+      gripColor: "#09090b", // Sleek tech grip
+      handleType: "automatic",
+      metalness: 0.2,
+      roughness: 0.42,
+      scale: 0.85, // Bold prominent size
+      openRatio: 1.0,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -57,10 +72,18 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     tag: "Everyday",
     theme: {
       color: "#f59e0b", // 02: Vibrant Amber Ochre
-      metalColor: "#d4d4d8",
-      metalness: 0.25,
-      roughness: 0.35,
-      scale: 0.95,
+      alternateColor: "#fbbf24", // Warm sunlit gold panels
+      edgeColor: "#18181b", // Matte black border trim
+      threadColor: "#d97706",
+      metalColor: "#94a3b8", // Ultralight satin aluminum
+      gripColor: "#27272a", // Miniature disc pocket grip
+      handleType: "compact",
+      metalness: 0.15,
+      roughness: 0.38,
+      scale: 0.72, // Compact portable proportion
+      openRatio: 0.98,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -75,11 +98,19 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     link: "/products/folding-umbrellas",
     tag: "Commuter",
     theme: {
-      color: "#2563eb", // 03: Sapphire Royal Blue
-      metalColor: "#09090b",
-      metalness: 0.2,
-      roughness: 0.4,
-      scale: 1.0,
+      color: "#1d4ed8", // 03: Royal Sapphire Blue
+      alternateColor: "#2563eb", // Vibrant cobalt
+      edgeColor: "#93c5fd", // Frost blue accent piping
+      threadColor: "#60a5fa",
+      metalColor: "#334155", // High-flex fiberglass joint alloy
+      gripColor: "#1e293b", // Ergonomic commuter ribbed handle
+      handleType: "folding",
+      metalness: 0.18,
+      roughness: 0.36,
+      scale: 0.82,
+      openRatio: 1.0,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -95,10 +126,18 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     tag: "Sport",
     theme: {
       color: "#047857", // 04: British Racing Emerald Green
-      metalColor: "#e4e4e7",
-      metalness: 0.2,
-      roughness: 0.35,
-      scale: 1.15,
+      alternateColor: "#064e3b", // Deep forest dual-vent layer
+      edgeColor: "#ffffff", // White tournament championship rim
+      threadColor: "#a7f3d0",
+      metalColor: "#18181b", // Heavy-duty tournament composite shaft
+      gripColor: "#111827", // Extended straight textured golf sports grip
+      handleType: "golf",
+      metalness: 0.1,
+      roughness: 0.48,
+      scale: 0.98, // Heroic expansive 155cm span!
+      openRatio: 1.0,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -114,10 +153,18 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     tag: "Extreme",
     theme: {
       color: "#475569", // 05: Storm Titanium Slate Grey
-      metalColor: "#1e293b",
-      metalness: 0.25,
-      roughness: 0.6,
-      scale: 1.05,
+      alternateColor: "#334155", // Graphite storm panel
+      edgeColor: "#0f172a", // Reinforced double-bonded seam
+      threadColor: "#94a3b8",
+      metalColor: "#020617", // Blackened titanium memory frame
+      gripColor: "#09090b", // Knurled tactical all-weather grip
+      handleType: "windproof",
+      metalness: 0.3,
+      roughness: 0.38,
+      scale: 0.88,
+      openRatio: 1.0,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -133,11 +180,19 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     tag: "Voyage",
     theme: {
       color: "#be123c", // 06: Ruby Crimson Wine Red
-      metalColor: "#cbd5e1",
-      clearcoat: 0.8,
+      alternateColor: "#e11d48", // Rose crimson accent
+      edgeColor: "#ffe4e6", // Reflective silver safety piping
+      threadColor: "#fda4af",
+      metalColor: "#cbd5e1", // Ultralight brushed aviation aluminum
+      gripColor: "#881337", // Matching streamlined capsule grip
+      handleType: "travel",
+      clearcoat: 0.85,
       metalness: 0.2,
-      roughness: 0.3,
-      scale: 1.0,
+      roughness: 0.25,
+      scale: 0.80,
+      openRatio: 1.0,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -152,12 +207,20 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     link: "/products/premium-umbrellas",
     tag: "Bespoke",
     theme: {
-      color: "#ca8a04", // 07: Champagne Warm Gold
-      metalColor: "#f59e0b",
-      gripColor: "#451a03",
-      metalness: 0.45,
-      roughness: 0.3,
-      scale: 1.08,
+      color: "#ca8a04", // 07: Champagne Warm Silk Gold
+      alternateColor: "#a16207", // Deep amber woven silk
+      edgeColor: "#eab308", // 24K gold woven perimeter trim
+      threadColor: "#fde047",
+      metalColor: "#f59e0b", // 24K Polished Gold ferrule & rib tips
+      gripColor: "#3e1806", // Hand-carved solid chestnut wood
+      handleType: "premium",
+      metalness: 0.4,
+      roughness: 0.24,
+      clearcoat: 0.7,
+      scale: 0.90, // Luxury bespoke stature
+      openRatio: 1.0,
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
   {
@@ -172,15 +235,23 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     link: "/products/transparent-umbrellas",
     tag: "Editorial",
     theme: {
-      color: "#ffffff", // 08: Optical Crystal Clear Transparent
-      metalColor: "#09090b",
-      transmission: 0.95,
-      opacity: 0.55,
+      color: "#ffffff", // 08: Optical Crystal POE Dome (transmission 0.96)
+      alternateColor: "#ffffff",
+      edgeColor: "#09090b", // Bold graphic black perimeter rim
+      threadColor: "#27272a",
+      metalColor: "#09090b", // Deep black skeleton visible through glass canopy
+      gripColor: "#09090b", // High-gloss black handle
+      handleType: "transparent",
+      transmission: 0.96, // True crystal transparency
+      opacity: 1.0,
       transparent: true,
-      roughness: 0.05,
-      metalness: 0.1,
+      roughness: 0.03,
+      metalness: 0.05,
       clearcoat: 1.0,
-      scale: 1.02,
+      scale: 0.86,
+      openRatio: 0.96, // Deep cloche bubble canopy curve
+      tiltX: 0.24,
+      tiltZ: 0.06,
     },
   },
 ];

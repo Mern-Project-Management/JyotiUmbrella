@@ -246,9 +246,8 @@ export default function PersistentUmbrellaCanvas() {
     const getDockWorldPos = (el: HTMLElement | null) => {
       if (!el) return null;
       const rect = el.getBoundingClientRect();
-      const px = rect.left + rect.width / 2;
-      // Offset +18px down so umbrella sits comfortably centered inside the black card
-      const py = rect.top + rect.height / 2 + 18;
+      const px = rect.width > 0 ? rect.left + rect.width / 2 : rect.left;
+      const py = rect.height > 0 ? rect.top + rect.height / 2 : rect.top;
 
       const ndcX = (px / window.innerWidth) * 2 - 1;
       const ndcY = -(py / window.innerHeight) * 2 + 1;
@@ -297,10 +296,9 @@ export default function PersistentUmbrellaCanvas() {
 
       const fadeIn = Math.min(1, Math.max(0, (windowH - whoRect.top) / (windowH * 0.4)));
 
-
       const catEl = document.getElementById("product-categories");
       const brandsEl = document.getElementById("our-brands");
-      const whyEl = document.getElementById("why-choose-us");
+      const whyEl = document.getElementById("why-choose-us") || document.getElementById("why-choose-us-2");
 
       const catRect = catEl ? catEl.getBoundingClientRect() : null;
       const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
@@ -308,15 +306,19 @@ export default function PersistentUmbrellaCanvas() {
 
       const lerp = (a: number, b: number, factor: number) => a + (b - a) * factor;
 
-      // ── Section Choreography (exclusive if/else-if chain) ──
+      // ── Section Choreography ──
       // Compute Our Brands world position once (used by multiple blocks)
       const orbitEl = document.getElementById("brand-orbit-center");
       const orbitPos = getDockWorldPos(orbitEl);
-      const defaultBrandsX = 0.52 * xFactor;
-      const defaultBrandsY = 0.0; // Changed from 0.24 to center vertically
+      const defaultBrandsX = 0.48 * xFactor;
+      const defaultBrandsY = -0.14;
       const brandsWorldX = orbitPos ? orbitPos.x : defaultBrandsX;
-      // Position umbrella 5% higher (negative Y moves up) to match requirement
-      const brandsWorldY = orbitPos ? orbitPos.y + 0.15 : defaultBrandsY;
+      const brandsWorldY = orbitPos ? orbitPos.y : defaultBrandsY;
+
+      // Section scroll progress inside Our Brands (0 = top reached, 1 = unpinned / leaving)
+      const maxPinnedScroll = brandsRect ? brandsRect.height - windowH : 0;
+      const scrolledInBrands = brandsRect ? Math.max(0, -brandsRect.top) : 0;
+      const sectionP = maxPinnedScroll > 0 ? Math.max(0, Math.min(1, scrolledInBrands / maxPinnedScroll)) : 0;
 
       // A. In Who We Are (catRect.top > 0 means Categories section hasn't reached top yet)
       if (catRect && catRect.top > 0) {
@@ -341,48 +343,41 @@ export default function PersistentUmbrellaCanvas() {
           targetTransformRef.current.opacity = fadeIn;
         }
       }
-      // B. Inside Product Categories (cat scrolled past top, brands not yet entering viewport)
-      else if (brandsRect && brandsRect.top > windowH) {
-        // Categories section has its own 3D canvas — persistent canvas hidden
+      // B. Inside Product Categories (before Brands approaches)
+      else if (brandsRect && brandsRect.top > windowH * 0.8) {
+        // Umbrella primed at the UPPER SIDE ready to descend
+        targetCanopyColorRef.current.set("#ca8a04");
+        targetTransformRef.current.x = brandsWorldX;
+        targetTransformRef.current.y = 2.4; // Upper side above screen
+        targetTransformRef.current.scale = 0.92;
         targetTransformRef.current.opacity = 0.0;
       }
-      // C. Transition from Categories into Our Brands (brands entering viewport from below)
-      else if (brandsRect && brandsRect.top > 0 && brandsRect.top <= windowH) {
-        targetCanopyColorRef.current.set("#ca8a04"); // Yellow
-        const p = Math.max(0, Math.min(1, (windowH - brandsRect.top) / windowH));
-        targetTransformRef.current.x = lerp(0.12 * xFactor, brandsWorldX, p);
-        targetTransformRef.current.y = lerp(0.75, brandsWorldY, p);
-        targetTransformRef.current.z = 0.0;
-        targetTransformRef.current.rx = lerp(0.08, 0.15, p);
-        targetTransformRef.current.ry = lerp(0.3, 1.2, p);
-        targetTransformRef.current.rz = 0.0;
-        targetTransformRef.current.scale = lerp(0.86, 0.92, p);
-        targetTransformRef.current.opacity = p;
-      }
-      // D. Inside Our Brands: Completely fixed at orbit center - no movement at all
-      else if (brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0) {
-        targetCanopyColorRef.current.set("#ca8a04"); // Premium category yellow
-        // Lock position completely - no interpolation, no updates during scroll
+      // C. Transition into Our Brands (Approaching: umbrella descends from upper side)
+      else if (brandsRect && brandsRect.top > 0) {
+        targetCanopyColorRef.current.set("#ca8a04"); // Luxury Gold/Yellow
+        const enterProgress = Math.max(0, Math.min(1, (windowH * 0.8 - brandsRect.top) / (windowH * 0.8)));
         targetTransformRef.current.x = brandsWorldX;
-        targetTransformRef.current.y = brandsWorldY;
+        // Descends smoothly from UPPER SIDE (y = 2.4 down to brandsWorldY + 0.35)
+        targetTransformRef.current.y = lerp(2.4, brandsWorldY + 0.35, enterProgress);
         targetTransformRef.current.z = 0.0;
         targetTransformRef.current.rx = 0.15;
-        targetTransformRef.current.ry = 1.2; // This will be overridden in render loop for continuous rotation
+        targetTransformRef.current.ry = 1.2;
         targetTransformRef.current.rz = 0.0;
         targetTransformRef.current.scale = 0.92;
+        targetTransformRef.current.opacity = Math.min(1.0, enterProgress * 1.5);
+      }
+      // D. Inside Our Brands: Reached section, docks into orbit, stays fixed and NEVER hides when passing!
+      else if (brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0) {
+        targetCanopyColorRef.current.set("#ca8a04");
+        targetTransformRef.current.x = brandsWorldX;
+        targetTransformRef.current.y = brandsWorldY;
+        targetTransformRef.current.scale = 0.92;
+        targetTransformRef.current.rx = 0.15;
+        targetTransformRef.current.ry = 1.2;
+        targetTransformRef.current.rz = 0.0;
         targetTransformRef.current.opacity = 1.0;
       }
-      // E. Transitioning to Why Choose Us — hide 3D umbrella (full-screen video section)
-      else if (whyRect && whyRect.top > 0 && whyRect.top <= windowH) {
-        // Fade out as the Why Choose Us section approaches (video takes over full screen)
-        const p = Math.max(0, Math.min(1, (windowH - whyRect.top) / (windowH * 0.4)));
-        targetTransformRef.current.opacity = 1.0 - p;
-      }
-      // F. Inside Why Choose Us and beyond — 3D umbrella fully hidden
-      else if (whyRect && whyRect.top <= 0) {
-        targetTransformRef.current.opacity = 0.0;
-      }
-      // G. Fallback
+      // E. Completely past Our Brands
       else {
         targetTransformRef.current.opacity = 0.0;
       }
@@ -494,17 +489,26 @@ export default function PersistentUmbrellaCanvas() {
         container.style.display = cur.opacity > 0.005 ? "block" : "none";
       }
 
+      // Check which section we're in
+      const whoWeAreEl = document.getElementById("who-we-are");
+      const brandsEl = document.getElementById("our-brands");
+      const whoRect = whoWeAreEl ? whoWeAreEl.getBoundingClientRect() : null;
+      const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
+      
+      const isInWhoWeAre = whoRect && whoRect.top < window.innerHeight && whoRect.bottom > 0;
+      const isInBrands = brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0;
+
+      const maxPinnedScroll = brandsRect ? brandsRect.height - window.innerHeight : 0;
+      const scrolledInBrands = brandsRect ? Math.max(0, -brandsRect.top) : 0;
+      const sectionP = maxPinnedScroll > 0 ? Math.max(0, Math.min(1, scrolledInBrands / maxPinnedScroll)) : 0;
+
+      if (floor) {
+        // Floor shadow only in Who We Are; disabled in Brands and Why Choose Us
+        floor.visible = cur.opacity > 0.01 && !!isInWhoWeAre;
+      }
+
       if (groupCenter) {
         groupCenter.visible = cur.opacity > 0.01;
-        
-        // Check which section we're in
-        const whoWeAreEl = document.getElementById("who-we-are");
-        const brandsEl = document.getElementById("our-brands");
-        const whoRect = whoWeAreEl ? whoWeAreEl.getBoundingClientRect() : null;
-        const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
-        
-        const isInWhoWeAre = whoRect && whoRect.top < window.innerHeight && whoRect.bottom > 0;
-        const isInBrands = brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0;
         
         // In Who We Are: rotate continuously but follow interpolated position
         if (isInWhoWeAre) {
@@ -520,15 +524,12 @@ export default function PersistentUmbrellaCanvas() {
           );
           groupCenter.scale.setScalar(cur.scale);
         }
-        // In Our Brands: completely fix position (no mouse parallax, no interpolation, no movement)
+        // In Our Brands: firmly locked at orbit center, tracking orbitPos so it stays fixed to the brand section!
         else if (isInBrands) {
-          // Completely locked position - using the orbit center position directly
-          const xFactor = window.innerWidth < 768 ? 0.0 : 1.0;
           const orbitEl = document.getElementById("brand-orbit-center");
           const orbitPos = getDockWorldPos(orbitEl);
-          const fixedX = orbitPos ? orbitPos.x : 0.52 * xFactor;
-          // Position 5% higher than orbit center for upper sticky placement
-          const fixedY = orbitPos ? orbitPos.y + 0.15 : 0.0;
+          const fixedX = orbitPos ? orbitPos.x : 0.48 * (window.innerWidth < 768 ? 0.0 : 1.0);
+          const fixedY = orbitPos ? orbitPos.y : -0.14;
           
           groupCenter.position.set(fixedX, fixedY, 0.0);
           groupCenter.rotation.set(
@@ -538,16 +539,16 @@ export default function PersistentUmbrellaCanvas() {
           );
           groupCenter.scale.setScalar(0.92);
         }
-        // Other sections: use smooth interpolation with mouse parallax
+        // Other sections and transitions (including descent from upper side and smooth exit):
         else {
           groupCenter.position.set(
-            cur.x + mouseOffsetRef.current.x,
-            cur.y + mouseOffsetRef.current.y,
+            cur.x + (isInBrands ? 0 : mouseOffsetRef.current.x),
+            cur.y,
             cur.z
           );
           groupCenter.rotation.set(
-            cur.rx - mouseOffsetRef.current.y * 0.15,
-            cur.ry + mouseOffsetRef.current.x * 0.25,
+            cur.rx,
+            isInBrands ? elapsed * 0.3 : cur.ry + mouseOffsetRef.current.x * 0.25,
             cur.rz
           );
           groupCenter.scale.setScalar(cur.scale);

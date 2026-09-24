@@ -94,103 +94,14 @@ function computeOrbitState(
   const depth = Math.cos(angle);
   const t = (depth + 1) / 2; // 0=back, 1=front
 
-  const scale = 0.50 + 0.50 * t;
-  const opacity = 0.12 + 0.88 * t;
-  const zIndex = Math.round(5 + t * 20);
+  // Clear, visible, high-contrast at EVERY angle and direction (no washing out)
+  const scale = 0.94 + 0.12 * t;
+  const opacity = 1.0; // 100% visible at every degree
+  const zIndex = Math.round(10 + t * 25);
 
   return { x, y, scale, opacity, zIndex, depth, t };
 }
 
-// ── Orbiting Black Umbrella ──────────────────────────────────────────────────────
-// Decorative black umbrella SVG that travels along the orbital ellipse,
-// distinct from the stationary yellow 3D umbrella from PersistentUmbrellaCanvas.
-function OrbitingUmbrella() {
-  const umbrellaRef = useRef<SVGGElement>(null);
-  const angleRef    = useRef(Math.PI * 0.85); // start slightly behind/above orbit
-
-  useEffect(() => {
-    let raf: number;
-    const SPEED = 0.004; // same direction as brand logos
-
-    const tick = () => {
-      angleRef.current += SPEED;
-      const a = angleRef.current;
-
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-
-      const rx = Math.min(vw * 0.265, 330);
-      const ry = rx * 0.36;
-
-      // Centre of orbit is 50% / 50% of the sticky viewport
-      const cx = vw * 0.68; // shifted to right side
-      const cy = vh * 0.5;
-
-      const x = cx + rx * Math.cos(a);
-      const y = cy + ry * Math.sin(a);
-
-      // depth → scale + opacity so it blends with orbit depth
-      const depth = Math.cos(a);
-      const t     = (depth + 1) / 2;
-      const scale = 0.55 + 0.35 * t;
-      const opacity = 0.18 + 0.55 * t;
-      const zIndex  = Math.round(4 + t * 18); // below brand logos (zIndex 5–25)
-
-      if (umbrellaRef.current) {
-        umbrellaRef.current.setAttribute(
-          "transform",
-          `translate(${x} ${y}) scale(${scale}) rotate(${Math.sin(a) * 8})`
-        );
-        umbrellaRef.current.style.opacity = String(opacity);
-        umbrellaRef.current.style.zIndex  = String(zIndex);
-      }
-
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return (
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ zIndex: 10 }}
-    >
-      {/* Umbrella silhouette group — centred on its own origin (0,0);
-          position driven entirely by the transform on <g> */}
-      <g ref={umbrellaRef} style={{ transformOrigin: "0 0", willChange: "transform, opacity" }}>
-        {/* Canopy arc */}
-        <path
-          d="M-28,0 A28,26 0 0,1 28,0 Z"
-          fill="#111111"
-          opacity="0.92"
-        />
-        {/* Canopy ribs */}
-        {[-28, -14, 0, 14, 28].map((x, i) => (
-          <line
-            key={i}
-            x1={x} y1={0}
-            x2={0}  y2={-22}
-            stroke="#333"
-            strokeWidth="0.6"
-            opacity="0.5"
-          />
-        ))}
-        {/* Handle shaft */}
-        <line x1={0} y1={0} x2={10} y2={22} stroke="#111" strokeWidth="1.4" strokeLinecap="round" />
-        {/* Handle hook */}
-        <path
-          d="M0,22 Q4,28 0,32"
-          fill="none"
-          stroke="#111"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-      </g>
-    </svg>
-  );
-}
 
 // ── Component ───────────────────────────────────────────────────────────────────
 export default function OurBrandsSection() {
@@ -235,15 +146,14 @@ export default function OurBrandsSection() {
       });
     }
 
-    // Update each logo's position - ALL logos visible like solar system
+    // Update each logo's position - ALL logos 100% visible and clear in all directions/degrees
     brandCardRefs.current.forEach((el, i) => {
       if (!el) return;
       const { x, y, zIndex, depth } = computeOrbitState(i, N, orbitRotation, vw);
       
-      // All logos same size, all visible - like planets in solar system
-      const finalScale = 0.85; // Same size for all logos
-      // All logos visible at all times - only slight opacity change for depth
-      const finalOpacity = depth > 0 ? 1.0 : 0.7; // Front logos fully visible, back logos slightly faded
+      // Clear, large, crisp scale at every angle with subtle front-facing pop
+      const finalScale = depth > 0.4 ? 1.06 : 0.96;
+      const finalOpacity = 1.0; // 100% visible and clear at every degree
 
       gsap.set(el, {
         x,
@@ -291,7 +201,7 @@ export default function OurBrandsSection() {
       ref={sectionRef}
       id="our-brands"
       className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80"
-      style={{ minHeight: "100vh" }}
+      style={{ height: "110vh" }}
     >
       {/* ── PINNED VIEWPORT ──────────────────────────────────────────────────── */}
       <div
@@ -343,16 +253,16 @@ export default function OurBrandsSection() {
         </div>
 
         {/* ── SVG ORBITAL RING ─────────────────────────────────────────────── */}
-        {/* Subtle dashed ellipse traces the brand orbit path centered at 68% */}
+        {/* Subtle dashed ellipse traces the brand orbit path centered at 65% x, 58% y */}
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ zIndex: 3 }}
           viewBox="0 0 200 100"
           preserveAspectRatio="none"
         >
-          {/* Main orbit ellipse centered at 68% (136/200) */}
+          {/* Main orbit ellipse centered at 65% (130/200), 58% (58/100) */}
           <ellipse
-            cx="126" cy="70"
+            cx="130" cy="58"
             rx="54" ry="19"
             fill="none"
             stroke="rgba(0,0,0,0.09)"
@@ -361,16 +271,16 @@ export default function OurBrandsSection() {
           />
           {/* Inner accent halo */}
           <ellipse
-            cx="126" cy="70"
+            cx="130" cy="58"
             rx="14" ry="5"
             fill="none"
             stroke="rgba(237,38,144,0.15)"
             strokeWidth="0.12"
           />
           {/* Radial connector accents */}
-          <line x1="136" y1="50" x2="190" y2="50" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.4 1.5" />
-          <line x1="136" y1="50" x2="109" y2="33" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
-          <line x1="136" y1="50" x2="109" y2="67" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
+          <line x1="130" y1="58" x2="184" y2="58" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.4 1.5" />
+          <line x1="130" y1="58" x2="103" y2="41" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
+          <line x1="130" y1="58" x2="103" y2="75" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
         </svg>
 
         {/* ── SECTION HEADER (top) ─────────────────────────────────────────── */}
@@ -403,16 +313,14 @@ export default function OurBrandsSection() {
           </div>
         </header>
 
-        {/* ── ORBITING BLACK UMBRELLA (decorative, rotates around orbit ring) ── */}
-        <OrbitingUmbrella />
-
-        {/* ── BRAND LOGOS ORBIT (Solar System Style - right side, 6 brands) ── */}
+        {/* ── BRAND LOGOS ORBIT (Solar System Style - shifted down to 58%) ── */}
         <div
           id="brand-orbit-center"
           className="absolute pointer-events-none"
-          style={{ top: "50%", left: "65%", zIndex: 20 }}
+          style={{ top: "58%", left: "65%", zIndex: 20 }}
           aria-label="Brand orbit"
         >
+
           {BRANDS.map((brand, i) => (
             <div
               key={brand.id}
@@ -426,24 +334,24 @@ export default function OurBrandsSection() {
               }}
             >
               <div
-                className="flex items-center justify-center p-3.5 rounded-xl border border-zinc-200/90 hover:border-[#ed2690]/40 transition-colors"
+                className="flex items-center justify-center p-2 sm:p-2.5 rounded-xl border border-zinc-200/90 hover:border-[#ed2690]/60 transition-all duration-300"
                 style={{
                   backgroundColor: "#ffffff",
-                  boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-                  width: "144px",
-                  height: "84px",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.07)",
+                  width: "142px",
+                  height: "72px",
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={brand.logo}
                   alt={`${brand.name} logo`}
-                  className="w-auto h-auto object-contain"
+                  className="w-full h-full object-contain select-none scale-105"
                   style={{
-                    maxWidth: "134px",
-                    maxHeight: "72px",
+                    maxWidth: "128px",
+                    maxHeight: "58px",
                   }}
-                  loading="lazy"
+                  loading="eager"
                 />
               </div>
             </div>
