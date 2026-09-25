@@ -48,19 +48,19 @@ export default function CustomizeUmbrellaPage() {
         />
 
         {/* Customization Options */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-zinc-900 mb-12 text-center">
+            <h2 className="text-3xl font-bold text-zinc-900 mb-8 sm:mb-12 text-center">
               Customization Options
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px] lg:gap-[50px]">
               {customizationOptions.map((option, idx) => {
                 const Icon = option.icon;
                 return (
                   <div
                     key={idx}
-                    className="bg-white/40 backdrop-blur-md rounded-3xl p-8 border border-white/60 hover:shadow-2xl hover:border-[#ed2690] transition-all duration-500 group"
+                    className="bg-white/40 backdrop-blur-md rounded-3xl p-[30px] lg:p-[50px] border border-white/60 hover:shadow-2xl hover:border-[#ed2690] transition-all duration-500 group"
                   >
                     <div className="w-16 h-16 bg-[#ed2690]/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#ed2690] transition-colors">
                       <Icon className="w-8 h-8 text-[#ed2690] group-hover:text-white transition-colors" />
@@ -89,14 +89,14 @@ export default function CustomizeUmbrellaPage() {
         </section>
 
         {/* Process Section */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="bg-white rounded-3xl p-8 md:p-12 border border-zinc-200 shadow-lg">
+            <div className="bg-white rounded-3xl p-[30px] lg:p-[50px] border border-zinc-200 shadow-lg">
               <h2 className="text-3xl font-bold text-zinc-900 mb-8 text-center">
                 How It Works
               </h2>
 
-              <div className="grid md:grid-cols-5 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-[20px] lg:gap-[30px]">
                 <div className="text-center">
                   <div className="w-12 h-12 bg-[#ed2690] text-white rounded-full flex items-center justify-center mx-auto mb-4 font-black">
                     1
@@ -110,7 +110,7 @@ export default function CustomizeUmbrellaPage() {
                     2
                   </div>
                   <h4 className="font-bold text-zinc-900 mb-2">Select Options</h4>
-                  <p className="text-xs text-zinc-600">Pick colors & materials</p>
+                  <p className="text-xs text-zinc-600">Pick colors &amp; materials</p>
                 </div>
 
                 <div className="text-center">
@@ -118,7 +118,7 @@ export default function CustomizeUmbrellaPage() {
                     3
                   </div>
                   <h4 className="font-bold text-zinc-900 mb-2">Upload Artwork</h4>
-                  <p className="text-xs text-zinc-600">Send logo & designs</p>
+                  <p className="text-xs text-zinc-600">Send logo &amp; designs</p>
                 </div>
 
                 <div className="text-center">
@@ -129,7 +129,7 @@ export default function CustomizeUmbrellaPage() {
                   <p className="text-xs text-zinc-600">Approve prototype</p>
                 </div>
 
-                <div className="text-center">
+                <div className="text-center col-span-2 md:col-span-1">
                   <div className="w-12 h-12 bg-[#ed2690] text-white rounded-full flex items-center justify-center mx-auto mb-4 font-black">
                     5
                   </div>
@@ -142,10 +142,10 @@ export default function CustomizeUmbrellaPage() {
         </section>
 
         {/* Requirements */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 text-white">
+            <div className="grid md:grid-cols-2 gap-[30px] lg:gap-[50px]">
+              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-[30px] lg:p-[50px] text-white">
                 <h3 className="text-2xl font-bold mb-4">Minimum Order Quantity</h3>
                 <ul className="space-y-3 text-sm">
                   <li className="flex items-center gap-2">
@@ -163,7 +163,7 @@ export default function CustomizeUmbrellaPage() {
                 </ul>
               </div>
 
-              <div className="bg-gradient-to-br from-[#ed2690] to-[#c71f7a] rounded-3xl p-8 text-white">
+              <div className="bg-gradient-to-br from-[#ed2690] to-[#c71f7a] rounded-3xl p-[30px] lg:p-[50px] text-white">
                 <h3 className="text-2xl font-bold mb-4">Production Timeline</h3>
                 <ul className="space-y-3 text-sm">
                   <li className="flex items-center gap-2">
@@ -185,8 +185,8 @@ export default function CustomizeUmbrellaPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="px-6 md:px-12 pb-24">
-          <div className="max-w-4xl mx-auto text-center bg-white rounded-3xl p-12 border border-zinc-200 shadow-xl">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
+          <div className="max-w-4xl mx-auto text-center bg-white rounded-3xl p-[30px] lg:p-[50px] border border-zinc-200 shadow-xl">
             <Sparkles className="w-16 h-16 mx-auto mb-6 text-[#ed2690]" />
             <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 mb-4">
               Ready to Start Customizing?

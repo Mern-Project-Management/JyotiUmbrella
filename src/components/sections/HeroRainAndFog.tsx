@@ -126,39 +126,7 @@ export default function HeroRainAndFog({ isDark = false }: HeroRainAndFogProps) 
       aria-hidden="true"
     >
       {/* 
-        Fog Atmosphere:
-        Center area is kept 100% clear and fog-free for crisp 3D umbrella visibility.
-        Fog is confined exclusively to the bottom-left and bottom-right corners.
-      */}
-
-      {/* 
-        Layer 3: Bottom-Left Corner Light Black Fog (Reduced to 40% intensity, rising bottom-to-top)
-      */}
-      <div
-        className="absolute left-0 bottom-0 w-[45vw] sm:w-[38vw] max-w-[560px] h-[54vh] max-h-[540px] pointer-events-none select-none transition-opacity duration-700 z-[2]"
-        style={{
-          background: isDark
-            ? "radial-gradient(ellipse 95% 85% at 0% 100%, rgba(0, 0, 0, 0.55) 0%, rgba(5, 8, 14, 0.35) 35%, rgba(12, 16, 25, 0.15) 65%, transparent 100%), linear-gradient(to top right, rgba(0, 0, 0, 0.45) 0%, rgba(5, 8, 14, 0.20) 45%, transparent 80%)"
-            : "radial-gradient(ellipse 95% 85% at 0% 100%, rgba(0, 0, 0, 0.40) 0%, rgba(8, 12, 18, 0.26) 35%, rgba(18, 24, 34, 0.12) 65%, transparent 100%), linear-gradient(to top right, rgba(0, 0, 0, 0.30) 0%, rgba(10, 15, 22, 0.16) 45%, transparent 80%)",
-          filter: "blur(28px)",
-        }}
-      />
-
-      {/* 
-        Layer 4: Bottom-Right Corner Light Black Fog (Reduced to 40% intensity, rising bottom-to-top)
-      */}
-      <div
-        className="absolute right-0 bottom-0 w-[48vw] sm:w-[42vw] max-w-[620px] h-[56vh] max-h-[560px] pointer-events-none select-none transition-opacity duration-700 z-[2]"
-        style={{
-          background: isDark
-            ? "radial-gradient(ellipse 95% 85% at 100% 100%, rgba(0, 0, 0, 0.58) 0%, rgba(5, 8, 14, 0.38) 35%, rgba(12, 16, 25, 0.18) 65%, transparent 100%), linear-gradient(to top left, rgba(0, 0, 0, 0.48) 0%, rgba(5, 8, 14, 0.22) 45%, transparent 80%)"
-            : "radial-gradient(ellipse 95% 85% at 100% 100%, rgba(0, 0, 0, 0.42) 0%, rgba(8, 12, 18, 0.28) 35%, rgba(18, 24, 34, 0.14) 65%, transparent 100%), linear-gradient(to top left, rgba(0, 0, 0, 0.32) 0%, rgba(10, 15, 22, 0.18) 45%, transparent 80%)",
-          filter: "blur(30px)",
-        }}
-      />
-
-      {/* 
-        Layer 3: Slow Rain Droplets Canvas
+        Slow Rain Droplets Canvas
         Gentle cinematic slow precipitation strictly contained within hero
       */}
       <canvas

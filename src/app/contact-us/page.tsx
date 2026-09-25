@@ -66,9 +66,9 @@ export default function ContactUsPage() {
         </div>
 
         {/* Main Content Area strictly max-w-[1408px] matching Navbar & PageBanner */}
-        <div className="relative z-10 w-full max-w-[1408px] mx-auto px-6 md:px-12 pb-24 space-y-20">
+        <div className="relative z-10 w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] space-y-[30px] lg:space-y-[50px]">
           {/* Top Section: Contact Info Cards + Send Message Form */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[30px] lg:gap-[50px] items-start">
             {/* Left Column: Contact Information Cards (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               <div>

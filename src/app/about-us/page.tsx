@@ -21,9 +21,9 @@ export default function AboutUsPage() {
         />
 
         {/* Company Overview */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="bg-white/40 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/60 shadow-xl">
+            <div className="bg-white/40 backdrop-blur-md rounded-3xl p-[30px] lg:p-[50px] border border-white/60 shadow-xl">
               <h2 className="main-title text-zinc-900 mb-6">Who We <strong className="font-bold">Are.</strong></h2>
               <div className="space-y-4 text-zinc-600 leading-relaxed font-light">
                 <p>
@@ -49,10 +49,10 @@ export default function AboutUsPage() {
         </section>
 
         {/* Stats Section */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-gradient-to-br from-[#ed2690] to-[#c71f7a] rounded-2xl p-8 text-white text-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px] lg:gap-[50px]">
+              <div className="bg-gradient-to-br from-[#ed2690] to-[#c71f7a] rounded-2xl p-[30px] text-white text-center">
                 <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Award className="w-7 h-7" />
                 </div>
@@ -60,7 +60,7 @@ export default function AboutUsPage() {
                 <div className="text-sm uppercase tracking-wider opacity-90">Years Experience</div>
               </div>
 
-              <div className="bg-gradient-to-br from-zinc-900 to-zinc-700 rounded-2xl p-8 text-white text-center">
+              <div className="bg-gradient-to-br from-zinc-900 to-zinc-700 rounded-2xl p-[30px] text-white text-center">
                 <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <TrendingUp className="w-7 h-7" />
                 </div>
@@ -68,7 +68,7 @@ export default function AboutUsPage() {
                 <div className="text-sm uppercase tracking-wider opacity-90">Units Annually</div>
               </div>
 
-              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white text-center">
+              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-[30px] text-white text-center">
                 <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Users className="w-7 h-7" />
                 </div>
@@ -76,7 +76,7 @@ export default function AboutUsPage() {
                 <div className="text-sm uppercase tracking-wider opacity-90">Team Members</div>
               </div>
 
-              <div className="bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-8 text-white text-center">
+              <div className="bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-[30px] text-white text-center">
                 <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Globe className="w-7 h-7" />
                 </div>
@@ -88,10 +88,10 @@ export default function AboutUsPage() {
         </section>
 
         {/* Mission & Vision */}
-        <section className="px-6 md:px-12 pb-24">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white/40 backdrop-blur-md rounded-3xl p-8 border border-white/60 shadow-xl">
+            <div className="grid md:grid-cols-2 gap-[30px] lg:gap-[50px]">
+              <div className="bg-white/40 backdrop-blur-md rounded-3xl p-[30px] lg:p-[50px] border border-white/60 shadow-xl">
                 <h3 className="text-2xl font-light text-zinc-900 mb-4 tracking-tight">Our Mission</h3>
                 <p className="text-zinc-600 leading-relaxed font-light">
                   To provide superior quality umbrellas that combine functionality,
@@ -100,7 +100,7 @@ export default function AboutUsPage() {
                 </p>
               </div>
 
-              <div className="bg-white/40 backdrop-blur-md rounded-3xl p-8 border border-white/60 shadow-xl">
+              <div className="bg-white/40 backdrop-blur-md rounded-3xl p-[30px] lg:p-[50px] border border-white/60 shadow-xl">
                 <h3 className="text-2xl font-light text-zinc-900 mb-4 tracking-tight">Our Vision</h3>
                 <p className="text-zinc-600 leading-relaxed font-light">
                   To be the most trusted and innovative umbrella manufacturer globally,

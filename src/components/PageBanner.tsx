@@ -8,6 +8,7 @@ interface PageBannerProps {
   breadcrumbItems: Array<{ label: string; href?: string }>;
   icon?: React.ReactNode;
   highlightText?: string;
+  className?: string;
 }
 
 export default function PageBanner({
@@ -17,12 +18,13 @@ export default function PageBanner({
   breadcrumbItems,
   icon,
   highlightText,
+  className,
 }: PageBannerProps) {
   const trimmed = title.trim();
   const lastSpace = trimmed.lastIndexOf(" ");
 
   return (
-    <div className="relative w-full min-h-[480px] md:min-h-[380px] lg:min-h-[460px] overflow-hidden mb-12 flex flex-col justify-center pt-28 sm:pt-32 md:pt-28 lg:pt-30 pb-10 md:pb-12">
+    <div className={`relative w-full min-h-[480px] md:min-h-[380px] lg:min-h-[460px] overflow-hidden flex flex-col justify-center pt-28 sm:pt-32 md:pt-28 lg:pt-30 pb-10 md:pb-12 mb-[30px] lg:mb-[50px] ${className || ""}`}>
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
@@ -38,7 +40,7 @@ export default function PageBanner({
 
       {/* Content with safe clearance below fixed navbar */}
       <div className="relative z-10 w-full">
-        <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12">
+        <div className="w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px]">
           <div className="max-w-3xl">
             {/* Breadcrumbs - Positioned cleanly below the navbar */}
             <div className="mb-6 mt-1">

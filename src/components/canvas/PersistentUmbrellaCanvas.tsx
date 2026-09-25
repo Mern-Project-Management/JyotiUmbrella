@@ -31,6 +31,7 @@ export default function PersistentUmbrellaCanvas() {
   });
 
   const mouseOffsetRef = useRef({ x: 0, y: 0 });
+  const ctaDragRotationRef = useRef<number>(0);
 
   // Animation scrub refs for opening/closing the umbrella during scroll
   const centerMixerRef = useRef<THREE.AnimationMixer | null>(null);
@@ -41,7 +42,9 @@ export default function PersistentUmbrellaCanvas() {
 
   // Canopy color management across sections
   const canopyMaterialsRef = useRef<THREE.MeshStandardMaterial[]>([]);
-  const targetCanopyColorRef = useRef(new THREE.Color("#141416"));
+  const fabricMaterialsRef = useRef<THREE.MeshStandardMaterial[]>([]);
+  const activeCanvasTextureRef = useRef<THREE.CanvasTexture | null>(null);
+  const targetCanopyColorRef = useRef(new THREE.Color("#111215"));
 
   useEffect(() => {
     const container = mountRef.current;
@@ -67,7 +70,7 @@ export default function PersistentUmbrellaCanvas() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.34;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
@@ -90,29 +93,23 @@ export default function PersistentUmbrellaCanvas() {
     camera.position.set(0, 0, 2.75);
     camera.lookAt(0, 0, 0);
 
-    // 4. Studio Lighting Setup - Pristine studio illumination for light theme
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcdd6df, 1.15);
+    // 4. Studio Lighting Setup - Matching Feature Products luxury studio illumination
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x333333, 1.4);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffbf5, 3.2);
-    keyLight.position.set(-1.2, 3.2, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 4.2);
+    keyLight.position.set(-1.2, 3.6, 2.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 0.1;
-    keyLight.shadow.camera.far = 8;
-    keyLight.shadow.camera.left = -1.2;
-    keyLight.shadow.camera.right = 1.2;
-    keyLight.shadow.camera.top = 1.5;
-    keyLight.shadow.camera.bottom = -1.0;
-    keyLight.shadow.normalBias = 0.002;
+    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xd9e5f0, 1.2);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 1.4);
     fillLight.position.set(3, 1, 2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 2.6);
-    rimLight.position.set(0, 2.2, -2.8);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 3.6);
+    rimLight.position.set(0, 2, -2.8);
     scene.add(rimLight);
 
     // Floor contact shadow receiver
@@ -171,6 +168,7 @@ export default function PersistentUmbrellaCanvas() {
 
         // Configure shadows and clone canopy materials for dynamic color transitions
         const canopyMats: THREE.MeshStandardMaterial[] = [];
+        const fabricMats: THREE.MeshStandardMaterial[] = [];
         model.traverse((child) => {
           if (child instanceof THREE.Mesh) {
             child.castShadow = true;
@@ -199,11 +197,20 @@ export default function PersistentUmbrellaCanvas() {
                 ) {
                   canopyMats.push(m as THREE.MeshStandardMaterial);
                 }
+                // Specifically fabric canopy panels that receive custom print texture
+                if (
+                  name.includes("canopy") ||
+                  name.includes("alternate") ||
+                  childName.includes("canopypanel")
+                ) {
+                  fabricMats.push(m as THREE.MeshStandardMaterial);
+                }
               });
             }
           }
         });
         canopyMaterialsRef.current = canopyMats;
+        fabricMaterialsRef.current = fabricMats;
 
         groupCenter.add(model);
 
@@ -235,6 +242,11 @@ export default function PersistentUmbrellaCanvas() {
             centerActionRef.current = centerAction;
           }
         }
+
+        // Always apply brand name (defaults to "JYOTI UMBRELLA")
+        const initialCustomName =
+          (typeof window !== "undefined" && (window as any).__CTA_CUSTOM_NAME) || "JYOTI UMBRELLA";
+        applyCustomNameToCanopy(initialCustomName);
       },
       undefined,
       (err) => {
@@ -299,10 +311,13 @@ export default function PersistentUmbrellaCanvas() {
       const catEl = document.getElementById("product-categories");
       const brandsEl = document.getElementById("our-brands");
       const whyEl = document.getElementById("why-choose-us") || document.getElementById("why-choose-us-2");
+      const ctaEl = document.getElementById("cta");
+      const ctaDockEl = document.getElementById("cta-umbrella-dock");
 
       const catRect = catEl ? catEl.getBoundingClientRect() : null;
       const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
       const whyRect = whyEl ? whyEl.getBoundingClientRect() : null;
+      const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
 
       const lerp = (a: number, b: number, factor: number) => a + (b - a) * factor;
 
@@ -377,14 +392,44 @@ export default function PersistentUmbrellaCanvas() {
         targetTransformRef.current.rz = 0.0;
         targetTransformRef.current.opacity = 1.0;
       }
-      // E. Completely past Our Brands
+      // E. Inside CTA Section: Reached CTA, docks into cta-umbrella-dock with open/close animation!
+      else if (ctaRect && ctaRect.top < windowH && ctaRect.bottom > 0) {
+        const ctaPos = getDockWorldPos(ctaDockEl);
+        const isMobile = window.innerWidth < 1024;
+        const defaultCtaX = isMobile ? 0 : -0.52;
+        const defaultCtaY = 0.0;
+
+        targetTransformRef.current.x = ctaPos ? ctaPos.x : defaultCtaX;
+        targetTransformRef.current.y = ctaPos ? ctaPos.y : defaultCtaY;
+        targetTransformRef.current.z = 0.0;
+        targetTransformRef.current.scale = isMobile ? 0.78 : 0.92;
+        targetTransformRef.current.rx = 0.18;
+        targetTransformRef.current.rz = 0.0;
+
+        // Smooth fade-in on arrival, fade-out when leaving
+        const enterProgress = Math.max(0, Math.min(1, (windowH - ctaRect.top) / (windowH * 0.35)));
+        const exitProgress = Math.max(0, Math.min(1, ctaRect.bottom / (windowH * 0.35)));
+        targetTransformRef.current.opacity = Math.min(enterProgress, exitProgress);
+
+        // Canopy color in CTA: default to active chosen color
+        const activeColor =
+          (typeof window !== "undefined" && (window as any).__CTA_UMBRELLA_COLOR) ||
+          "#111215";
+        targetCanopyColorRef.current.set(activeColor);
+
+        // Ensure default brand texture ("JYOTI UMBRELLA") is active in CTA
+        if (!activeCanvasTextureRef.current) {
+          const activeName =
+            (typeof window !== "undefined" && (window as any).__CTA_CUSTOM_NAME) || "JYOTI UMBRELLA";
+          applyCustomNameToCanopy(activeName);
+        }
+      }
+      // F. Completely outside active sections
       else {
         targetTransformRef.current.opacity = 0.0;
       }
 
-      // Who We Are entry & umbrella opening logic:
-      // Forward scroll: smoothly opens umbrella
-      // Reverse scroll: smoothly closes umbrella
+      // Who We Are entry & umbrella opening logic across sections:
       const whoEnteredProgress = (windowH - whoRect.top) / windowH;
       const whoPin =
         typeof window !== "undefined" && (window as any).ScrollTrigger
@@ -396,7 +441,16 @@ export default function PersistentUmbrellaCanvas() {
           ? (window as any).__WHO_WE_ARE_PIN_PROGRESS
           : undefined;
 
-      if (catEl && catEl.getBoundingClientRect().top <= windowH * 0.7) {
+      if (ctaRect && ctaRect.top < windowH && ctaRect.bottom > 0) {
+        // In CTA Section:
+        if (typeof (window as any).__CTA_UMBRELLA_TARGET_OPEN === "number") {
+          targetOpenRef.current = (window as any).__CTA_UMBRELLA_TARGET_OPEN;
+        } else {
+          // Automatic scroll-triggered open: smoothly opens when entering CTA
+          const ctaProgress = (windowH - ctaRect.top) / windowH;
+          targetOpenRef.current = ctaProgress >= 0.30 ? 1.0 : 0.0;
+        }
+      } else if (catEl && catEl.getBoundingClientRect().top <= windowH * 0.7) {
         // Inside Product Categories or beyond: umbrella stays 100% open
         targetOpenRef.current = 1.0;
       } else if (whoRect.top >= windowH * 0.75 || whoEnteredProgress < 0.25) {
@@ -464,9 +518,16 @@ export default function PersistentUmbrellaCanvas() {
       // Smooth color transition for canopy (Yellow just like in premium category)
       if (canopyMaterialsRef.current.length > 0) {
         canopyMaterialsRef.current.forEach((mat) => {
-          mat.color.lerp(targetCanopyColorRef.current, 0.08);
-          mat.roughness = 0.35;
-          mat.metalness = 0.35;
+          if (mat.map) {
+            // When custom print texture is active, base material color must be pure white
+            // so texture colors (the fabric color + custom name) are rendered accurately without darkening!
+            mat.color.set(0xffffff);
+          } else {
+            mat.color.lerp(targetCanopyColorRef.current, 0.08);
+          }
+          // Exact luxury hydrophobic pongee satin sheen from Feature Products section
+          mat.roughness = 0.38;
+          mat.metalness = 0.26;
         });
       }
 
@@ -492,11 +553,20 @@ export default function PersistentUmbrellaCanvas() {
       // Check which section we're in
       const whoWeAreEl = document.getElementById("who-we-are");
       const brandsEl = document.getElementById("our-brands");
+      const ctaEl = document.getElementById("cta");
       const whoRect = whoWeAreEl ? whoWeAreEl.getBoundingClientRect() : null;
       const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
+      const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
       
       const isInWhoWeAre = whoRect && whoRect.top < window.innerHeight && whoRect.bottom > 0;
       const isInBrands = brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0;
+      const isInCta = ctaRect && ctaRect.top < window.innerHeight && ctaRect.bottom > 0;
+
+      // Consume any drag rotation delta emitted from CTA dock interaction
+      if (typeof (window as any).__CTA_DRAG_DELTA === "number") {
+        ctaDragRotationRef.current += (window as any).__CTA_DRAG_DELTA;
+        (window as any).__CTA_DRAG_DELTA = 0;
+      }
 
       const maxPinnedScroll = brandsRect ? brandsRect.height - window.innerHeight : 0;
       const scrolledInBrands = brandsRect ? Math.max(0, -brandsRect.top) : 0;
@@ -539,6 +609,23 @@ export default function PersistentUmbrellaCanvas() {
           );
           groupCenter.scale.setScalar(0.92);
         }
+        // In CTA Section: firmly docked to cta-umbrella-dock with open/close mechanism & user rotation
+        else if (isInCta) {
+          const ctaDockEl = document.getElementById("cta-umbrella-dock");
+          const ctaPos = getDockWorldPos(ctaDockEl);
+          const isMobile = window.innerWidth < 1024;
+          const fixedX = ctaPos ? ctaPos.x : (isMobile ? 0 : -0.52);
+          const fixedY = ctaPos ? ctaPos.y : 0.0;
+
+          groupCenter.position.set(fixedX, fixedY, 0.0);
+          groupCenter.rotation.order = "YXZ";
+          groupCenter.rotation.set(
+            cur.rx,
+            elapsed * 0.18 + ctaDragRotationRef.current,
+            0.0 // Level horizontally: left and right rims at identical height!
+          );
+          groupCenter.scale.setScalar(cur.scale);
+        }
         // Other sections and transitions (including descent from upper side and smooth exit):
         else {
           groupCenter.position.set(
@@ -571,12 +658,187 @@ export default function PersistentUmbrellaCanvas() {
 
     render();
 
+    // Apply custom name onto the 3D umbrella canopy as a dynamic CanvasTexture
+    function applyCustomNameToCanopy(text: string) {
+      const targetMats =
+        fabricMaterialsRef.current.length > 0
+          ? fabricMaterialsRef.current
+          : canopyMaterialsRef.current;
+      if (!targetMats || targetMats.length === 0) return;
+
+      // Always default to "JYOTI UMBRELLA" when text is empty
+      const trimmed = (text || "").trim() || "JYOTI UMBRELLA";
+
+      // Create a 2048x2048 ultra-crisp canvas texture with bespoke luxury typography
+      const canvas = document.createElement("canvas");
+      canvas.width = 2048;
+      canvas.height = 2048;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      // 1. Fill background with current selected canopy color
+      const curColorHex = "#" + targetCanopyColorRef.current.getHexString().toLowerCase();
+      ctx.fillStyle = curColorHex;
+      ctx.fillRect(0, 0, 2048, 2048);
+
+      // 2. Custom name color: White on Black umbrella, Black on all other umbrella colors
+      const hsl = { h: 0, s: 0, l: 0 };
+      targetCanopyColorRef.current.getHSL(hsl);
+
+      // Check specifically if the canopy is black (e.g. #141416 Obsidian Black)
+      const isBlackUmbrella =
+        curColorHex === "#111215" ||
+        curColorHex === "#141416" ||
+        curColorHex === "#000000" ||
+        curColorHex === "#111111" ||
+        curColorHex === "#18181b" ||
+        hsl.l < 0.18;
+
+      const printColor = isBlackUmbrella ? "#FFFFFF" : "#000000";
+      const goldAccent = isBlackUmbrella ? "#F59E0B" : "#000000";
+      const subtitleColor = isBlackUmbrella ? "rgba(255, 255, 255, 0.85)" : "rgba(0, 0, 0, 0.78)";
+
+      // 3. Imprint location: centered horizontally on the lower panel gore
+      // In GLTF UV space with flipY = false:
+      // V = 0 is apex (top, Y = 0), V = 1.0 is rim (bottom, Y = 2048).
+      // Y ≈ 1360 is the wide, flat, prominent lower section of the gore!
+      const cx = 1024;
+      const cy = 1360;
+
+      ctx.save();
+      // Un-mirror: The 3D umbrella mesh outer canopy UV coordinates run right-to-left.
+      // Mirroring horizontally around center cx ensures the custom name reads normally left-to-right!
+      ctx.translate(cx, cy);
+      ctx.scale(-1, 1);
+      ctx.translate(-cx, -cy);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // A. Luxury Jyoti Arch Emblem
+      ctx.fillStyle = goldAccent;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 145);
+      ctx.lineTo(cx + 22, cy - 124);
+      ctx.lineTo(cx, cy - 103);
+      ctx.lineTo(cx - 22, cy - 124);
+      ctx.closePath();
+      ctx.fill();
+
+      // Flanking wings/lines
+      ctx.strokeStyle = goldAccent;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx - 150, cy - 124);
+      ctx.lineTo(cx - 36, cy - 124);
+      ctx.moveTo(cx + 36, cy - 124);
+      ctx.lineTo(cx + 150, cy - 124);
+      ctx.stroke();
+
+      // B. Custom Name Typography (Increased size for bold, unmistakable prominence)
+      const nameUpper = trimmed.toUpperCase();
+      let fontSize = 126;
+      if (nameUpper.length > 18) {
+        fontSize = 82;
+      } else if (nameUpper.length > 12) {
+        fontSize = 102;
+      }
+
+      ctx.font = `900 ${fontSize}px "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.fillStyle = printColor;
+      ctx.shadowColor = isBlackUmbrella ? "rgba(0, 0, 0, 0.9)" : "rgba(255, 255, 255, 0.35)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
+      ctx.fillText(nameUpper, cx, cy);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // C. Premium underline divider
+      ctx.strokeStyle = goldAccent;
+      ctx.lineWidth = 5;
+      const barHalfW = Math.min(380, Math.max(160, nameUpper.length * fontSize * 0.33));
+      ctx.beginPath();
+      ctx.moveTo(cx - barHalfW, cy + fontSize * 0.58 + 14);
+      ctx.lineTo(cx + barHalfW, cy + fontSize * 0.58 + 14);
+      ctx.stroke();
+
+      // Center diamond
+      ctx.fillStyle = goldAccent;
+      ctx.beginPath();
+      ctx.arc(cx, cy + fontSize * 0.58 + 14, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // D. Edition Tagline
+      ctx.fillStyle = subtitleColor;
+      ctx.font = `800 32px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      const isDefaultBrand = nameUpper === "JYOTI UMBRELLA" || nameUpper === "JYOTI";
+      const tagline = isDefaultBrand
+        ? "ORIGINAL HERITAGE • SINCE 1968"
+        : "BESPOKE EDITION • JYOTI";
+      ctx.fillText(tagline, cx, cy + fontSize * 0.58 + 58);
+
+      ctx.restore();
+
+      // 4. Create Three.js Texture with GLTF-compatible mapping
+      if (activeCanvasTextureRef.current) {
+        activeCanvasTextureRef.current.dispose();
+      }
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.flipY = false; // GLTF meshes expect top-left = (0,0), flipY must be false!
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.generateMipmaps = true;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      if (renderer) {
+        texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      }
+      texture.needsUpdate = true;
+      activeCanvasTextureRef.current = texture;
+
+      targetMats.forEach((mat) => {
+        mat.map = texture;
+        mat.color.set(0xffffff);
+        mat.needsUpdate = true;
+      });
+    };
+
+    // Event listeners for CTA interactivity
+    const onCtaOpenChange = (e: Event) => {
+      const custom = e as CustomEvent;
+      if (typeof custom.detail?.open === "number") {
+        targetOpenRef.current = custom.detail.open;
+      }
+    };
+    const onCtaColorChange = (e: Event) => {
+      const custom = e as CustomEvent;
+      if (custom.detail?.color) {
+        targetCanopyColorRef.current.set(custom.detail.color);
+        const activeName = (window as any).__CTA_CUSTOM_NAME || "";
+        if (activeName) {
+          setTimeout(() => applyCustomNameToCanopy(activeName), 30);
+        }
+      }
+    };
+    const onCtaNameChange = (e: Event) => {
+      const custom = e as CustomEvent;
+      const name = custom.detail?.name ?? "";
+      (window as any).__CTA_CUSTOM_NAME = name;
+      applyCustomNameToCanopy(name);
+    };
+
+    window.addEventListener("cta-umbrella-open-change", onCtaOpenChange);
+    window.addEventListener("cta-umbrella-color-change", onCtaColorChange);
+    window.addEventListener("cta-umbrella-name-change", onCtaNameChange);
+
     return () => {
       isDisposed = true;
       cancelAnimationFrame(animId);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("cta-umbrella-open-change", onCtaOpenChange);
+      window.removeEventListener("cta-umbrella-color-change", onCtaColorChange);
+      window.removeEventListener("cta-umbrella-name-change", onCtaNameChange);
       if (renderer) {
         try {
           renderer.dispose();

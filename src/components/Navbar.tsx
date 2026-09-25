@@ -18,6 +18,16 @@ export default function Navbar() {
     setIsHomePage(window.location.pathname === '/');
     
     const handleScroll = () => {
+      // Keep navbar transparent while inside the fullscreen precision timeline section
+      const timelineEl = document.getElementById("precision-timeline-fullscreen");
+      if (timelineEl) {
+        const rect = timelineEl.getBoundingClientRect();
+        if (rect.top <= 70 && rect.bottom >= 70) {
+          setScrolled(false);
+          return;
+        }
+      }
+
       if (isHomePage) {
         // Original behavior for home page
         const whoEl = document.getElementById("who-we-are");

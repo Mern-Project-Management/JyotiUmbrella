@@ -48,9 +48,9 @@ export default function CorporateSolutionsPage() {
         />
 
         {/* Solutions Grid */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px] lg:gap-[50px]">
               {solutions.map((solution, idx) => {
                 const Icon = solution.icon;
                 return (
@@ -67,7 +67,7 @@ export default function CorporateSolutionsPage() {
                       </div>
                     </div>
 
-                    <div className="p-8">
+                    <div className="p-[30px] lg:p-[50px]">
                       <h3 className="text-2xl font-bold text-zinc-900 mb-3">
                         {solution.title}
                       </h3>
@@ -83,14 +83,14 @@ export default function CorporateSolutionsPage() {
         </section>
 
         {/* Features Section */}
-        <section className="px-6 md:px-12 pb-16">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="bg-white rounded-3xl p-8 md:p-12 border border-zinc-200 shadow-lg">
+            <div className="bg-white rounded-3xl p-[30px] lg:p-[50px] border border-zinc-200 shadow-lg">
               <h2 className="text-3xl font-bold text-zinc-900 mb-8 text-center">
                 Why Choose Us for Corporate Orders?
               </h2>
               
-              <div className="grid md:grid-cols-3 gap-8">
+              <div className="grid md:grid-cols-3 gap-[30px] lg:gap-[50px]">
                 <div className="text-center">
                   <div className="text-4xl font-black text-[#ed2690] mb-2">500+</div>
                   <div className="text-sm uppercase tracking-wider text-zinc-600">
@@ -139,8 +139,8 @@ export default function CorporateSolutionsPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="px-6 md:px-12 pb-24">
-          <div className="max-w-4xl mx-auto text-center bg-gradient-to-br from-[#ed2690] to-[#c71f7a] rounded-3xl p-12 text-white">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
+          <div className="max-w-4xl mx-auto text-center bg-gradient-to-br from-[#ed2690] to-[#c71f7a] rounded-3xl p-[30px] lg:p-[50px] text-white">
             <Briefcase className="w-16 h-16 mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Ready to Place a Corporate Order?

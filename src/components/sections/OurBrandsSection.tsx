@@ -90,14 +90,20 @@ function computeOrbitState(
   const x = rx * Math.cos(angle);
   const y = ry * Math.sin(angle);
 
-  // depth: cos(angle) → 1=front (angle≈0), -1=back (angle≈π)
-  const depth = Math.cos(angle);
+  // Depth along tilt axis: y > 0 is bottom (front/near viewer), y <= 0 is top (back/behind canopy)
+  const depth = ry !== 0 ? y / ry : 0; // -1 (topmost, furthest back) to +1 (bottommost, nearest front)
   const t = (depth + 1) / 2; // 0=back, 1=front
 
   // Clear, visible, high-contrast at EVERY angle and direction (no washing out)
   const scale = 0.94 + 0.12 * t;
   const opacity = 1.0; // 100% visible at every degree
-  const zIndex = Math.round(10 + t * 25);
+
+  // zIndex layering relative to PersistentUmbrellaCanvas (z-index: 20):
+  // Upper side (y <= 0): BEHIND umbrella canopy (5..15 < 20)
+  // Bottom side (y > 0): FRONT of umbrella shaft & handle (25..35 > 20)
+  const zIndex = y > 0
+    ? Math.round(25 + (y / ry) * 10)  // 25..35 -> in front of 3D umbrella handle
+    : Math.round(5 + ((ry + y) / ry) * 10); // 5..15 -> behind 3D umbrella canopy
 
   return { x, y, scale, opacity, zIndex, depth, t };
 }
@@ -262,7 +268,7 @@ export default function OurBrandsSection() {
         >
           {/* Main orbit ellipse centered at 65% (130/200), 58% (58/100) */}
           <ellipse
-            cx="130" cy="58"
+            cx="130" cy="65"
             rx="54" ry="19"
             fill="none"
             stroke="rgba(0,0,0,0.09)"
@@ -271,7 +277,7 @@ export default function OurBrandsSection() {
           />
           {/* Inner accent halo */}
           <ellipse
-            cx="130" cy="58"
+            cx="130" cy="65"
             rx="14" ry="5"
             fill="none"
             stroke="rgba(237,38,144,0.15)"
@@ -304,7 +310,7 @@ export default function OurBrandsSection() {
                 <strong className="font-black text-black">Multiple identities.</strong>
               </h2>
               <p
-                className="mt-2 text-[11.5px] leading-relaxed max-w-[28ch] hidden lg:block text-zinc-500 font-normal"
+                className="mt-2 text-[16px] leading-relaxed max-w-[34ch] hidden lg:block text-zinc-500 font-normal"
               >
                 Discover the brands, collections and ideas that shape our
                 world of weather protection.
@@ -317,7 +323,7 @@ export default function OurBrandsSection() {
         <div
           id="brand-orbit-center"
           className="absolute pointer-events-none"
-          style={{ top: "58%", left: "65%", zIndex: 20 }}
+          style={{ top: "65%", left: "65%" }}
           aria-label="Brand orbit"
         >
 
@@ -334,7 +340,7 @@ export default function OurBrandsSection() {
               }}
             >
               <div
-                className="flex items-center justify-center p-2 sm:p-2.5 rounded-xl border border-zinc-200/90 hover:border-[#ed2690]/60 transition-all duration-300"
+                className="flex items-center justify-center p-1 sm:p-1.5 rounded-xl border border-zinc-200/90 hover:border-[#ed2690]/60 transition-all duration-300 overflow-hidden"
                 style={{
                   backgroundColor: "#ffffff",
                   boxShadow: "0 8px 24px rgba(0,0,0,0.07)",
@@ -346,10 +352,10 @@ export default function OurBrandsSection() {
                 <img
                   src={brand.logo}
                   alt={`${brand.name} logo`}
-                  className="w-full h-full object-contain select-none scale-105"
+                  className="w-full h-full object-contain select-none scale-125"
                   style={{
-                    maxWidth: "128px",
-                    maxHeight: "58px",
+                    maxWidth: "136px",
+                    maxHeight: "66px",
                   }}
                   loading="eager"
                 />

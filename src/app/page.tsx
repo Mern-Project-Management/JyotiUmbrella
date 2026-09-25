@@ -44,14 +44,14 @@ export default function Home() {
       {/* 5. Section 4: Why Choose Us — scroll video */}
       {/* <WhyChooseUsSection /> */}
 
-      {/* 5b. Why Choose Us 2 — marquee cards */}
-      <WhyChooseUs2 />
 
       {/* 6. Section 5: Feature Products (White / Light Module · Umbrella Left + Push-in) */}
       <FeatureProductsSection />
 
       {/* 7. Section 6: Testimonials (Black / Dark Module · Umbrella Center Reduced) */}
       <TestimonialSection />
+      {/* 5b. Why Choose Us 2 — marquee cards */}
+      <WhyChooseUs2 />
 
       {/* 8. Section 7: CTA (White / Light Module · Umbrella Center Heroic) */}
       <CtaNewSection />

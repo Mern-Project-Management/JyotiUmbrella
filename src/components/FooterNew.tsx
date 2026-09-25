@@ -71,7 +71,7 @@ export default function FooterNew() {
   return (
     <footer
       id="footer"
-      className="relative w-full bg-[#08090d] text-zinc-400 border-t border-zinc-800/80 pt-16 sm:pt-20 pb-12 overflow-hidden"
+      className="relative w-full bg-[#08090d] text-zinc-400 border-t border-zinc-800/80 py-[30px] lg:py-[50px] overflow-hidden"
     >
       {/* Subtle background ambient glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
@@ -79,9 +79,9 @@ export default function FooterNew() {
         <div className="absolute bottom-0 left-10 w-[500px] h-[300px] bg-zinc-800/[0.15] rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1408px] mx-auto px-6 md:px-12">
+      <div className="relative z-10 w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px]">
         {/* Top Header Row: Brand Mission Statement & Newsletter Box */}
-        <div className="pb-14 border-b border-zinc-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <div className="pb-[30px] lg:pb-[50px] border-b border-zinc-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-[30px] lg:gap-[50px]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ed2690] mb-3">
               <Sparkles className="w-3.5 h-3.5" />
@@ -134,7 +134,7 @@ export default function FooterNew() {
         </div>
 
         {/* Main Links Grid (5 columns) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 py-14 border-b border-zinc-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[30px] lg:gap-[50px] py-[30px] lg:py-[50px] border-b border-zinc-800/80">
           {/* Brand Info & Contact Column (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-6">
             <Link href="/" className="inline-block relative h-20 w-32 sm:w-36">
@@ -276,7 +276,7 @@ export default function FooterNew() {
         </div>
 
         {/* Bottom Bar: Copyright, Made in India, Scroll To Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-normal">
+        <div className="pt-[30px] lg:pt-[50px] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-normal">
           <div className="flex items-center gap-2">
             <span>&copy; {new Date().getFullYear()} Jyoti Umbrella Co. All rights reserved.</span>
           </div>

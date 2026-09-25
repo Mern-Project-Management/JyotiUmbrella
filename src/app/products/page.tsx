@@ -51,9 +51,9 @@ export default function ProductsPage() {
         />
 
         {/* Filter Section */}
-        <section className="px-6 md:px-12 mb-12 relative z-10">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex items-center gap-4 mb-6">
               <Filter className="w-5 h-5 text-[#7faa8a]" />
               <span className="text-sm font-light text-zinc-900 uppercase tracking-wider">
                 Filter by Type
@@ -64,7 +64,7 @@ export default function ProductsPage() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(tag)}
-                  className={`px-6 py-2.5 rounded-full text-sm font-light uppercase tracking-wider transition-all duration-300 ${
+                  className={`px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-light uppercase tracking-wider transition-all duration-300 ${
                     selectedTag === tag
                       ? "bg-[#7faa8a] text-white shadow-lg scale-105"
                       : "bg-white/60 backdrop-blur-sm text-zinc-900 hover:bg-white border border-white/40"
@@ -78,9 +78,9 @@ export default function ProductsPage() {
         </section>
 
         {/* Products Grid */}
-        <section className="px-6 md:px-12 pb-24 relative z-10">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] lg:gap-[50px]">
               {filteredCategories.map((category) => (
                 <Link
                   href={`/products/${category.slug}`}
@@ -108,7 +108,7 @@ export default function ProductsPage() {
                   </div>
 
                   {/* Content */}
-                  <div className="p-6">
+                  <div className="p-6 sm:p-[30px]">
                     <h3 className="text-2xl font-light text-zinc-900 mb-2 group-hover:text-[#7faa8a] transition-colors tracking-tight">
                       {category.name}
                     </h3>
@@ -150,8 +150,8 @@ export default function ProductsPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="px-6 md:px-12 pb-24 relative z-10">
-          <div className="max-w-4xl mx-auto text-center bg-white/40 backdrop-blur-md rounded-3xl p-12 border border-white/60">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
+          <div className="max-w-4xl mx-auto text-center bg-white/40 backdrop-blur-md rounded-3xl p-[30px] lg:p-[50px] border border-white/60">
             <h2 className="text-3xl md:text-4xl font-light text-zinc-900 mb-4 tracking-tight">
               Need Help Choosing?
             </h2>

@@ -53,9 +53,9 @@ export default function BrandsPage() {
         />
 
         {/* Brands Grid */}
-        <section className="px-6 md:px-12 pb-24">
+        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px]">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px] lg:gap-[50px]">
               {brands.map((brand) => (
                 <div
                   key={brand.id}
@@ -68,7 +68,7 @@ export default function BrandsPage() {
                     </div>
                   </div>
 
-                  <div className="p-8">
+                  <div className="p-[30px] lg:p-[50px]">
                     <h3 className="text-3xl font-light text-zinc-900 mb-2 tracking-tight">
                       {brand.name}
                     </h3>
