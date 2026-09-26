@@ -299,14 +299,14 @@ export default function FacilityCapabilities3D() {
     <section
       ref={containerRef}
       id="facility-capabilities-3d"
-      className="relative w-full lg:h-screen lg:min-h-screen lg:max-h-screen bg-[#f8fafc] text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-[30px] lg:py-0 px-[30px] lg:px-[50px] select-none z-10"
+      className="relative w-full lg:h-screen lg:min-h-screen lg:max-h-screen bg-transparent text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-[30px] lg:py-0 px-[30px] lg:px-[50px] select-none z-10"
     >
       {/* Background Soft Studio Ambient Radial Glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 50% 50%, rgba(237,38,144,0.035) 0%, rgba(248,250,252,0.8) 60%, #f8fafc 100%)",
+            "radial-gradient(ellipse 70% 50% at 50% 50%, rgba(237,38,144,0.035) 0%, rgba(222,216,231,0.4) 60%, transparent 100%)",
         }}
       />
 

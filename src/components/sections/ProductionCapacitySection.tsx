@@ -146,7 +146,7 @@ export default function ProductionCapacitySection() {
     <section
       ref={sectionRef}
       id="production-capacity"
-      className="relative w-full py-[30px] lg:py-[50px] bg-[#f8fafc] text-zinc-900 overflow-hidden"
+      className="relative w-full py-[30px] lg:py-[50px] bg-transparent text-zinc-900 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-[30px] lg:px-[50px]">
         {/* Main Light Card Container with Soft Pink Glow & Crisp Border */}

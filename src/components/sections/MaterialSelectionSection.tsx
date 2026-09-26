@@ -224,7 +224,7 @@ export default function MaterialSelectionSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#f8fafc] text-zinc-900 overflow-hidden"
+      className="relative w-full bg-transparent text-zinc-900 overflow-hidden"
     >
       {/* Subtle architectural dot grid texture */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />

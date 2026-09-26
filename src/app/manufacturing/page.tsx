@@ -15,7 +15,14 @@ export default function ManufacturingPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white overflow-x-hidden">
+      <main className="min-h-screen bg-gradient-to-b from-[#ded8e7]/30 via-[#f5f2f8]/30 to-[#ece7f2]/30 text-zinc-900 selection:bg-[#ed2690] selection:text-white overflow-x-hidden relative">
+        {/* Atmospheric ambient glows matching banner2.png lavender/lilac studio tones */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+          <div className="absolute top-[12%] right-[8%] w-[600px] h-[600px] bg-[#c3b8d2]/25 rounded-full blur-[140px]" />
+          <div className="absolute top-[45%] left-[5%] w-[500px] h-[500px] bg-[#ed2690]/[0.035] rounded-full blur-[140px]" />
+          <div className="absolute top-[75%] right-[10%] w-[550px] h-[550px] bg-[#beb2cd]/20 rounded-full blur-[140px]" />
+        </div>
+
         {/* Banner */}
         <PageBanner
           title="Advanced Manufacturing"
@@ -23,7 +30,7 @@ export default function ManufacturingPage() {
           description="State-of-the-art facilities combining precision automation with skilled craftsmanship. Every umbrella undergoes rigorous quality control to ensure durability and performance."
           breadcrumbItems={[{ label: "Manufacturing" }]}
           icon={<Factory className="w-8 h-8 text-[#ed2690]" />}
-          backgroundImage="/banner4.png"
+          backgroundImage="/banner2.png"
         />
 
         {/* 1. Facility Capabilities - 3D Scroll Perspective Cards */}
