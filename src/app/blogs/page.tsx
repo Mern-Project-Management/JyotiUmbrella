@@ -89,6 +89,7 @@ export default function BlogsPage() {
           description="Dive into the world of weather protection, design innovation, and craftsmanship."
           breadcrumbItems={[{ label: "Blogs" }]}
           icon={<BookOpen className="w-8 h-8 text-[#e83193]" />}
+          backgroundImage="/banner4.png"
         />
 
         {/* Subtle atmospheric ambient glow */}

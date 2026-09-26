@@ -21,6 +21,7 @@ export default function IndiaPresencePage() {
           description="With a robust distribution network spanning across India, Jyoti Umbrella ensures our storm-defense umbrellas and rainwear reach commercial hubs, distributors, and customers in every corner of the nation."
           breadcrumbItems={[{ label: "India Presence" }]}
           icon={<Globe className="w-8 h-8 text-[#ed2690]" />}
+          backgroundImage="/banner1.png"
         />
         {/* HERO SECTION: Match reference layout & map with exact mb-[30px] lg:mb-[50px] */}
         <IndiaMapSection />

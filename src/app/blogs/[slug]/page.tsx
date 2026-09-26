@@ -98,6 +98,7 @@ export default function BlogDetailPage({
             { label: blog.title },
           ]}
           icon={<BookOpen className="w-8 h-8 text-[#e83193]" />}
+          backgroundImage="/banner4.png"
         />
 
         {/* Artistic Ambient Background Elements using blog.svg */}

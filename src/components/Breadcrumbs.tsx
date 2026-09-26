@@ -26,7 +26,7 @@ export default function Breadcrumbs({ items, variant = "default" }: BreadcrumbsP
           <li>
             <Link
               href="/"
-              className="flex items-center gap-2 text-[#ec2991]/60 hover:text-white transition-colors"
+              className="flex items-center gap-2 text-white hover:text-white transition-colors"
             >
               <Home className="w-4 h-4" />
               <span className="font-medium">Home</span>

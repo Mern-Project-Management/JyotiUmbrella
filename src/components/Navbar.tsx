@@ -1,20 +1,94 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ChevronRight, Menu, X, ChevronDown } from "lucide-react";
+import { Sparkles, ChevronRight, Menu, X, ChevronDown, Building2, MapPin, Sliders, ArrowRight, Layers } from "lucide-react";
 import { PRODUCT_CATEGORIES } from "@/data/productCategoriesData";
 
-export default function Navbar() {
+interface NavbarProps {
+  forceSolid?: boolean;
+}
+
+export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreInfoDropdownOpen, setMoreInfoDropdownOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [isHomePage, setIsHomePage] = useState(false);
 
+  const productsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const moreInfoTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const productsScrollRef = useRef<HTMLDivElement | null>(null);
+  const moreInfoScrollRef = useRef<HTMLDivElement | null>(null);
+
+  // Smooth hover handlers with grace delay
+  const handleProductsEnter = () => {
+    if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
+    if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
+    setMoreInfoDropdownOpen(false);
+    setProductsDropdownOpen(true);
+  };
+
+  const handleProductsLeave = () => {
+    if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
+    productsTimeoutRef.current = setTimeout(() => {
+      setProductsDropdownOpen(false);
+    }, 180);
+  };
+
+  const handleMoreInfoEnter = () => {
+    if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
+    if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
+    setProductsDropdownOpen(false);
+    setMoreInfoDropdownOpen(true);
+  };
+
+  const handleMoreInfoLeave = () => {
+    if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
+    moreInfoTimeoutRef.current = setTimeout(() => {
+      setMoreInfoDropdownOpen(false);
+    }, 180);
+  };
+
+  // Prevent wheel events inside dropdown from scrolling the outer window
   useEffect(() => {
-    // Check if current page is home page
+    const el = productsScrollRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      e.stopPropagation();
+      const { deltaY } = e;
+      const isAtTop = el.scrollTop <= 0 && deltaY < 0;
+      const isAtBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && deltaY > 0;
+      if (isAtTop || isAtBottom) {
+        e.preventDefault();
+      }
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest("[data-nav-dropdown]")) {
+        setProductsDropdownOpen(false);
+        setMoreInfoDropdownOpen(false);
+      }
+    };
+    document.addEventListener("click", handleClickOutside);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+      if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
+      if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Check current page
     setIsHomePage(window.location.pathname === '/');
     
     const handleScroll = () => {
@@ -38,7 +112,7 @@ export default function Navbar() {
           setScrolled(window.scrollY > 800);
         }
       } else {
-        // For all other pages: white navbar after 10% scroll
+        // For all other pages (including About Us): white navbar after 10% scroll
         const scrollPercentage = (window.scrollY / window.innerHeight) * 100;
         setScrolled(scrollPercentage > 10);
       }
@@ -49,10 +123,12 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHomePage]);
 
+  const isSolid = forceSolid || scrolled;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 ${
-        scrolled
+        isSolid
           ? "bg-white/95 backdrop-blur-md border-b border-zinc-200/80 shadow-sm text-zinc-900"
           : "bg-transparent border-transparent text-black"
       }`}
@@ -85,51 +161,96 @@ export default function Navbar() {
           
           {/* Products Dropdown */}
           <div
-            className="relative group"
-            onMouseEnter={() => setProductsDropdownOpen(true)}
-            onMouseLeave={() => setProductsDropdownOpen(false)}
+            className="relative"
+            data-nav-dropdown="true"
+            onMouseEnter={handleProductsEnter}
+            onMouseLeave={handleProductsLeave}
           >
             <Link
               href="/products"
-              className="flex items-center gap-1 hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
-            >
-              Products
-              <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
-            </Link>
-            <div
-              className={`absolute top-full left-0 mt-2 w-80 bg-white/95 backdrop-blur-xl border border-zinc-200 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ease-out origin-top ${
-                productsDropdownOpen 
-                  ? 'opacity-100 visible scale-100 translate-y-0' 
-                  : 'opacity-0 invisible scale-95 -translate-y-2'
+              className={`flex items-center gap-1.5 py-1 transition-colors hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] ${
+                productsDropdownOpen ? "text-[#ed2690]" : ""
               }`}
             >
-              <div className="p-2 max-h-[400px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-300 scrollbar-track-transparent">
-                <Link
-                  href="/products"
-                  className="block px-4 py-3 hover:bg-zinc-50 rounded-lg transition-all text-sm font-semibold text-zinc-900 hover:text-[#ed2690] border-b border-zinc-100 mb-2"
+              <span>Products</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                  productsDropdownOpen ? "rotate-180 text-[#ed2690]" : "text-zinc-500"
+                }`}
+              />
+            </Link>
+
+            {/* Dropdown Container with seamless hit bridge */}
+            <div
+              data-lenis-prevent="true"
+              className={`absolute top-full left-0 pt-2 w-[440px] z-50 transition-all duration-200 ease-out origin-top-left ${
+                productsDropdownOpen
+                  ? "opacity-100 visible scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 invisible scale-[0.97] -translate-y-1.5 pointer-events-none"
+              }`}
+            >
+              <div className="normal-case bg-white/95 backdrop-blur-2xl border border-zinc-200/90 rounded-2xl shadow-2xl shadow-zinc-900/10 overflow-hidden text-zinc-900">
+                {/* Header */}
+                <div className="px-4 py-3 bg-zinc-50/80 border-b border-zinc-100 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[#ed2690]" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                      Engineered Umbrella Lineup
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-200/60 text-zinc-600 uppercase">
+                    {PRODUCT_CATEGORIES.length} Categories
+                  </span>
+                </div>
+
+                {/* Scrollable list with isolated scroll and prevent Lenis hijacking */}
+                <div
+                  ref={productsScrollRef}
+                  data-lenis-prevent="true"
+                  className="p-2 max-h-[380px] overflow-y-auto overscroll-contain divide-y divide-zinc-50/50 scrollbar-thin scrollbar-thumb-zinc-300 hover:scrollbar-thumb-zinc-400 scrollbar-track-transparent"
                 >
-                  All Categories →
-                </Link>
-                {PRODUCT_CATEGORIES.map((category) => (
-                  <Link
-                    key={category.id}
-                    href={`/products/${category.slug}`}
-                    className="block px-4 py-2.5 hover:bg-zinc-50 rounded-lg transition-all group/item"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-2 h-2 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: category.theme.color }}
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="text-sm font-medium text-zinc-900 group-hover/item:text-[#ed2690] transition-colors truncate">
-                          {category.name}
+                  {PRODUCT_CATEGORIES.map((category) => (
+                    <Link
+                      key={category.id}
+                      href={`/products/${category.slug}`}
+                      onClick={() => setProductsDropdownOpen(false)}
+                      className="group/item flex items-center justify-between p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200"
+                    >
+                      <div className="flex items-center gap-3 min-w-0 pr-2">
+                        <div
+                          className="w-3 h-3 rounded-full flex-shrink-0 ring-2 ring-white shadow-xs transition-transform duration-200 group-hover/item:scale-110"
+                          style={{ backgroundColor: category.theme.color }}
+                        />
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[13px] font-semibold text-zinc-900 group-hover/item:text-[#ed2690] transition-colors truncate">
+                              {category.name}
+                            </span>
+                            <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500 group-hover/item:bg-pink-50 group-hover/item:text-[#ed2690] transition-colors flex-shrink-0">
+                              {category.tag}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-zinc-500 group-hover/item:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
+                            {category.headline}
+                          </p>
                         </div>
-                        <div className="text-xs text-zinc-500 truncate">{category.tag}</div>
                       </div>
-                    </div>
+                      <ChevronRight className="w-4 h-4 text-zinc-300 group-hover/item:text-[#ed2690] group-hover/item:translate-x-0.5 transition-all flex-shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Footer */}
+                <div className="p-2 bg-zinc-50/80 border-t border-zinc-100">
+                  <Link
+                    href="/products"
+                    onClick={() => setProductsDropdownOpen(false)}
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white hover:bg-pink-50/60 border border-zinc-200/80 hover:border-[#ed2690]/40 transition-all text-xs font-semibold text-zinc-800 hover:text-[#ed2690] group/all shadow-xs"
+                  >
+                    <span>Explore All Umbrella Models & Specs</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover/all:text-[#ed2690] group-hover/all:translate-x-1 transition-all" />
                   </Link>
-                ))}
+                </div>
               </div>
             </div>
           </div>
@@ -165,35 +286,115 @@ export default function Navbar() {
           {/* More Info Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setMoreInfoDropdownOpen(true)}
-            onMouseLeave={() => setMoreInfoDropdownOpen(false)}
+            data-nav-dropdown="true"
+            onMouseEnter={handleMoreInfoEnter}
+            onMouseLeave={handleMoreInfoLeave}
           >
-            <button className="flex items-center gap-1 hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all">
-              More Info
-              <ChevronDown className="w-3.5 h-3.5" />
+            <button
+              onClick={() => setMoreInfoDropdownOpen((prev) => !prev)}
+              className={`flex items-center gap-1.5 py-1 transition-colors hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] cursor-pointer ${
+                moreInfoDropdownOpen ? "text-[#ed2690]" : ""
+              }`}
+            >
+              <span>More Info</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                  moreInfoDropdownOpen ? "rotate-180 text-[#ed2690]" : "text-zinc-500"
+                }`}
+              />
             </button>
-            {moreInfoDropdownOpen && (
-              <div className="absolute top-full right-0 mt-2 w-64 bg-white border border-zinc-200 rounded-xl shadow-xl z-50 overflow-hidden">
-                <Link
-                  href="/corporate-solutions"
-                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors border-b border-zinc-100"
-                >
-                  Corporate Solutions
-                </Link>
-                <Link
-                  href="/india-presence"
-                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors border-b border-zinc-100"
-                >
-                  India Presence
-                </Link>
-                <Link
-                  href="/customize-umbrella"
-                  className="block px-4 py-3 hover:bg-zinc-50 hover:text-[#ed2690] transition-colors"
-                >
-                  Customize Umbrella
-                </Link>
+
+            {/* Dropdown Container with seamless hit bridge */}
+            <div
+              data-lenis-prevent="true"
+              className={`absolute top-full right-0 pt-2 w-80 z-50 transition-all duration-200 ease-out origin-top-right ${
+                moreInfoDropdownOpen
+                  ? "opacity-100 visible scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 invisible scale-[0.97] -translate-y-1.5 pointer-events-none"
+              }`}
+            >
+              <div
+                ref={moreInfoScrollRef}
+                data-lenis-prevent="true"
+                className="normal-case bg-white/95 backdrop-blur-2xl border border-zinc-200/90 rounded-2xl shadow-2xl shadow-zinc-900/10 overflow-hidden text-zinc-900 p-2 overscroll-contain"
+              >
+                <div className="px-3 pt-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-600 flex items-center justify-between">
+                  <span>Corporate & Services</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
+                </div>
+
+                <div className="space-y-1">
+                  <Link
+                    href="/corporate-solutions"
+                    onClick={() => setMoreInfoDropdownOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center flex-shrink-0 text-[#ed2690] group-hover/link:scale-105 transition-transform">
+                      <Building2 className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
+                          Corporate Solutions
+                        </span>
+                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-pink-50 text-[#ed2690]">
+                          B2B
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
+                        Custom branding & bulk enterprise gifting
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/india-presence"
+                    onClick={() => setMoreInfoDropdownOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center flex-shrink-0 text-amber-600 group-hover/link:scale-105 transition-transform">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
+                          India Presence
+                        </span>
+                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">
+                          28+ States
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
+                        Nationwide retail and logistics network
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/customize-umbrella"
+                    onClick={() => setMoreInfoDropdownOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 group-hover/link:scale-105 transition-transform">
+                      <Sliders className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
+                          Customize Umbrella
+                        </span>
+                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
+                          Custom
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
+                        Tailored frames, fabrics, handles & prints
+                      </p>
+                    </div>
+                  </Link>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </nav>
 
@@ -225,7 +426,10 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-zinc-200 px-6 py-6 space-y-3 text-left shadow-lg text-zinc-900">
+        <div
+          data-lenis-prevent="true"
+          className="md:hidden bg-white/95 backdrop-blur-xl border-b border-zinc-200 px-6 py-6 space-y-3 text-left shadow-lg text-zinc-900 max-h-[85vh] overflow-y-auto overscroll-contain"
+        >
           <Link
             href="/about-us"
             onClick={() => setMobileMenuOpen(false)}

@@ -9,6 +9,7 @@ interface PageBannerProps {
   icon?: React.ReactNode;
   highlightText?: string;
   className?: string;
+  backgroundImage?: string;
 }
 
 export default function PageBanner({
@@ -19,6 +20,7 @@ export default function PageBanner({
   icon,
   highlightText,
   className,
+  backgroundImage = "/banner1.png",
 }: PageBannerProps) {
   const trimmed = title.trim();
   const lastSpace = trimmed.lastIndexOf(" ");
@@ -28,8 +30,8 @@ export default function PageBanner({
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/banner.png"
-          alt="Umbrella Background"
+          src={backgroundImage || "/banner1.png"}
+          alt={title || "Umbrella Background"}
           fill
           className="object-cover md:object-[70%_center] xl:object-center"
           priority
@@ -40,7 +42,7 @@ export default function PageBanner({
 
       {/* Content with safe clearance below fixed navbar */}
       <div className="relative z-10 w-full">
-        <div className="w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px]">
+        <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12">
           <div className="max-w-3xl">
             {/* Breadcrumbs - Positioned cleanly below the navbar */}
             <div className="mb-6 mt-1">
@@ -76,7 +78,7 @@ export default function PageBanner({
                   <span className="font-light">
                     {lastSpace !== -1 ? trimmed.slice(0, lastSpace) + " " : ""}
                   </span>
-                  <span className="font-semibold text-[#ed2891]">
+                  <span className="font-medium ">
                     {lastSpace !== -1 ? trimmed.slice(lastSpace + 1) : trimmed}
                   </span>
                 </>

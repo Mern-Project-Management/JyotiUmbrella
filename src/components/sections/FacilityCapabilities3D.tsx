@@ -137,15 +137,13 @@ function CapabilityCardContent({ card }: { card: CapabilityCard }) {
 }
 
 export default function FacilityCapabilities3D() {
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const desktopCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const mobileCardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const wrapper = wrapperRef.current;
     const container = containerRef.current;
-    if (!wrapper || !container) return;
+    if (!container) return;
 
     const mm = gsap.matchMedia();
 
@@ -153,16 +151,6 @@ export default function FacilityCapabilities3D() {
     mm.add("(min-width: 1024px)", () => {
       const cards = desktopCardRefs.current.filter(Boolean) as HTMLDivElement[];
       if (cards.length !== 3) return;
-
-      // Pin FacilityCapabilities3D across the full scroll distance of wrapper for seamless curtain overlap
-      ScrollTrigger.create({
-        trigger: wrapper,
-        start: "top top",
-        end: "bottom top",
-        pin: container,
-        pinSpacing: false,
-        anticipatePin: 1,
-      });
 
       // Initial positions for 3D assembly
       gsap.set(cards[0], {
@@ -200,13 +188,17 @@ export default function FacilityCapabilities3D() {
 
       const xOffset = 106;
 
-      // Fast snappy card assembly during first 850px of scroll
+      // Pinned card assembly with pinSpacing: true
+      // Once assembled and observed, FacilityCapabilities3D unpins cleanly and scrolls away completely so the previous section is GONE FULLY.
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: wrapper,
+          trigger: container,
           start: "top top",
           end: "+=850",
+          pin: true,
+          pinSpacing: true,
           scrub: 0.45,
+          anticipatePin: 1,
         },
       });
 
@@ -304,93 +296,88 @@ export default function FacilityCapabilities3D() {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative w-full">
-      <section
-        ref={containerRef}
-        id="facility-capabilities-3d"
-        className="relative w-full lg:h-screen lg:min-h-screen lg:max-h-screen bg-[#f8fafc] text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-[30px] lg:py-0 px-[30px] lg:px-[50px] select-none z-10 mb-[30px] lg:mb-0"
-      >
-        {/* Background Soft Studio Ambient Radial Glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 50% at 50% 50%, rgba(237,38,144,0.035) 0%, rgba(248,250,252,0.8) 60%, #f8fafc 100%)",
-          }}
-        />
+    <section
+      ref={containerRef}
+      id="facility-capabilities-3d"
+      className="relative w-full lg:h-screen lg:min-h-screen lg:max-h-screen bg-[#f8fafc] text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-[30px] lg:py-0 px-[30px] lg:px-[50px] select-none z-10"
+    >
+      {/* Background Soft Studio Ambient Radial Glow */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 50% 50%, rgba(237,38,144,0.035) 0%, rgba(248,250,252,0.8) 60%, #f8fafc 100%)",
+        }}
+      />
 
-        {/* Header */}
-        <div className="relative z-20 text-center max-w-2xl mx-auto mb-6 sm:mb-8 md:mb-10 px-[30px] lg:px-[50px]">
-          <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-2 sm:mb-2.5 inline-flex items-center gap-2.5">
-            <span className="w-5 h-px bg-[#ed2690]" />
-            <span className="font-bold text-zinc-700">01 — FACILITY CAPABILITIES</span>
-            <span className="w-5 h-px bg-[#ed2690]" />
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-zinc-950 tracking-tight leading-tight mb-2">
-            Advanced <strong className="font-extrabold text-black">Manufacturing Standards</strong>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-zinc-600 max-w-lg mx-auto font-normal leading-relaxed">
-            Explore our automated assembly lines, stress chambers, and certified benchmarks.
-          </p>
+      {/* Header */}
+      <div className="relative z-20 text-center max-w-2xl mx-auto mb-6 sm:mb-8 md:mb-10 px-[30px] lg:px-[50px]">
+        <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-2 sm:mb-2.5 inline-flex items-center gap-2.5">
+          <span className="w-5 h-px bg-[#ed2690]" />
+          <span className="font-bold text-zinc-700">01 — FACILITY CAPABILITIES</span>
+          <span className="w-5 h-px bg-[#ed2690]" />
         </div>
 
-        {/* 1. Mobile & Tablet Single Column Layout (Screen < 1024px) */}
-        <div className="lg:hidden w-full max-w-lg mx-auto flex flex-col gap-[30px] z-20 overflow-hidden py-1">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-zinc-950 tracking-tight leading-tight mb-2">
+          Advanced <strong className="font-extrabold text-black">Manufacturing Standards</strong>
+        </h2>
+
+        <p className="text-xs sm:text-sm text-zinc-600 max-w-lg mx-auto font-normal leading-relaxed">
+          Explore our automated assembly lines, stress chambers, and certified benchmarks.
+        </p>
+      </div>
+
+      {/* 1. Mobile & Tablet Single Column Layout (Screen < 1024px) */}
+      <div className="lg:hidden w-full max-w-lg mx-auto flex flex-col gap-[30px] z-20 overflow-hidden py-1">
+        {CAPABILITY_CARDS.map((card, idx) => (
+          <div
+            key={`mobile-${card.id}`}
+            ref={(el) => {
+              mobileCardRefs.current[idx] = el;
+            }}
+            style={{
+              willChange: "transform, opacity",
+              backgroundColor: "#ffffff",
+              border: `1.5px solid ${card.accentColor}35`,
+              boxShadow: `inset 0 0 32px ${card.accentColor}18, inset 0 2px 4px rgba(255,255,255,0.9), 0 16px 36px -8px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.12)`,
+            }}
+            className="relative w-full min-h-[220px] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 text-zinc-900 flex flex-col justify-between overflow-hidden shadow-sm group cursor-pointer transition-all duration-300 hover:scale-[1.01]"
+          >
+            <CapabilityCardContent card={card} />
+          </div>
+        ))}
+      </div>
+
+      {/* 2. Desktop 3D Perspective 3-Column Assembly (Screen >= 1024px) */}
+      <div className="hidden lg:flex relative z-10 w-full max-w-6xl h-[300px] items-center justify-center [perspective:1400px]">
+        <div className="relative w-[330px] xl:w-[360px] h-[240px] flex items-center justify-center [transform-style:preserve-3d]">
           {CAPABILITY_CARDS.map((card, idx) => (
             <div
-              key={`mobile-${card.id}`}
+              key={`desktop-${card.id}`}
               ref={(el) => {
-                mobileCardRefs.current[idx] = el;
+                desktopCardRefs.current[idx] = el;
               }}
               style={{
                 willChange: "transform, opacity",
                 backgroundColor: "#ffffff",
                 border: `1.5px solid ${card.accentColor}35`,
-                boxShadow: `inset 0 0 32px ${card.accentColor}18, inset 0 2px 4px rgba(255,255,255,0.9), 0 16px 36px -8px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.12)`,
+                boxShadow: `inset 0 0 32px ${card.accentColor}18, inset 0 2px 4px rgba(255,255,255,0.9), 0 20px 45px -10px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.12)`,
               }}
-              className="relative w-full min-h-[220px] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 text-zinc-900 flex flex-col justify-between overflow-hidden shadow-sm group cursor-pointer transition-all duration-300 hover:scale-[1.01]"
+              className="absolute inset-0 rounded-[28px] p-5 sm:p-6 text-zinc-900 flex flex-col justify-between overflow-hidden group cursor-pointer transition-all duration-300 hover:scale-[1.02]"
             >
               <CapabilityCardContent card={card} />
             </div>
           ))}
         </div>
+      </div>
 
-        {/* 2. Desktop 3D Perspective 3-Column Assembly (Screen >= 1024px) */}
-        <div className="hidden lg:flex relative z-10 w-full max-w-6xl h-[300px] items-center justify-center [perspective:1400px]">
-          <div className="relative w-[330px] xl:w-[360px] h-[240px] flex items-center justify-center [transform-style:preserve-3d]">
-            {CAPABILITY_CARDS.map((card, idx) => (
-              <div
-                key={`desktop-${card.id}`}
-                ref={(el) => {
-                  desktopCardRefs.current[idx] = el;
-                }}
-                style={{
-                  willChange: "transform, opacity",
-                  backgroundColor: "#ffffff",
-                  border: `1.5px solid ${card.accentColor}35`,
-                  boxShadow: `inset 0 0 32px ${card.accentColor}18, inset 0 2px 4px rgba(255,255,255,0.9), 0 20px 45px -10px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.12)`,
-                }}
-                className="absolute inset-0 rounded-[28px] p-5 sm:p-6 text-zinc-900 flex flex-col justify-between overflow-hidden group cursor-pointer transition-all duration-300 hover:scale-[1.02]"
-              >
-                <CapabilityCardContent card={card} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Hint - shown only on Desktop 3D assembly */}
-        <div className="hidden lg:block relative z-20 text-center pt-6">
-          <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
-            <span>Scroll down to assemble cards</span>
-          </span>
-        </div>
-      </section>
-
-      {/* Parallax overlap spacer: only needed on Desktop when pinned */}
-      <div className="hidden lg:block h-[90vh] pointer-events-none" aria-hidden="true" />
-    </div>
+      {/* Bottom Hint - shown only on Desktop 3D assembly */}
+      <div className="hidden lg:block relative z-20 text-center pt-6">
+        <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
+          <span>Scroll down to assemble cards</span>
+        </span>
+      </div>
+    </section>
   );
 }

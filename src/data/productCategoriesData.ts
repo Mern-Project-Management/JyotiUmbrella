@@ -18,6 +18,12 @@ export interface UmbrellaTheme {
   tiltZ?: number; // custom display roll
 }
 
+export interface ProductCategoryImage {
+  src: string;
+  label: string;
+  type: "duo" | "open" | "closed";
+}
+
 export interface ProductCategory {
   id: string;
   name: string;
@@ -29,6 +35,12 @@ export interface ProductCategory {
   link: string;
   tag: string;
   theme: UmbrellaTheme;
+  images: {
+    duo: string;
+    open: string;
+    closed: string;
+  };
+  gallery: ProductCategoryImage[];
 }
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
@@ -43,6 +55,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 18,
     link: "/products/automatic-umbrellas",
     tag: "Performance",
+   images: {
+      duo: "/images/products/categories/transparent-umbrellas/duo.jpg",
+      open: "/images/products/categories/transparent-umbrellas/open.jpg",
+      closed: "/images/products/categories/transparent-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/automatic-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/automatic-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/automatic-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#18181b", // 01: Obsidian Stealth Black
       alternateColor: "#111215", // Deep carbon alternate panel
@@ -70,6 +92,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 24,
     link: "/products/compact-umbrellas",
     tag: "Everyday",
+    images: {
+      duo: "/images/products/categories/premium-umbrellas/duo.jpg",
+      open: "/images/products/categories/premium-umbrellas/open.jpg",
+      closed: "/images/products/categories/premium-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/compact-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/compact-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/compact-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#f59e0b", // 02: Vibrant Amber Ochre
       alternateColor: "#fbbf24", // Warm sunlit gold panels
@@ -97,6 +129,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 16,
     link: "/products/folding-umbrellas",
     tag: "Commuter",
+    images: {
+      duo: "/images/products/categories/folding-umbrellas/duo.jpg",
+      open: "/images/products/categories/folding-umbrellas/open.jpg",
+      closed: "/images/products/categories/folding-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/folding-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/folding-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/folding-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#1d4ed8", // 03: Royal Sapphire Blue
       alternateColor: "#2563eb", // Vibrant cobalt
@@ -124,6 +166,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 12,
     link: "/products/golf-umbrellas",
     tag: "Sport",
+    images: {
+      duo: "/images/products/categories/golf-umbrellas/duo.jpg",
+      open: "/images/products/categories/golf-umbrellas/open.jpg",
+      closed: "/images/products/categories/golf-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/golf-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/golf-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/golf-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#047857", // 04: British Racing Emerald Green
       alternateColor: "#064e3b", // Deep forest dual-vent layer
@@ -151,6 +203,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 14,
     link: "/products/windproof-umbrellas",
     tag: "Extreme",
+    images: {
+      duo: "/images/products/categories/windproof-umbrellas/duo.jpg",
+      open: "/images/products/categories/windproof-umbrellas/open.jpg",
+      closed: "/images/products/categories/windproof-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/windproof-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/windproof-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/windproof-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#475569", // 05: Storm Titanium Slate Grey
       alternateColor: "#334155", // Graphite storm panel
@@ -178,6 +240,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 20,
     link: "/products/travel-umbrellas",
     tag: "Voyage",
+    images: {
+      duo: "/images/products/categories/travel-umbrellas/duo.jpg",
+      open: "/images/products/categories/travel-umbrellas/open.jpg",
+      closed: "/images/products/categories/travel-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/travel-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/travel-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/travel-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#be123c", // 06: Ruby Crimson Wine Red
       alternateColor: "#e11d48", // Rose crimson accent
@@ -206,6 +278,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 8,
     link: "/products/premium-umbrellas",
     tag: "Bespoke",
+    images: {
+      duo: "/images/products/categories/premium-umbrellas/duo.jpg",
+      open: "/images/products/categories/premium-umbrellas/open.jpg",
+      closed: "/images/products/categories/premium-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/premium-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/premium-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/premium-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#ca8a04", // 07: Champagne Warm Silk Gold
       alternateColor: "#a16207", // Deep amber woven silk
@@ -234,6 +316,16 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     productCount: 10,
     link: "/products/transparent-umbrellas",
     tag: "Editorial",
+    images: {
+      duo: "/images/products/categories/transparent-umbrellas/duo.jpg",
+      open: "/images/products/categories/transparent-umbrellas/open.jpg",
+      closed: "/images/products/categories/transparent-umbrellas/closed.jpg",
+    },
+    gallery: [
+      { src: "/images/products/categories/transparent-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
+      { src: "/images/products/categories/transparent-umbrellas/open.jpg", label: "Open Canopy", type: "open" },
+      { src: "/images/products/categories/transparent-umbrellas/closed.jpg", label: "Folded Stick", type: "closed" },
+    ],
     theme: {
       color: "#ffffff", // 08: Optical Crystal POE Dome (transmission 0.96)
       alternateColor: "#ffffff",

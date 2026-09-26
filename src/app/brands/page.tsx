@@ -50,6 +50,7 @@ export default function BrandsPage() {
           description="Discover our range of umbrella brands, each designed for specific lifestyles and weather protection needs. From premium luxury to everyday essentials."
           breadcrumbItems={[{ label: "Brands" }]}
           icon={<Tag className="w-8 h-8 text-[#ed2690]" />}
+          backgroundImage="/banner4.png"
         />
 
         {/* Brands Grid */}

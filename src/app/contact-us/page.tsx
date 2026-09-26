@@ -57,6 +57,7 @@ export default function ContactUsPage() {
           description="Have questions about our umbrellas, custom manufacturing, or corporate gifting? We're here to help you weather every forecast."
           breadcrumbItems={[{ label: "Contact Us" }]}
           icon={<Mail className="w-8 h-8 text-[#ed2690]" />}
+          backgroundImage="/banner3.png"
         />
 
         {/* Ambient atmospheric glow orbs - soft 15% touch */}

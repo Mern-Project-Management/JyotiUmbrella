@@ -45,6 +45,7 @@ export default function CustomizeUmbrellaPage() {
           description="Design umbrellas that perfectly represent your brand or personal style. Full customization options for colors, logos, materials, and more."
           breadcrumbItems={[{ label: "Customize Umbrella" }]}
           icon={<Palette className="w-8 h-8 text-[#ed2690]" />}
+          backgroundImage="/banner2.png"
         />
 
         {/* Customization Options */}

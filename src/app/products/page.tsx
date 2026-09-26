@@ -8,6 +8,8 @@ import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
 import { ArrowRight, Package, Filter } from "lucide-react";
 
+import CategoryProductCard from "@/components/products/CategoryProductCard";
+
 export default function ProductsPage() {
   const [selectedTag, setSelectedTag] = useState<string>("All");
 
@@ -22,9 +24,16 @@ export default function ProductsPage() {
     <>
       <Navbar />
       
-      <main className="min-h-screen bg-[#dacfc5] relative overflow-hidden">
+      <main className="min-h-screen bg-gradient-to-b from-[#ded8e7] via-[#f5f2f8] to-[#ece7f2] relative overflow-hidden">
+        {/* Atmospheric ambient glows matching the lavender studio banner & brand pink */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
+          <div className="absolute top-[18%] right-[10%] w-[600px] h-[600px] bg-[#c3b8d2]/25 rounded-full blur-[130px]" />
+          <div className="absolute top-[48%] left-[5%] w-[500px] h-[500px] bg-[#ed2690]/[0.035] rounded-full blur-[140px]" />
+          <div className="absolute top-[78%] right-[12%] w-[550px] h-[550px] bg-[#beb2cd]/20 rounded-full blur-[130px]" />
+        </div>
+
         {/* SVG Pattern Background */}
-        <div className="absolute inset-0 opacity-5 pointer-events-none">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none text-zinc-900">
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="umbrella-pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
@@ -47,15 +56,16 @@ export default function ProductsPage() {
           subtitle="Product Collections"
           description="Engineered for every forecast. From automatic deployment to bespoke craftsmanship, explore our complete range of premium umbrella collections."
           breadcrumbItems={[{ label: "Products" }]}
-          icon={<Package className="w-8 h-8 text-[#7faa8a]" />}
+          icon={<Package className="w-8 h-8 text-[#ed2690]" />}
+          backgroundImage="/banner2.png"
         />
 
         {/* Filter Section */}
         <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center gap-4 mb-6">
-              <Filter className="w-5 h-5 text-[#7faa8a]" />
-              <span className="text-sm font-light text-zinc-900 uppercase tracking-wider">
+              <Filter className="w-5 h-5 text-[#ed2690]" />
+              <span className="text-sm font-medium text-zinc-900 uppercase tracking-wider">
                 Filter by Type
               </span>
             </div>
@@ -64,10 +74,10 @@ export default function ProductsPage() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(tag)}
-                  className={`px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-light uppercase tracking-wider transition-all duration-300 ${
+                  className={`px-5 py-1 sm:px-6 rounded-full text-xs sm:text-sm font-medium uppercase tracking-wider transition-all duration-300 ${
                     selectedTag === tag
-                      ? "bg-[#7faa8a] text-white shadow-lg scale-105"
-                      : "bg-white/60 backdrop-blur-sm text-zinc-900 hover:bg-white border border-white/40"
+                      ? "bg-[#ed2690] text-white shadow-lg shadow-[#ed2690]/25 scale-105"
+                      : "bg-white/80 backdrop-blur-sm text-zinc-800 hover:bg-white border border-white/60 shadow-xs"
                   }`}
                 >
                   {tag}
@@ -81,93 +91,17 @@ export default function ProductsPage() {
         <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] lg:gap-[50px]">
-              {filteredCategories.map((category) => (
-                <Link
-                  href={`/products/${category.slug}`}
+              {filteredCategories.map((category, idx) => (
+                <CategoryProductCard
                   key={category.id}
-                  className="group relative bg-white/60 backdrop-blur-md rounded-2xl overflow-hidden border border-white/60 hover:border-[#7faa8a] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
-                >
-                  {/* Color Preview Bar */}
-                  <div
-                    className="h-48 w-full relative overflow-hidden"
-                    style={{
-                      background: `linear-gradient(135deg, ${category.theme.color} 0%, ${category.theme.color}dd 100%)`,
-                    }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                    <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm">
-                      <span className="text-xs font-mono font-light text-zinc-900">
-                        {category.id}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-4 left-4">
-                      <span className="inline-block px-3 py-1 rounded-full bg-white/90 text-[#7faa8a] text-xs font-light uppercase backdrop-blur-sm">
-                        {category.tag}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6 sm:p-[30px]">
-                    <h3 className="text-2xl font-light text-zinc-900 mb-2 group-hover:text-[#7faa8a] transition-colors tracking-tight">
-                      {category.name}
-                    </h3>
-                    <p className="text-sm font-mono uppercase tracking-wider text-zinc-400 mb-3 font-light">
-                      {category.headline}
-                    </p>
-                    <p className="text-sm text-zinc-700 leading-relaxed mb-4 font-light">
-                      {category.description}
-                    </p>
-
-                    {/* Specs */}
-                    <div className="space-y-2 mb-4">
-                      {category.specs.slice(0, 2).map((spec, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-2 text-xs text-zinc-600 font-light"
-                        >
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#ce615b]" />
-                          <span>{spec}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Footer */}
-                    <div className="flex items-center justify-between pt-4 border-t border-zinc-200/50">
-                      <span className="text-sm font-light text-zinc-700">
-                        {category.productCount} Products
-                      </span>
-                      <div className="flex items-center gap-2 text-[#7faa8a] font-light text-sm group-hover:gap-3 transition-all">
-                        <span>Explore</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </div>
-                    </div>
-                  </div>
-                </Link>
+                  category={category}
+                  index={idx}
+                />
               ))}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
-          <div className="max-w-4xl mx-auto text-center bg-white/40 backdrop-blur-md rounded-3xl p-[30px] lg:p-[50px] border border-white/60">
-            <h2 className="text-3xl md:text-4xl font-light text-zinc-900 mb-4 tracking-tight">
-              Need Help Choosing?
-            </h2>
-            <p className="text-lg text-zinc-700 mb-8 font-light">
-              Our experts are ready to guide you to the perfect umbrella for your
-              needs.
-            </p>
-            <Link
-              href="/#cta"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-[#7faa8a] text-white rounded-full font-light uppercase tracking-wider hover:bg-[#6d9479] transition-all shadow-lg"
-            >
-              Contact Us
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </section>
       </main>
 
       <FooterNew />

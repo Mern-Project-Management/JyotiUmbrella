@@ -79,7 +79,7 @@ export default function FooterNew() {
         <div className="absolute bottom-0 left-10 w-[500px] h-[300px] bg-zinc-800/[0.15] rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px]">
+      <div className="relative z-10 w-full max-w-[1408px] mx-auto px-6 md:px-12">
         {/* Top Header Row: Brand Mission Statement & Newsletter Box */}
         <div className="pb-[30px] lg:pb-[50px] border-b border-zinc-800/80 flex flex-col lg:flex-row lg:items-end justify-between gap-[30px] lg:gap-[50px]">
           <div className="max-w-2xl">
