@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { ProductCategory } from "@/data/productCategoriesData";
 
 interface CategoryProductCardProps {
@@ -27,7 +28,7 @@ export default function CategoryProductCard({
         <div className="relative w-full aspect-[4/3] rounded-[16px] sm:rounded-[12px] overflow-hidden bg-gradient-to-b from-[#eeeaf3] to-[#e4dfea]">
           {/* Main Clickable Image showing the clean DUO View */}
           <Link
-            href={`/products/${category.slug}`}
+            href={category.link || `/${category.slug}`}
             className="block w-full h-full relative"
             aria-label={`View ${category.name}`}
           >
@@ -51,7 +52,7 @@ export default function CategoryProductCard({
 
         {/* 2. Text Content Area */}
         <div className="pt-4 sm:pt-5">
-          <Link href={`/products/${category.slug}`}>
+          <Link href={category.link || `/${category.slug}`}>
             <h3 className="text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors leading-snug line-clamp-1">
               {category.name}
             </h3>
@@ -66,14 +67,13 @@ export default function CategoryProductCard({
       {/* 3. Card Footer (Matches Reference: Hairline Divider + Pink Link with ↗ + Muted Count) */}
       <div className="pt-3">
         <div className="border-t border-slate-100 mb-3.5" />
-        <div className="flex items-center justify-between text-xs sm:text-sm">
-          <Link
-            href={`/products/${category.slug}`}
-            className="font-bold text-[#ed2690] hover:text-[#c71f7a] inline-flex items-center gap-1 group/btn transition-colors"
-          >
-            <span>Explore Collection</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-          </Link>
+        <div className="flex items-center justify-between gap-2">
+          <InquireButton
+            href={category.link || `/${category.slug}`}
+            text="Explore"
+            size="sm"
+            variant="pink"
+          />
           <span className="text-slate-400 font-medium text-xs">
             {category.productCount} Products
           </span>

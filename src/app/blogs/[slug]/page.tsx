@@ -7,6 +7,7 @@ import blogsData from "@/data/blogs.json";
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
+import InquireButton from "@/components/ui/InquireButton";
 import {
   Calendar,
   Clock,
@@ -363,13 +364,13 @@ export default function BlogDetailPage({
                               <Link href={`/blogs/${item.slug}`}>{item.title}</Link>
                             </h4>
                             <div className="pt-3 border-t border-zinc-100 mt-auto">
-                              <Link
+                              <InquireButton
                                 href={`/blogs/${item.slug}`}
-                                className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-lg border border-[#e83193] text-[#e83193] hover:bg-[#e83193] hover:text-white transition-all text-xs font-bold uppercase tracking-wider"
-                              >
-                                <span>Read Article</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
+                                text="Read Article"
+                                size="sm"
+                                variant="pink"
+                                className="w-full justify-between"
+                              />
                             </div>
                           </div>
                         </div>
@@ -473,13 +474,13 @@ export default function BlogDetailPage({
                         className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all resize-none"
                       />
                     </div>
-                    <button
+                    <InquireButton
                       type="submit"
-                      className="w-full py-3 bg-[#e83193] hover:bg-[#cf2680] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <span>Submit Inquiry</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
+                      text="Submit Inquiry"
+                      variant="pink"
+                      size="md"
+                      className="w-full justify-between"
+                    />
                   </form>
                 )}
               </div>

@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 
 export default function FooterNew() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -121,13 +122,14 @@ export default function FooterNew() {
                   placeholder="Enter your email address..."
                   className="w-full bg-zinc-950/80 border border-zinc-700/80 rounded-xl pl-4 pr-28 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ed2690] focus:ring-2 focus:ring-[#ed2690]/20 transition-all"
                 />
-                <button
+                <InquireButton
                   type="submit"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white hover:bg-[#ed2690] text-zinc-950 hover:text-white px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 shadow-sm"
-                >
-                  <span>Join</span>
-                  <Send className="w-3 h-3" />
-                </button>
+                  text="Join"
+                  icon={Send}
+                  variant="white"
+                  size="sm"
+                  className="absolute right-1 top-1/2 -translate-y-1/2"
+                />
               </form>
             )}
           </div>
@@ -285,13 +287,13 @@ export default function FooterNew() {
             Engineered &amp; Handcrafted in Mumbai, India 🇮🇳
           </div>
 
-          <button
+          <InquireButton
             onClick={scrollToTop}
-            className="group flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white transition-all cursor-pointer text-xs font-medium"
-          >
-            <span>Back to Top</span>
-            <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
-          </button>
+            text="Back to Top"
+            icon={ArrowUp}
+            variant="dark"
+            size="sm"
+          />
         </div>
       </div>
     </footer>

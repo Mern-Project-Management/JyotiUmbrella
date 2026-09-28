@@ -7,6 +7,7 @@ import { clone as cloneModel } from "three/examples/jsm/utils/SkeletonUtils.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCT_CATEGORIES, ProductCategory } from "@/data/productCategoriesData";
+import InquireButton from "@/components/ui/InquireButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +34,11 @@ export default function ProductCategoriesSection() {
 
   // Dual-slot conveyor for right-to-left smooth transition
   const activeUmbrellaSlotRef = useRef<"A" | "B">("A");
+
+  // Transition smoothing and scroll debouncing refs
+  const isTransitioningRef = useRef<boolean>(false);
+  const targetIndexRef = useRef<number>(0);
+  const transitionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const groupARef = useRef<THREE.Group | null>(null);
   const groupBRef = useRef<THREE.Group | null>(null);
@@ -215,12 +221,20 @@ export default function ProductCategoriesSection() {
   // Smooth RIGHT-TO-LEFT conveyor movement:
   // Outgoing umbrella moves from center to left.
   // Incoming umbrella enters from right to center.
-  // BOTH move continuously from right to left smoothly!
+  // Both move continuously with smooth easing and queued updates to eliminate abrupt jumps!
   const selectCategory = useCallback(
-    (nextIdx: number) => {
-      if (nextIdx === activeIndexRef.current) return;
+    (nextIdx: number, force: boolean = false) => {
+      if (nextIdx === activeIndexRef.current && !force) return;
+
+      // If already transitioning and not a manual click override, queue the latest target index
+      if (isTransitioningRef.current && !force) {
+        targetIndexRef.current = nextIdx;
+        return;
+      }
+
+      isTransitioningRef.current = true;
+      targetIndexRef.current = nextIdx;
       activeIndexRef.current = nextIdx;
-      setActiveIndex(nextIdx);
 
       const state = threeStateRef.current;
       const currentSlot = activeUmbrellaSlotRef.current;
@@ -257,7 +271,7 @@ export default function ProductCategoriesSection() {
         // Smoothly glide in from RIGHT to CENTER
         gsap.to(nextGroup.position, {
           x: state.baseX,
-          duration: 0.82,
+          duration: 0.85,
           ease: "power2.out",
         });
 
@@ -265,19 +279,19 @@ export default function ProductCategoriesSection() {
           x: targetRotX,
           y: -0.32,
           z: targetRotZ,
-          duration: 0.82,
+          duration: 0.85,
           ease: "power2.out",
         });
       }
 
-      // 2. Outgoing umbrella smoothly glides from CENTER to LEFT (also right-to-left!)
+      // 2. Outgoing umbrella smoothly glides from CENTER to LEFT
       if (currentGroup) {
         gsap.killTweensOf(currentGroup.position);
         gsap.killTweensOf(currentGroup.rotation);
 
         gsap.to(currentGroup.position, {
           x: exitToLeftX,
-          duration: 0.82,
+          duration: 0.85,
           ease: "power2.inOut",
           onComplete: () => {
             currentGroup.visible = false;
@@ -286,29 +300,44 @@ export default function ProductCategoriesSection() {
 
         gsap.to(currentGroup.rotation, {
           y: -0.5,
-          duration: 0.82,
+          duration: 0.85,
           ease: "power2.inOut",
         });
       }
 
-      // 3. Card content smooth slide transition (right-to-left)
+      // 3. Card content smooth slide transition with NO text snapping:
+      // The card smoothly drifts and fades out, updates state while invisible, then glides back in!
       const cardEl = cardContainerRef.current;
       if (cardEl) {
         gsap.killTweensOf(cardEl);
         gsap.to(cardEl, {
-          x: -35,
+          x: -22,
           opacity: 0,
-          duration: 0.24,
+          duration: 0.2,
           ease: "power2.in",
           onComplete: () => {
+            // Update React state while completely invisible
+            setActiveIndex(nextIdx);
             gsap.fromTo(
               cardEl,
-              { x: 45, opacity: 0 },
-              { x: 0, opacity: 1, duration: 0.44, ease: "power3.out" }
+              { x: 28, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.38, ease: "power2.out" }
             );
           },
         });
+      } else {
+        setActiveIndex(nextIdx);
       }
+
+      // Unlock after transition settles and trigger queued scroll index if changed
+      if (transitionTimeoutRef.current) clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = setTimeout(() => {
+        isTransitioningRef.current = false;
+        const pending = targetIndexRef.current;
+        if (pending !== activeIndexRef.current) {
+          selectCategory(pending);
+        }
+      }, 520);
     },
     [applyThemeToGroup]
   );
@@ -732,20 +761,30 @@ export default function ProductCategoriesSection() {
         },
       });
 
-      // PHASE B: PINNED SLIDER (Cycle through all 8 categories during scroll with smooth right-to-left conveyor)
+      // PHASE B: PINNED SLIDER (Cycle through all 8 categories during scroll with smooth right-to-left conveyor and hysteresis)
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        end: "+=280%",
+        end: "+=420%",
         pin: pinContainer,
-        scrub: 0.8,
+        scrub: 1,
         onUpdate: (self) => {
           const progress = self.progress;
           const count = PRODUCT_CATEGORIES.length;
-          const targetIdx = Math.min(count - 1, Math.floor(progress * count));
+          // Scale progress across the 8 categories (0 to 7)
+          const rawIdx = progress * (count - 1);
+          const current = activeIndexRef.current;
 
-          if (targetIdx !== activeIndexRef.current) {
-            selectCategory(targetIdx);
+          // Hysteresis deadband: Require scrolling at least ±0.62 past current to commit to next category
+          let nextTarget = current;
+          if (rawIdx > current + 0.62) {
+            nextTarget = Math.min(count - 1, Math.round(rawIdx));
+          } else if (rawIdx < current - 0.62) {
+            nextTarget = Math.max(0, Math.round(rawIdx));
+          }
+
+          if (nextTarget !== current) {
+            selectCategory(nextTarget);
           }
 
           if (canvasMountRef.current && canvasMountRef.current.style.opacity !== "1") {
@@ -784,7 +823,7 @@ export default function ProductCategoriesSection() {
       ref={sectionRef}
       id="product-categories"
       className="relative w-full bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white"
-      style={{ height: "380vh" }}
+      style={{ height: "520vh" }}
     >
       {/* ── PINNED 3D SHOWCASE VIEWPORT ── */}
       <div
@@ -801,8 +840,8 @@ export default function ProductCategoriesSection() {
         />
 
         {/* Faint Oversized Architectural Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
-          <span className="text-[18vw] font-black text-zinc-900/[0.035] tracking-[0.24em] uppercase whitespace-nowrap">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
+          <span className="text-[clamp(2.5rem,8.5vw,8.5rem)] font-black text-zinc-900/[0.035] tracking-[0.1em] sm:tracking-[0.15em] uppercase whitespace-nowrap select-none text-center">
             COLLECTION
           </span>
         </div>
@@ -909,15 +948,13 @@ export default function ProductCategoriesSection() {
                 </div>
 
                 {/* High-Contrast CTA Button */}
-                <a
+                <InquireButton
                   href={activeCategory.link}
-                  className="group flex items-center justify-between w-full rounded-xl px-4 py-2.5 bg-zinc-900 text-white font-mono text-[10.5px] uppercase tracking-widest font-bold hover:bg-[#ed2690] hover:text-white active:scale-[0.98] transition-all duration-300 shadow-md"
-                >
-                  <span>Explore Collection</span>
-                  <span className="transform group-hover:translate-x-1 transition-transform duration-200">
-                    →
-                  </span>
-                </a>
+                  text="Explore Collection"
+                  size="md"
+                  variant="dark"
+                  className="w-full justify-between"
+                />
               </div>
             </div>
 
@@ -933,7 +970,7 @@ export default function ProductCategoriesSection() {
             <button
               onClick={() => {
                 const nextIdx = (activeIndex - 1 + PRODUCT_CATEGORIES.length) % PRODUCT_CATEGORIES.length;
-                selectCategory(nextIdx);
+                selectCategory(nextIdx, true);
               }}
               className="p-1.5 rounded-full border border-zinc-200 bg-white/90 text-zinc-700 hover:text-black hover:bg-zinc-100 hover:border-zinc-300 transition-all shadow-2xs active:scale-95 cursor-pointer"
               title="Previous Category"
@@ -945,7 +982,7 @@ export default function ProductCategoriesSection() {
             <button
               onClick={() => {
                 const nextIdx = (activeIndex + 1) % PRODUCT_CATEGORIES.length;
-                selectCategory(nextIdx);
+                selectCategory(nextIdx, true);
               }}
               className="p-1.5 rounded-full border border-zinc-200 bg-white/90 text-zinc-700 hover:text-black hover:bg-zinc-100 hover:border-zinc-300 transition-all shadow-2xs active:scale-95 cursor-pointer"
               title="Next Category"
@@ -966,7 +1003,7 @@ export default function ProductCategoriesSection() {
               return (
                 <button
                   key={cat.id}
-                  onClick={() => selectCategory(idx)}
+                  onClick={() => selectCategory(idx, true)}
                   className={`px-3 py-1.5 rounded-full font-mono text-[9px] tracking-wide uppercase transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
                     isActive
                       ? "bg-zinc-950 text-white font-bold shadow-md scale-105 border border-zinc-800"

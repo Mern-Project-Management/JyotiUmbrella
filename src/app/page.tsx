@@ -35,31 +35,28 @@ export default function Home() {
       {/* 2. Section 1: Who We Are (White / Light Module · Umbrella Right) */}
       <WhoWeAreSection />
 
-      {/* 3. Section 2: Product Categories (Black / Dark Module · Umbrella Left) */}
+      {/* 3. Section 2: Product Categories (Light Architectural Module · Conveyor Carousel) */}
       <ProductCategoriesSection />
 
       {/* 4. Section 3: Our Brands (White / Light Module · Umbrella Center Orbit) */}
       <OurBrandsSection />
 
-      {/* 5. Section 4: Why Choose Us — scroll video */}
-      {/* <WhyChooseUsSection /> */}
-
-
-      {/* 6. Section 5: Feature Products (White / Light Module · Umbrella Left + Push-in) */}
+      {/* 5. Section 4: Feature Products (Full-bleed Pinned Showcase) */}
       <FeatureProductsSection />
 
-      {/* 7. Section 6: Testimonials (Black / Dark Module · Umbrella Center Reduced) */}
+      {/* 6. Section 5: Testimonials (Full-screen 3D Stage) */}
       <TestimonialSection />
-      {/* 5b. Why Choose Us 2 — marquee cards */}
+
+      {/* 7. Section 6: Why Choose Us (Marquee Cards) */}
       <WhyChooseUs2 />
 
-      {/* 8. Section 7: CTA (White / Light Module · Umbrella Center Heroic) */}
+      {/* 8. Section 7: CTA (Inquiry Form) */}
       <CtaNewSection />
 
-      {/* 9. Section 8: Blogs (Black / Dark Module · Umbrella Opposite Side) */}
+      {/* 9. Section 8: Blogs (World of Umbrellas) */}
       <BlogsSection />
 
-      {/* 10. Section 9: Footer (Black Obsidian Module · Umbrella Center Resting) */}
+      {/* 10. Section 9: Footer */}
       <FooterNew />
     </main>
   );

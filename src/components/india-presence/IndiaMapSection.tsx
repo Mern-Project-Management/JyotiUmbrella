@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { MapPin, ArrowUpRight } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { INDIA_MAP_PATHS } from "@/data/indiaMapPaths";
 
 export interface HubLocation {
@@ -340,15 +341,12 @@ export default function IndiaMapSection() {
               <div className="hidden sm:block ml-4 -mt-1 pointer-events-none select-none">
                 <SpringLoopDoodleArrow className="w-36 h-20 text-zinc-400/80" />
               </div>
-              <Link
+              <InquireButton
                 href="/contact-us"
-                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-zinc-950 hover:bg-[#ed2690] text-white font-mono text-xs uppercase tracking-wider font-semibold shadow-lg shadow-zinc-950/10 hover:shadow-[#ed2690]/25 transition-all duration-300 transform hover:-translate-y-0.5"
-              >
-                <span>Contact Our Team</span>
-                <span className="w-5 h-5 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-colors">
-                  <ArrowUpRight className="w-3 h-3 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </Link>
+                text="Contact Our Team"
+                variant="dark"
+                size="md"
+              />
             </div>
 
             {/* Active Hub Preview Card with manufacturing card typography */}

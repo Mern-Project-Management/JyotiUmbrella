@@ -31,7 +31,6 @@ export default function PersistentUmbrellaCanvas() {
   });
 
   const mouseOffsetRef = useRef({ x: 0, y: 0 });
-  const ctaDragRotationRef = useRef<number>(0);
 
   // Animation scrub refs for opening/closing the umbrella during scroll
   const centerMixerRef = useRef<THREE.AnimationMixer | null>(null);
@@ -243,10 +242,8 @@ export default function PersistentUmbrellaCanvas() {
           }
         }
 
-        // Always apply brand name (defaults to "JYOTI UMBRELLA")
-        const initialCustomName =
-          (typeof window !== "undefined" && (window as any).__CTA_CUSTOM_NAME) || "JYOTI UMBRELLA";
-        applyCustomNameToCanopy(initialCustomName);
+        // Always apply brand name ("JYOTI UMBRELLA")
+        applyCustomNameToCanopy("JYOTI UMBRELLA");
       },
       undefined,
       (err) => {
@@ -311,13 +308,10 @@ export default function PersistentUmbrellaCanvas() {
       const catEl = document.getElementById("product-categories");
       const brandsEl = document.getElementById("our-brands");
       const whyEl = document.getElementById("why-choose-us") || document.getElementById("why-choose-us-2");
-      const ctaEl = document.getElementById("cta");
-      const ctaDockEl = document.getElementById("cta-umbrella-dock");
 
       const catRect = catEl ? catEl.getBoundingClientRect() : null;
       const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
       const whyRect = whyEl ? whyEl.getBoundingClientRect() : null;
-      const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
 
       const lerp = (a: number, b: number, factor: number) => a + (b - a) * factor;
 
@@ -392,39 +386,7 @@ export default function PersistentUmbrellaCanvas() {
         targetTransformRef.current.rz = 0.0;
         targetTransformRef.current.opacity = 1.0;
       }
-      // E. Inside CTA Section: Reached CTA, docks into cta-umbrella-dock with open/close animation!
-      else if (ctaRect && ctaRect.top < windowH && ctaRect.bottom > 0) {
-        const ctaPos = getDockWorldPos(ctaDockEl);
-        const isMobile = window.innerWidth < 1024;
-        const defaultCtaX = isMobile ? 0 : -0.52;
-        const defaultCtaY = 0.0;
-
-        targetTransformRef.current.x = ctaPos ? ctaPos.x : defaultCtaX;
-        targetTransformRef.current.y = ctaPos ? ctaPos.y : defaultCtaY;
-        targetTransformRef.current.z = 0.0;
-        targetTransformRef.current.scale = isMobile ? 0.78 : 0.92;
-        targetTransformRef.current.rx = 0.18;
-        targetTransformRef.current.rz = 0.0;
-
-        // Smooth fade-in on arrival, fade-out when leaving
-        const enterProgress = Math.max(0, Math.min(1, (windowH - ctaRect.top) / (windowH * 0.35)));
-        const exitProgress = Math.max(0, Math.min(1, ctaRect.bottom / (windowH * 0.35)));
-        targetTransformRef.current.opacity = Math.min(enterProgress, exitProgress);
-
-        // Canopy color in CTA: default to active chosen color
-        const activeColor =
-          (typeof window !== "undefined" && (window as any).__CTA_UMBRELLA_COLOR) ||
-          "#111215";
-        targetCanopyColorRef.current.set(activeColor);
-
-        // Ensure default brand texture ("JYOTI UMBRELLA") is active in CTA
-        if (!activeCanvasTextureRef.current) {
-          const activeName =
-            (typeof window !== "undefined" && (window as any).__CTA_CUSTOM_NAME) || "JYOTI UMBRELLA";
-          applyCustomNameToCanopy(activeName);
-        }
-      }
-      // F. Completely outside active sections
+      // E. Completely outside active sections
       else {
         targetTransformRef.current.opacity = 0.0;
       }
@@ -441,16 +403,7 @@ export default function PersistentUmbrellaCanvas() {
           ? (window as any).__WHO_WE_ARE_PIN_PROGRESS
           : undefined;
 
-      if (ctaRect && ctaRect.top < windowH && ctaRect.bottom > 0) {
-        // In CTA Section:
-        if (typeof (window as any).__CTA_UMBRELLA_TARGET_OPEN === "number") {
-          targetOpenRef.current = (window as any).__CTA_UMBRELLA_TARGET_OPEN;
-        } else {
-          // Automatic scroll-triggered open: smoothly opens when entering CTA
-          const ctaProgress = (windowH - ctaRect.top) / windowH;
-          targetOpenRef.current = ctaProgress >= 0.30 ? 1.0 : 0.0;
-        }
-      } else if (catEl && catEl.getBoundingClientRect().top <= windowH * 0.7) {
+      if (catEl && catEl.getBoundingClientRect().top <= windowH * 0.7) {
         // Inside Product Categories or beyond: umbrella stays 100% open
         targetOpenRef.current = 1.0;
       } else if (whoRect.top >= windowH * 0.75 || whoEnteredProgress < 0.25) {
@@ -553,20 +506,11 @@ export default function PersistentUmbrellaCanvas() {
       // Check which section we're in
       const whoWeAreEl = document.getElementById("who-we-are");
       const brandsEl = document.getElementById("our-brands");
-      const ctaEl = document.getElementById("cta");
       const whoRect = whoWeAreEl ? whoWeAreEl.getBoundingClientRect() : null;
       const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
-      const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
       
       const isInWhoWeAre = whoRect && whoRect.top < window.innerHeight && whoRect.bottom > 0;
       const isInBrands = brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0;
-      const isInCta = ctaRect && ctaRect.top < window.innerHeight && ctaRect.bottom > 0;
-
-      // Consume any drag rotation delta emitted from CTA dock interaction
-      if (typeof (window as any).__CTA_DRAG_DELTA === "number") {
-        ctaDragRotationRef.current += (window as any).__CTA_DRAG_DELTA;
-        (window as any).__CTA_DRAG_DELTA = 0;
-      }
 
       const maxPinnedScroll = brandsRect ? brandsRect.height - window.innerHeight : 0;
       const scrolledInBrands = brandsRect ? Math.max(0, -brandsRect.top) : 0;
@@ -608,23 +552,6 @@ export default function PersistentUmbrellaCanvas() {
             0
           );
           groupCenter.scale.setScalar(0.92);
-        }
-        // In CTA Section: firmly docked to cta-umbrella-dock with open/close mechanism & user rotation
-        else if (isInCta) {
-          const ctaDockEl = document.getElementById("cta-umbrella-dock");
-          const ctaPos = getDockWorldPos(ctaDockEl);
-          const isMobile = window.innerWidth < 1024;
-          const fixedX = ctaPos ? ctaPos.x : (isMobile ? 0 : -0.52);
-          const fixedY = ctaPos ? ctaPos.y : 0.0;
-
-          groupCenter.position.set(fixedX, fixedY, 0.0);
-          groupCenter.rotation.order = "YXZ";
-          groupCenter.rotation.set(
-            cur.rx,
-            elapsed * 0.18 + ctaDragRotationRef.current,
-            0.0 // Level horizontally: left and right rims at identical height!
-          );
-          groupCenter.scale.setScalar(cur.scale);
         }
         // Other sections and transitions (including descent from upper side and smooth exit):
         else {
@@ -802,43 +729,12 @@ export default function PersistentUmbrellaCanvas() {
       });
     };
 
-    // Event listeners for CTA interactivity
-    const onCtaOpenChange = (e: Event) => {
-      const custom = e as CustomEvent;
-      if (typeof custom.detail?.open === "number") {
-        targetOpenRef.current = custom.detail.open;
-      }
-    };
-    const onCtaColorChange = (e: Event) => {
-      const custom = e as CustomEvent;
-      if (custom.detail?.color) {
-        targetCanopyColorRef.current.set(custom.detail.color);
-        const activeName = (window as any).__CTA_CUSTOM_NAME || "";
-        if (activeName) {
-          setTimeout(() => applyCustomNameToCanopy(activeName), 30);
-        }
-      }
-    };
-    const onCtaNameChange = (e: Event) => {
-      const custom = e as CustomEvent;
-      const name = custom.detail?.name ?? "";
-      (window as any).__CTA_CUSTOM_NAME = name;
-      applyCustomNameToCanopy(name);
-    };
-
-    window.addEventListener("cta-umbrella-open-change", onCtaOpenChange);
-    window.addEventListener("cta-umbrella-color-change", onCtaColorChange);
-    window.addEventListener("cta-umbrella-name-change", onCtaNameChange);
-
     return () => {
       isDisposed = true;
       cancelAnimationFrame(animId);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
-      window.removeEventListener("cta-umbrella-open-change", onCtaOpenChange);
-      window.removeEventListener("cta-umbrella-color-change", onCtaColorChange);
-      window.removeEventListener("cta-umbrella-name-change", onCtaNameChange);
       if (renderer) {
         try {
           renderer.dispose();

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, CheckCircle2, ArrowRight, ShieldCheck, Clock, Layers } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { BUSINESS_SEGMENTS, BusinessSegment } from "./corporateData";
 
 interface CorporateSegmentsOrbitSectionProps {
@@ -238,13 +239,13 @@ export default function CorporateSegmentsOrbitSection({
                 </div>
               </div>
 
-              <button
+              <InquireButton
                 onClick={() => onSelectForQuote(activeSegment)}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-white text-zinc-950 font-bold text-xs tracking-wider uppercase hover:bg-[#ed2690] hover:text-white transition-all cursor-pointer shadow-lg"
-              >
-                <span>Request {activeSegment.name} Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                text={`Request ${activeSegment.name} Quote`}
+                variant="white"
+                size="md"
+                className="w-full justify-between"
+              />
             </div>
           </div>
         </div>

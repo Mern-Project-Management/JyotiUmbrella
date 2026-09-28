@@ -53,7 +53,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Engineered with a high-tension spring system for rapid 0.3s one-touch opening and anti-rebound closure.",
     specs: ["0.3s Rapid Release", "Anti-Rebound Spring", "Teflon™ Coated"],
     productCount: 18,
-    link: "/products/automatic-umbrellas",
+    link: "/automatic-umbrellas",
     tag: "Performance",
    images: {
       duo: "/images/products/categories/transparent-umbrellas/duo.jpg",
@@ -90,12 +90,12 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Ultra-slim 3-fold chassis designed to slip effortlessly into briefcases, tailored coats, and carry-ons.",
     specs: ["24cm Folded Length", "210g Featherweight", "Aircraft Aluminum"],
     productCount: 24,
-    link: "/products/compact-umbrellas",
+    link: "/compact-umbrellas",
     tag: "Everyday",
     images: {
-      duo: "/images/products/categories/premium-umbrellas/duo.jpg",
-      open: "/images/products/categories/premium-umbrellas/open.jpg",
-      closed: "/images/products/categories/premium-umbrellas/closed.jpg",
+      duo: "/images/products/categories/compact-umbrellas/duo.jpg",
+      open: "/images/products/categories/compact-umbrellas/open.jpg",
+      closed: "/images/products/categories/compact-umbrellas/closed.jpg",
     },
     gallery: [
       { src: "/images/products/categories/compact-umbrellas/duo.jpg", label: "Duo View", type: "duo" },
@@ -127,7 +127,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Heavy-duty multi-section ribs paired with flexible fiberglass tips that absorb turbulent downtown gusts.",
     specs: ["Multi-Segment Spine", "Fiberglass Flex", "Water-Repellent Pongee"],
     productCount: 16,
-    link: "/products/folding-umbrellas",
+    link: "/folding-umbrellas",
     tag: "Commuter",
     images: {
       duo: "/images/products/categories/folding-umbrellas/duo.jpg",
@@ -164,7 +164,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Expansive 155cm double canopy featuring aerodynamic pressure bypass vents and reinforced fiberglass shaft.",
     specs: ["155cm Storm Span", "Dual-Canopy Vent", "Lightning-Resistant"],
     productCount: 12,
-    link: "/products/golf-umbrellas",
+    link: "/golf-umbrellas",
     tag: "Sport",
     images: {
       duo: "/images/products/categories/golf-umbrellas/duo.jpg",
@@ -201,7 +201,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Engineered with inverted-flex rib architecture tested to withstand head-on 120 km/h wind shear.",
     specs: ["120 km/h Tunnel Tested", "Titanium Rib Joint", "Memory Flex Frame"],
     productCount: 14,
-    link: "/products/windproof-umbrellas",
+    link: "/windproof-umbrellas",
     tag: "Extreme",
     images: {
       duo: "/images/products/categories/windproof-umbrellas/duo.jpg",
@@ -238,7 +238,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Designed for global transit with TSA-compliant dimensions, quick-drying nano coating, and protective carry sheath.",
     specs: ["Quick-Dry Hydrophobic", "Zippered Travel Hardcase", "UV 50+ Shield"],
     productCount: 20,
-    link: "/products/travel-umbrellas",
+    link: "/travel-umbrellas",
     tag: "Voyage",
     images: {
       duo: "/images/products/categories/travel-umbrellas/duo.jpg",
@@ -276,7 +276,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Solid hand-turned chestnut wood handles, 24-karat gold-plated ferrule rings, and bespoke silk-weave canopy.",
     specs: ["Hand-Carved Chestnut", "24K Gold Details", "Bespoke Woven Silk"],
     productCount: 8,
-    link: "/products/premium-umbrellas",
+    link: "/premium-umbrellas",
     tag: "Bespoke",
     images: {
       duo: "/images/products/categories/premium-umbrellas/duo.jpg",
@@ -314,7 +314,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "Optically pure POE dome structure offering 360° visibility in heavy downpours with reinforced rib tips.",
     specs: ["High-Clarity POE", "Deep Cloche Dome", "Matte Black Finishes"],
     productCount: 10,
-    link: "/products/transparent-umbrellas",
+    link: "/transparent-umbrellas",
     tag: "Editorial",
     images: {
       duo: "/images/products/categories/transparent-umbrellas/duo.jpg",

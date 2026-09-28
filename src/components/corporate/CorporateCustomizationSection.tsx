@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from "react";
 import { Check, ChevronRight, Layers, Palette, Sparkles, Box, Shield, Cpu, ArrowRight } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { CUSTOMIZATION_STAGES } from "./corporateData";
 
 interface CorporateCustomizationSectionProps {
@@ -378,12 +379,12 @@ export default function CorporateCustomizationSection({
                 </div>
               </div>
 
-              <button
+              <InquireButton
                 onClick={onStartCustomSolution}
-                className="px-4 py-2 rounded-xl bg-zinc-900 text-white font-semibold text-xs hover:bg-[#ed2690] transition-colors cursor-pointer"
-              >
-                Quote This Setup →
-              </button>
+                text="Quote This Setup"
+                variant="pink"
+                size="sm"
+              />
             </div>
           </div>
         </div>
@@ -400,14 +401,13 @@ export default function CorporateCustomizationSection({
             Every component is calibrated for your corporate fleet. Ready to test physical samples
             and review bulk tiered pricing?
           </p>
-          <div className="pt-2">
-            <button
+          <div className="pt-2 flex justify-center">
+            <InquireButton
               onClick={onStartCustomSolution}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-zinc-950 text-white font-bold text-xs tracking-wider uppercase hover:bg-[#ed2690] transition-all hover:scale-105 shadow-xl cursor-pointer"
-            >
-              <span>START YOUR CUSTOM SOLUTION</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              text="START YOUR CUSTOM SOLUTION"
+              variant="pink"
+              size="lg"
+            />
           </div>
         </div>
       </div>

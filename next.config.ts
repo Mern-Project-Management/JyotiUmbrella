@@ -33,12 +33,49 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Optimize build performance and memory usage
-  experimental: {
-    // @ts-ignore - turbo config not in types yet
-    turbo: {
-      memoryLimit: 4096, // Set memory limit to 4GB
-    },
+  async redirects() {
+    return [
+      {
+        source: "/products/compact-umbrellas",
+        destination: "/compact-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/automatic-umbrellas",
+        destination: "/automatic-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/folding-umbrellas",
+        destination: "/folding-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/golf-umbrellas",
+        destination: "/golf-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/windproof-umbrellas",
+        destination: "/windproof-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/travel-umbrellas",
+        destination: "/travel-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/premium-umbrellas",
+        destination: "/premium-umbrellas",
+        permanent: true,
+      },
+      {
+        source: "/products/transparent-umbrellas",
+        destination: "/transparent-umbrellas",
+        permanent: true,
+      },
+    ];
   },
 };
 

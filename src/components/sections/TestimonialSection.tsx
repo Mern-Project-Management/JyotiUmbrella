@@ -216,12 +216,12 @@ export default function TestimonialSection() {
         const expandedWidth = isMobile ? "92vw" : "600px";
         const bodyEl = card.querySelector(".review-expandable");
 
-        // Phase A: Card i leaves the bottom floor, moves into the CENTER (lowered to +7vh so it never overlaps the section heading)
+        // Phase A: Card i leaves the bottom floor, moves into the CENTER (shifted upper to decrease white space)
         scrubTl.to(
           card,
           {
             x: 0,
-            y: isMobile ? "8vh" : "7vh", // Positioned lower so it leaves clean clearance below the heading!
+            y: isMobile ? "-2vh" : "-3vh", // Shifted upper side to decrease empty white space
             width: expandedWidth,
             rotation: 0,
             scale: isMobile ? 1.0 : 1.02,
@@ -293,33 +293,27 @@ export default function TestimonialSection() {
         />
 
         {/* Faint Architectural Background Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
-          <span className="text-[15vw] font-black text-zinc-900/[0.03] tracking-[0.2em] uppercase whitespace-nowrap">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
+          <span className="text-[10vw] font-black text-zinc-900/[0.035] tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap select-none text-center">
             TESTIMONIALS
           </span>
         </div>
 
-        {/* ── TOP HEADER (Delassus Style with Story Counter) ── */}
-        <header className="relative z-40 w-full max-w-7xl mx-auto px-6 sm:px-10 pt-20 sm:pt-24 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        {/* ── TOP HEADER (Centered Tagline, Headline, & Subtitle) ── */}
+        <header className="relative z-40 w-full max-w-5xl mx-auto px-6 pt-8 sm:pt-12 pb-2 text-center pointer-events-none">
+          <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-zinc-600 font-bold mb-2 inline-flex items-center justify-center gap-3">
             <span className="w-6 h-px bg-[#ed2690]" />
-            <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-zinc-600 font-bold">
-              06 — VERIFIED EXPERIENCES
-            </span>
+            <span>06 — VERIFIED EXPERIENCES</span>
+            <span className="w-6 h-px bg-[#ed2690]" />
           </div>
 
-          {/* Active Story Counter Pill & Dynamic Dots */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-zinc-200 shadow-xs text-zinc-600 font-mono text-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#ed2690] animate-pulse" />
-              <span>Scroll to reveal full reviews</span>
-            </div>
-
-            <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-zinc-300/80 text-zinc-900 font-mono text-xs font-bold shadow-xs">
-              <span className="text-[#ed2690]">0{activeStoryIdx + 1}</span>
-              <span className="text-zinc-400">/ 05</span>
-            </div>
-          </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-zinc-950">
+            Tested by Nature.{" "}
+            <strong className="font-black text-black">Loved by Explorers.</strong>
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm font-mono text-zinc-600 uppercase tracking-widest font-semibold">
+            Real Stories of Storm Defense & Tailored Luxury
+          </p>
         </header>
 
         {/* ── MAIN 3D CARDS FLOATING ARENA ── */}
@@ -327,16 +321,6 @@ export default function TestimonialSection() {
           ref={stageRef}
           className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden"
         >
-          {/* Centered Headline & Context (Positioned high at top with clean clearance) */}
-          <div className="absolute top-1 sm:top-2 left-0 right-0 text-center pointer-events-none z-10 px-4">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-zinc-950">
-              Tested by Nature.{" "}
-              <strong className="font-black text-black">Loved by Explorers.</strong>
-            </h2>
-            <p className="mt-1.5 text-xs sm:text-sm font-mono text-zinc-600 uppercase tracking-widest font-semibold">
-              Real Stories of Storm Defense & Tailored Luxury
-            </p>
-          </div>
 
           {/* 5 TESTIMONIAL BLOCKS (Solid white, razor-sharp typography, zero blur) */}
           {TESTIMONIALS.map((t, i) => {

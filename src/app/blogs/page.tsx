@@ -7,6 +7,7 @@ import blogsData from "@/data/blogs.json";
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
+import InquireButton from "@/components/ui/InquireButton";
 import {
   BookOpen,
   ArrowUpRight,
@@ -415,20 +416,20 @@ export default function BlogsPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                    <Link
+                    <InquireButton
                       href="/contact-us"
-                      className="px-6 py-3 bg-[#e83193] hover:bg-[#cf2680] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:shadow-lg flex items-center gap-2"
-                    >
-                      <Mail className="w-4 h-4" />
-                      Contact Us
-                    </Link>
-                    <a
+                      text="Contact Us"
+                      icon={Mail}
+                      variant="pink"
+                      size="md"
+                    />
+                    <InquireButton
                       href="tel:+918080000000"
-                      className="px-5 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all border border-white/20 flex items-center gap-2"
-                    >
-                      <PhoneCall className="w-4 h-4" />
-                      Talk to Expert
-                    </a>
+                      text="Talk to Expert"
+                      icon={PhoneCall}
+                      variant="white"
+                      size="md"
+                    />
                   </div>
                 </div>
               </div>

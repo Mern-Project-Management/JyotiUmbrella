@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
+import InquireButton from "@/components/ui/InquireButton";
 import {
   Mail,
   Phone,
@@ -281,15 +282,18 @@ export default function ContactUsPage() {
                     />
                   </div>
 
-                  {/* Black Gray Color Button - Centered with 80% width */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-[80%] mx-auto bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white font-semibold py-4 px-6 rounded-2xl transition-all duration-200 flex items-center justify-center gap-2 group shadow-lg shadow-zinc-900/20 hover:shadow-xl hover:shadow-zinc-900/30 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    <span>{isSubmitting ? "Sending Your Message..." : "Send Message"}</span>
-                    <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  {/* Submit Button */}
+                  <div className="flex justify-center pt-2">
+                    <InquireButton
+                      type="submit"
+                      disabled={isSubmitting}
+                      text={isSubmitting ? "Sending Your Message..." : "Send Message"}
+                      icon={Send}
+                      variant="pink"
+                      size="lg"
+                      className="w-full sm:w-[80%] justify-between"
+                    />
+                  </div>
 
                   <p className="text-center text-xs text-zinc-400 pt-1 font-normal">
                     We respect your privacy. No spam guaranteed.
@@ -311,15 +315,15 @@ export default function ContactUsPage() {
                   Locate Us in <span className="font-bold text-[#ed2690]">Mumbai.</span>
                 </h2>
               </div>
-              <a
+              <InquireButton
                 href="https://maps.google.com/?q=Mumbai,Maharashtra,India"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-zinc-900 hover:text-[#ed2690] transition-colors group"
-              >
-                <span>Open in Google Maps</span>
-                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
+                text="Open in Google Maps"
+                icon={ExternalLink}
+                variant="dark"
+                size="sm"
+              />
             </div>
 
             {/* Embedded Interactive Map Card */}

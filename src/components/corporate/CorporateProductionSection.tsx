@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, ChevronRight, Clock, Award, Shield, ArrowRight } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { PRODUCTION_STEPS, ProductionStep } from "./corporateData";
 
 interface CorporateProductionSectionProps {
@@ -152,21 +153,20 @@ export default function CorporateProductionSection({
               </button>
 
               {currentStep < PRODUCTION_STEPS.length - 1 ? (
-                <button
+                <InquireButton
                   onClick={() => onStepChange(currentStep + 1)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-950 text-white font-semibold text-xs tracking-wider uppercase hover:bg-zinc-800 transition-all cursor-pointer shadow-md"
-                >
-                  <span>Next: {PRODUCTION_STEPS[currentStep + 1].title}</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  text={`Next: ${PRODUCTION_STEPS[currentStep + 1].title}`}
+                  icon={ChevronRight}
+                  variant="dark"
+                  size="md"
+                />
               ) : (
-                <button
+                <InquireButton
                   onClick={onJumpToCta}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#ed2690] text-white font-bold text-xs tracking-wider uppercase hover:bg-[#d81b7f] transition-all cursor-pointer shadow-lg shadow-[#ed2690]/25"
-                >
-                  <span>Start Production Inquiry</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  text="Start Production Inquiry"
+                  variant="pink"
+                  size="md"
+                />
               )}
             </div>
           </div>

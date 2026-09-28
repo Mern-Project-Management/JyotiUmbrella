@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
+import InquireButton from "@/components/ui/InquireButton";
 import { Tag, Star, TrendingUp } from "lucide-react";
 import Image from "next/image";
 
@@ -79,10 +80,12 @@ export default function BrandsPage() {
                     <p className="text-zinc-600 leading-relaxed mb-6 font-light">
                       {brand.description}
                     </p>
-                    <button className="inline-flex items-center gap-2 text-[#ed2690] font-light hover:gap-3 transition-all">
-                      <span>Explore Collection</span>
-                      <TrendingUp className="w-4 h-4" />
-                    </button>
+                    <InquireButton
+                      href="/products"
+                      text="Explore Collection"
+                      variant="pink"
+                      size="sm"
+                    />
                   </div>
                 </div>
               ))}

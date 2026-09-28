@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Home, ArrowLeft } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 
 export default function NotFound() {
   return (
@@ -22,22 +23,22 @@ export default function NotFound() {
           Let's get you back on track.
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <InquireButton
             href="/"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#ed2690] text-white rounded-full font-bold uppercase tracking-wider hover:bg-[#c71f7a] transition-all shadow-lg hover:shadow-xl"
-          >
-            <Home className="w-5 h-5" />
-            Go Home
-          </Link>
-          
-          <button
+            text="Go Home"
+            icon={Home}
+            variant="pink"
+            size="lg"
+          />
+
+          <InquireButton
             onClick={() => window.history.back()}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-zinc-900 rounded-full font-bold uppercase tracking-wider hover:bg-zinc-100 transition-all border-2 border-zinc-200"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            Go Back
-          </button>
+            text="Go Back"
+            icon={ArrowLeft}
+            variant="white"
+            size="lg"
+          />
         </div>
       </div>
     </div>

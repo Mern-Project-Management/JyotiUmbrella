@@ -36,6 +36,12 @@
   font-weight: 800;
 }
 
+html {
+  overflow-y: scroll; /* Ensure right-side scrollbar is always shown */
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
 body {
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--background);
@@ -44,18 +50,21 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Custom scrollbar for light theme */
+/* High-contrast, clearly visible scrollbar for Chrome / WebKit */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f3f3f3;
+  background: #f1f5f9;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e4e4e7;
+  background: #94a3b8;
   border-radius: 9999px;
+  border: 2px solid #f1f5f9; /* Inset pill padding */
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -122,7 +131,7 @@ body {
 @keyframes border-fill-seq-j {
   0% {
     clip-path: inset(0% 0% 100% 0%);
-    opacity: 0.2;
+    opacity: 0;
   }
   2% {
     opacity: 1;
@@ -134,11 +143,6 @@ body {
   88% {
     clip-path: inset(0% 0% 0% 0%);
     opacity: 1;
-  }
-  94% {
-    clip-path: inset(0% 0% 0% 0%);
-    opacity: 1;
-    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
   }
   98%, 100% {
     clip-path: inset(0% 0% 100% 0%);
@@ -162,11 +166,6 @@ body {
     clip-path: inset(0% 0% 0% 0%);
     opacity: 1;
   }
-  /* 94% {
-    clip-path: inset(0% 0% 0% 0%);
-    opacity: 1;
-    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
-  } */
   98%, 100% {
     clip-path: inset(0% 0% 100% 0%);
     opacity: 0;
@@ -188,11 +187,6 @@ body {
   88% {
     clip-path: inset(0% 0% 0% 0%);
     opacity: 1;
-  }
-  94% {
-    clip-path: inset(0% 0% 0% 0%);
-    opacity: 1;
-    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
   }
   98%, 100% {
     clip-path: inset(0% 0% 100% 0%);
@@ -216,11 +210,6 @@ body {
     clip-path: inset(0% 0% 0% 0%);
     opacity: 1;
   }
-  94% {
-    clip-path: inset(0% 0% 0% 0%);
-    opacity: 1;
-    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
-  }
   98%, 100% {
     clip-path: inset(0% 0% 100% 0%);
     opacity: 0;
@@ -238,11 +227,6 @@ body {
   88% {
     clip-path: inset(0% 0% 0% 0%);
     opacity: 1;
-  }
-  94% {
-    clip-path: inset(0% 0% 0% 0%);
-    opacity: 1;
-    filter: drop-shadow(0 0 16px rgba(237, 66, 156, 0.9));
   }
   98%, 100% {
     clip-path: inset(0% 0% 100% 0%);

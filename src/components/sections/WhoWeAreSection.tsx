@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,13 +115,12 @@ export default function WhoWeAreSection() {
             </div>
 
             <div>
-              <a
+              <InquireButton
                 href="/about-us"
-                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-zinc-900 text-white text-xs font-mono uppercase tracking-widest font-bold hover:bg-[#ed2690] transition-all duration-300 shadow-sm cursor-pointer"
-              >
-                <span>Discover Our Story</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
+                text="Discover Our Story"
+                size="md"
+                variant="dark"
+              />
             </div>
           </div>
 

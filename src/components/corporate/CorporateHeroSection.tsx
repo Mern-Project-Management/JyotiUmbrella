@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { HERO_FLOATING_LABELS } from "./corporateData";
 import { ProjectedCoordinates } from "./CorporateUmbrellaCanvas";
 
@@ -166,13 +167,12 @@ export default function CorporateHeroSection({
 
       {/* Bottom Actions & Scroll Indicator */}
       <div className="relative z-30 flex flex-col items-center gap-4 pt-4 pointer-events-auto">
-        <button
+        <InquireButton
           onClick={onExploreClick}
-          className="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-white text-zinc-950 font-semibold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-zinc-200 hover:scale-[1.02] active:scale-95 shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer"
-        >
-          <span>Explore Corporate Solutions</span>
-          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
+          text="Explore Corporate Solutions"
+          variant="white"
+          size="lg"
+        />
 
         <div className="flex flex-col items-center gap-1.5">
           <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500">

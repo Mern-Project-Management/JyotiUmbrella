@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import blogsData from "@/data/blogs.json";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -88,13 +89,13 @@ export default function BlogsSection() {
             </p>
           </div>
 
-          <Link
+          <InquireButton
             href="/blogs"
-            className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-white border border-zinc-200 text-zinc-900 text-xs font-mono uppercase tracking-wider font-bold hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all duration-300 shadow-xs self-start md:self-end group"
-          >
-            <span>View All Articles</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+            text="View All Articles"
+            size="md"
+            variant="dark"
+            className="self-start md:self-end"
+          />
         </div>
 
         {/* 3-Column Blog Grid (Exact design from the Blogs Page) */}

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Sparkles, ChevronRight } from "lucide-react";
 import { FRAME_BACKGROUNDS } from "@/data/frameBackgrounds";
 import HeroRainAndFog from "./HeroRainAndFog";
 
@@ -70,7 +69,6 @@ export default function VideoScrollHero() {
   const dragVelocityRef = useRef<number>(0);
 
   const [activeFrame, setActiveFrame] = useState(0);
-  const [isSequenceComplete, setIsSequenceComplete] = useState(false);
   const [isInitialReady, setIsInitialReady] = useState(false);
   const [isUserDragging, setIsUserDragging] = useState(false);
 
@@ -201,7 +199,6 @@ export default function VideoScrollHero() {
       if (roundedFrame !== lastActiveFrameRef.current) {
         lastActiveFrameRef.current = roundedFrame;
         setActiveFrame(roundedFrame);
-        setIsSequenceComplete(roundedFrame >= 143);
       }
 
       animId = requestAnimationFrame(renderLoop);
@@ -345,8 +342,7 @@ export default function VideoScrollHero() {
       {CUSTOM_FRAME_TEXTS.map((callout) => {
         const isVisible =
           activeFrame >= callout.startFrame &&
-          activeFrame <= callout.endFrame &&
-          !isSequenceComplete;
+          activeFrame <= callout.endFrame;
 
         const posClasses =
           callout.position === "left"
@@ -390,47 +386,6 @@ export default function VideoScrollHero() {
         );
       })}
 
-      {/* 
-        Final Completion Heading & Short Description:
-        - Small devices: 50px space from the bottom (bottom-[50px])
-        - Large screens: Unchanged, centered 10% below center (sm:top-[60%] sm:-translate-y-1/2)
-      */}
-      <div
-        className={`absolute left-1/2 -translate-x-1/2 bottom-[50px] sm:bottom-auto sm:top-[60%] sm:-translate-y-1/2 w-[92%] sm:w-full max-w-2xl px-4 sm:px-6 text-center z-30 transition-all duration-700 ease-out ${
-          isSequenceComplete
-            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-            : "opacity-0 translate-y-4 sm:translate-y-[-35%] scale-95 pointer-events-none"
-        }`}
-      >
-        <div className={`inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-mono tracking-widest uppercase mb-3 sm:mb-4 backdrop-blur-sm transition-colors duration-300 ${
-          currentBg.isDark
-            ? "bg-white/10 border border-white/20 text-[#ed2690]"
-            : "bg-black/5 border border-black/10 text-[#ed2690]"
-        }`}>
-          <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#ed2690]" />
-          <span>Product Anatomy Complete</span>
-        </div>
-        <h2 className={`text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2 sm:mb-3 transition-colors duration-300 ${
-          currentBg.isDark ? "text-white" : "text-zinc-950"
-        }`}>
-          Storm-Shield Elite
-        </h2>
-        <p className={`text-xs sm:text-base max-w-md sm:max-w-lg mx-auto leading-relaxed mb-4 sm:mb-6 font-medium transition-colors duration-300 ${
-          currentBg.isDark ? "text-zinc-300" : "text-zinc-600"
-        }`}>
-          Precision aerodynamic architecture engineered with 210T hydrophobic
-          weave and unbreakable flex-carbon joints.
-        </p>
-        <div className="flex items-center justify-center gap-3 sm:gap-4">
-          <a
-            href="#customizer"
-            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-black hover:bg-zinc-900 text-white text-[11px] sm:text-xs uppercase tracking-wider font-semibold shadow-md transition-all active:scale-95 group"
-          >
-            <span>Customize in 3D</span>
-            <ChevronRight className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-[#ed2690] transition-all" />
-          </a>
-        </div>
-      </div>
 
       {/* 
         Right-Side Fixed Editorial Typography:
@@ -441,14 +396,14 @@ export default function VideoScrollHero() {
         - Stationary / fixed (zero movement), gracefully covering the vertical hero height
       */}
       <div
-        className="absolute right-3 sm:right-6 md:right-10 lg:right-14 xl:right-5 top-0 bottom-0 z-10 pointer-events-none select-none flex items-center justify-center py-10 sm:py-16 translate-y-6 sm:translate-y-10 md:translate-y-14"
+        className="absolute right-3 sm:right-6 md:right-10 lg:right-14 xl:right-8 top-1/2 -translate-y-1/2 h-[70vh] max-h-[70vh] z-10 pointer-events-none select-none flex items-center justify-center"
         aria-hidden="true"
       >
-        <div className="flex flex-row items-end gap-2 sm:gap-3 md:gap-4 lg:gap-5">
+        <div className="flex flex-row items-center justify-center gap-2 sm:gap-3 md:gap-4 lg:gap-5 h-full">
           {/* Secondary Line (Left / Inner): "umbrellas" in lowercase matching logo */}
           <div className="[writing-mode:vertical-rl] flex items-center justify-center">
             <span
-              className={`text-xs sm:text-sm md:text-base lg:text-lg xl:text-2xl font-bold tracking-[0.5em] lowercase select-none transition-colors duration-300 ${
+              className={`text-xs sm:text-sm md:text-base font-bold tracking-[0.45em] lowercase select-none transition-colors duration-300 ${
                 currentBg.isDark ? "text-zinc-400" : "text-zinc-600"
               }`}
             >
@@ -456,9 +411,9 @@ export default function VideoScrollHero() {
             </span>
           </div>
 
-          {/* Primary Line (Right / Outer): "JYOTI" with infinite sequential #ed429c border-only fill */}
+          {/* Primary Line (Right / Outer): "JYOTI" managed within 70vh with +20% font size */}
           <div className="[writing-mode:vertical-rl] flex items-center justify-center">
-            <div className="relative inline-flex items-center text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[11.5rem] uppercase font-bold tracking-[0.10em] select-none transition-all duration-300 leading-none">
+            <div className="relative inline-flex items-center text-[clamp(3rem,12.6vh,8.2rem)] uppercase font-bold tracking-[0.08em] select-none transition-all duration-300 leading-none">
               {["J", "Y", "O", "T", "I"].map((letter, idx) => (
                 <span key={idx} className="relative inline-block">
                   {/* Base Hollow Outline Letter (Always visible behind) */}

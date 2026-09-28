@@ -1,0 +1,129 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+export interface InquireButtonProps {
+  href?: string;
+  text?: React.ReactNode;
+  children?: React.ReactNode;
+  className?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  size?: "sm" | "md" | "lg";
+  variant?: "pink" | "dark" | "gradient" | "white" | "outline";
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number; [key: string]: any }>;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  target?: string;
+  rel?: string;
+  title?: string;
+  "aria-label"?: string;
+}
+
+export default function InquireButton({
+  href,
+  text,
+  children,
+  className = "",
+  onClick,
+  size = "md",
+  variant = "pink",
+  icon: Icon = ArrowUpRight,
+  type = "button",
+  disabled = false,
+  target,
+  rel,
+  title,
+  "aria-label": ariaLabel,
+}: InquireButtonProps) {
+  const content = text || children || "Inquire Now";
+
+  // Size classes
+  const sizeClasses = {
+    sm: "pl-4 pr-1.5 py-1.5 text-xs gap-2.5",
+    md: "pl-5 pr-2 py-1.5 text-[13.5px] gap-3",
+    lg: "pl-6 pr-2.5 py-2.5 text-sm sm:text-base gap-3.5",
+  }[size];
+
+  const iconSizes = {
+    sm: "w-6 h-6 rounded-lg",
+    md: "w-7 h-7 sm:w-8 sm:h-8 rounded-xl",
+    lg: "w-9 h-9 rounded-xl",
+  }[size];
+
+  const arrowSizes = {
+    sm: "w-3.5 h-3.5",
+    md: "w-4 h-4",
+    lg: "w-4.5 h-4.5",
+  }[size];
+
+  // Theme variant styling
+  const variantClasses = {
+    pink: "bg-[#ed2690] hover:bg-[#db187e] text-white shadow-md shadow-[#ed2690]/25 hover:shadow-lg hover:shadow-[#ed2690]/40 border border-[#ed2690]",
+    gradient:
+      "bg-gradient-to-r from-[#ed2690] via-[#e11d48] to-[#db187e] text-white shadow-md shadow-[#ed2690]/30 hover:shadow-lg hover:shadow-[#ed2690]/50 border border-[#ed2690]/40",
+    dark: "bg-zinc-950 hover:bg-[#ed2690] text-white shadow-md shadow-black/20 hover:shadow-lg hover:shadow-[#ed2690]/30 border border-zinc-800 hover:border-[#ed2690]",
+    white:
+      "bg-white hover:bg-zinc-100 text-zinc-900 shadow-md shadow-black/10 border border-zinc-200 hover:border-zinc-300",
+    outline:
+      "bg-transparent hover:bg-white/10 text-white border border-white/20 hover:border-white/40",
+  }[variant];
+
+  const iconBgClasses = {
+    pink: "bg-white/20 group-hover:bg-white/30 text-white",
+    gradient: "bg-white/20 group-hover:bg-white/30 text-white",
+    dark: "bg-white/10 group-hover:bg-white/25 text-white",
+    white: "bg-[#ed2690]/15 group-hover:bg-[#ed2690]/25 text-[#ed2690]",
+    outline: "bg-white/15 group-hover:bg-white/25 text-white",
+  }[variant];
+
+  const baseClasses = `group relative inline-flex items-center justify-between font-semibold tracking-wide rounded-full transition-all duration-300 active:scale-95 cursor-pointer select-none ${sizeClasses} ${variantClasses} ${
+    disabled ? "opacity-60 cursor-not-allowed pointer-events-none" : ""
+  } ${className}`;
+
+  const innerMarkup = (
+    <>
+      <span className="font-semibold tracking-tight whitespace-nowrap pl-0.5">{content}</span>
+      <span
+        className={`flex items-center justify-center backdrop-blur-xs transition-all duration-300 flex-shrink-0 ${iconBgClasses} ${iconSizes}`}
+      >
+        <Icon
+          className={`transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${arrowSizes}`}
+          strokeWidth={2.4}
+        />
+      </span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        onClick={onClick as any}
+        className={baseClasses}
+        target={target}
+        rel={rel}
+        title={title}
+        aria-label={ariaLabel || (typeof content === "string" ? content : undefined)}
+      >
+        {innerMarkup}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={baseClasses}
+      title={title}
+      aria-label={ariaLabel || (typeof content === "string" ? content : undefined)}
+    >
+      {innerMarkup}
+    </button>
+  );
+}
+
+export { InquireButton as AppButton };

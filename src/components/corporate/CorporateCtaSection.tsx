@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send, CheckCircle2, ArrowRight, ShieldCheck, Mail, Phone, Building2, User, Sparkles } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 import { BUSINESS_SEGMENTS } from "./corporateData";
 
 interface CorporateCtaSectionProps {
@@ -85,20 +86,19 @@ export default function CorporateCtaSection({
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button
+              <InquireButton
                 onClick={onOpenForm}
-                className="group inline-flex items-center gap-3 px-9 py-4 rounded-full bg-white text-zinc-950 font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-[#ed2690] hover:text-white hover:scale-105 active:scale-95 shadow-[0_0_35px_rgba(255,255,255,0.18)] cursor-pointer"
-              >
-                <span>START A PROJECT</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
+                text="START A PROJECT"
+                variant="white"
+                size="lg"
+              />
 
-              <button
+              <InquireButton
                 onClick={onOpenForm}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-300 font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer"
-              >
-                REQUEST A QUOTE
-              </button>
+                text="REQUEST A QUOTE"
+                variant="pink"
+                size="lg"
+              />
             </div>
 
             {/* Quick Metrics */}
@@ -334,20 +334,15 @@ export default function CorporateCtaSection({
 
                   {/* Submit Button */}
                   <div className="pt-2">
-                    <button
+                    <InquireButton
                       type="submit"
                       disabled={submitting}
-                      className="w-full inline-flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl bg-[#ed2690] text-white font-bold text-xs tracking-wider uppercase hover:bg-[#d81b7f] transition-all hover:scale-[1.01] active:scale-95 shadow-xl shadow-[#ed2690]/25 cursor-pointer disabled:opacity-50"
-                    >
-                      {submitting ? (
-                        <span>Processing Your Inquiry...</span>
-                      ) : (
-                        <>
-                          <span>SEND INQUIRY</span>
-                          <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
+                      text={submitting ? "Processing Your Inquiry..." : "SEND INQUIRY"}
+                      icon={Send}
+                      variant="pink"
+                      size="lg"
+                      className="w-full justify-between"
+                    />
                   </div>
                 </form>
               )}

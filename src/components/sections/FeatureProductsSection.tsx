@@ -7,6 +7,7 @@ import { clone as cloneModel } from "three/examples/jsm/utils/SkeletonUtils.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Sparkles, X, Shield, Wind, Droplets, Layers } from "lucide-react";
+import InquireButton from "@/components/ui/InquireButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -859,17 +860,12 @@ export default function FeatureProductsSection() {
             >
               Specs Info
             </button>
-            <a
+            <InquireButton
               href={activeProduct.link}
-              className="group inline-flex items-center justify-between gap-4 px-8 py-3 rounded-full text-xs font-mono uppercase tracking-widest font-bold transition-all duration-300 shadow-xl hover:scale-105 active:scale-95 cursor-pointer"
-              style={{
-                backgroundColor: activeProduct.pillColor,
-                color: activeProduct.pillTextColor,
-              }}
-            >
-              <span>Discover</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-            </a>
+              text="Discover"
+              size="md"
+              variant="pink"
+            />
           </div>
         </footer>
       </div>
@@ -928,13 +924,12 @@ export default function FeatureProductsSection() {
               >
                 Close
               </button>
-              <a
+              <InquireButton
                 href={activeProduct.link}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-zinc-900 text-white text-xs font-mono uppercase tracking-wider font-bold hover:bg-[#ed2690] transition-colors shadow-md"
-              >
-                <span>Full Product Page</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+                text="Full Product Page"
+                size="sm"
+                variant="pink"
+              />
             </div>
           </div>
         </div>
