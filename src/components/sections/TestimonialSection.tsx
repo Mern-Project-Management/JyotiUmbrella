@@ -307,7 +307,7 @@ export default function TestimonialSection() {
             <span className="w-6 h-px bg-[#ed2690]" />
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-zinc-950">
+          <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
             Tested by Nature.{" "}
             <strong className="font-black text-black">Loved by Explorers.</strong>
           </h2>

@@ -24,9 +24,10 @@ export default function PageBanner({
 }: PageBannerProps) {
   const trimmed = title.trim();
   const lastSpace = trimmed.lastIndexOf(" ");
+  const hasMarginOverride = className?.includes("mb-");
 
   return (
-    <div className={`relative w-full h-[440px] sm:h-[460px] md:h-[460px] lg:h-[480px] min-h-[440px] sm:min-h-[460px] md:min-h-[460px] lg:min-h-[480px] overflow-hidden flex flex-col justify-center pt-24 sm:pt-28 pb-8 md:pb-10 mb-[30px] lg:mb-[50px] ${className || ""}`}>
+    <div className={`relative w-full h-[440px] sm:h-[460px] md:h-[460px] lg:h-[480px] min-h-[440px] sm:min-h-[460px] md:min-h-[460px] lg:min-h-[480px] overflow-hidden flex flex-col justify-center pt-24 sm:pt-28 pb-8 md:pb-10 ${hasMarginOverride ? "" : "mb-[30px] lg:mb-[50px]"} ${className || ""}`}>
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image

@@ -112,7 +112,7 @@ export default function CtaNewSection() {
           Protection that goes wherever life takes you.
         </div>
 
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-zinc-950 leading-[1.08] mb-5">
+        <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
           Ready for Your <br />
           <strong className="font-black text-black">Next Season?</strong>
         </h2>

@@ -304,7 +304,7 @@ export default function OurBrandsSection() {
                   03 — House of Brands
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-light text-zinc-950 leading-tight tracking-tight">
+              <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
                 One umbrella.
                 <br />
                 <strong className="font-black text-black">Multiple identities.</strong>

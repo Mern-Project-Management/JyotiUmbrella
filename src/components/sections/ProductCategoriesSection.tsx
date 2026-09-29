@@ -868,7 +868,7 @@ export default function ProductCategoriesSection() {
               <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-zinc-500 font-bold block">
                 02 — Product Categories
               </span>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-light tracking-tight text-zinc-950 leading-tight">
+              <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
                 Made for <strong className="font-black text-black">every forecast.</strong>
               </h2>
             </div>

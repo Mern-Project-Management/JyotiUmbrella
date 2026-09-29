@@ -80,7 +80,7 @@ export default function BlogsSection() {
               Stories, Guides &amp; Inspiration
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-zinc-950 mb-4">
+            <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
               From the World of <strong className="font-black text-black">Umbrellas.</strong>
             </h2>
 
