@@ -128,7 +128,7 @@ export default function BlogsPage() {
                   <span className="text-sm">❖</span>
                   <span>OUR INSIGHTS &amp; ARTICLES</span>
                 </div>
-                <h2 className="text-[#0f172a] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-4">
+                <h2 className="text-[#0f172a] text-2xl sm:text-3xl font-medium mb-4">
                   <span className="font-medium">
                     Discover Insights and Tips <br className="hidden sm:inline" />
                     in Our Latest Articles.{" "}
@@ -234,7 +234,7 @@ export default function BlogsPage() {
                     placeholder="Search articles..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-10 py-3 rounded-full border border-zinc-300 bg-white text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] shadow-sm transition-all"
+                    className="w-full pl-11 pr-10 py-3 rounded-full border border-zinc-300 bg-white text-[13px] sm:text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] shadow-sm transition-all"
                   />
                   {searchQuery && (
                     <button
@@ -253,8 +253,8 @@ export default function BlogsPage() {
           {filteredBlogs.length === 0 ? (
             <div className="text-center py-20 bg-white rounded-3xl border border-dashed border-zinc-300 p-12 mb-24">
               <BookOpen className="w-16 h-16 text-zinc-300 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-zinc-800 mb-2">No articles found</h3>
-              <p className="text-zinc-500 text-sm max-w-sm mx-auto mb-6">
+              <h3 className="text-lg font-bold text-zinc-800 mb-2">No articles found</h3>
+              <p className="text-zinc-500 text-[13px] max-w-sm mx-auto mb-6">
                 We couldn&apos;t find any articles matching &ldquo;{searchQuery}&rdquo;. Try another search term.
               </p>
               <button
@@ -290,9 +290,9 @@ export default function BlogsPage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60" />
 
                         {/* Date Badge: Stacked day & month as in reference image */}
-                        <div className="absolute top-3.5 left-3.5 rounded-xl bg-[#1e293b]/95 backdrop-blur-md text-white px-3 py-2 text-center min-w-[50px] shadow-lg border border-white/10 flex flex-col items-center justify-center">
-                          <span className="text-lg font-black leading-none">{day}</span>
-                          <span className="text-[10px] font-extrabold tracking-wider uppercase text-zinc-300 mt-0.5">
+                        <div className="absolute top-3.5 left-3.5 rounded-xl bg-[#1e293b]/95 backdrop-blur-md text-white px-2.5 py-1.5 text-center min-w-[45px] shadow-lg border border-white/10 flex flex-col items-center justify-center">
+                          <span className="text-sm font-black leading-none">{day}</span>
+                          <span className="text-[9px] font-extrabold tracking-wider uppercase text-zinc-300 mt-0.5">
                             {month}
                           </span>
                         </div>
@@ -300,7 +300,7 @@ export default function BlogsPage() {
                         {/* Category tag */}
                         {blog.category && (
                           <div className="absolute top-3.5 right-3.5">
-                            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-zinc-800 shadow-md backdrop-blur-sm">
+                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-zinc-800 shadow-md backdrop-blur-sm">
                               {blog.category}
                             </span>
                           </div>
@@ -308,25 +308,25 @@ export default function BlogsPage() {
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-[#e83193] transition-colors line-clamp-2 leading-snug mb-3">
+                      <h3 className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-[#e83193] transition-colors line-clamp-2 leading-snug mb-2.5">
                         {blog.title}
                       </h3>
 
                       {/* Excerpt */}
-                      <p className="text-sm text-zinc-500 leading-relaxed line-clamp-2 font-normal mb-4">
+                      <p className="text-[16px] text-zinc-500 leading-relaxed line-clamp-2 font-normal mb-4">
                         {blog.excerpt}
                       </p>
                     </div>
 
                     {/* Divider & Read Full Article with Diagonal Arrow */}
                     <div className="pt-4 border-t border-zinc-100 flex items-center justify-between mt-auto">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#e83193] group-hover:gap-2.5 transition-all">
+                      <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#e83193] group-hover:gap-2 transition-all">
                         <span>Read Full Article</span>
-                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
 
                       {blog.readTime && (
-                        <span className="text-xs text-zinc-400 font-medium">
+                        <span className="text-[11px] text-zinc-400 font-medium">
                           {blog.readTime}
                         </span>
                       )}
@@ -350,10 +350,10 @@ export default function BlogsPage() {
                     <HelpCircle className="w-3.5 h-3.5" />
                     Help &amp; Knowledge Center
                   </div>
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-900 tracking-tight mb-4">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-zinc-900 tracking-tight mb-3">
                     Frequently Asked Questions
                   </h2>
-                  <p className="text-base sm:text-lg text-zinc-600 font-normal max-w-2xl mx-auto">
+                  <p className="text-sm sm:text-base text-zinc-600 font-normal max-w-2xl mx-auto">
                     Got questions regarding canopy fabrics, storm wind endurance, or custom orders? Find answers directly from our umbrella craftsmen.
                   </p>
                 </div>
@@ -377,7 +377,7 @@ export default function BlogsPage() {
                           aria-expanded={isOpen}
                         >
                           <span
-                            className={`text-base sm:text-lg font-bold tracking-tight transition-colors ${
+                            className={`text-sm sm:text-base font-bold tracking-tight transition-colors ${
                               isOpen ? "text-[#e83193]" : "text-zinc-900"
                             }`}
                           >
@@ -395,7 +395,7 @@ export default function BlogsPage() {
                         </button>
 
                         {isOpen && (
-                          <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal border-t border-zinc-100 pt-4 animate-in fade-in-50 duration-200">
+                          <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-[13px] sm:text-sm text-zinc-600 leading-relaxed font-normal border-t border-zinc-100 pt-4 animate-in fade-in-50 duration-200">
                             {faq.answer}
                           </div>
                         )}
@@ -407,11 +407,11 @@ export default function BlogsPage() {
                 {/* FAQ Contact Card */}
                 <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-800 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
                   <div className="text-center md:text-left">
-                    <h3 className="text-lg sm:text-xl font-bold mb-1 flex items-center justify-center md:justify-start gap-2">
+                    <h3 className="text-base sm:text-lg font-bold mb-1 flex items-center justify-center md:justify-start gap-2">
                       <MessageCircleQuestion className="w-5 h-5 text-[#e83193]" />
                       Still have an inquiry?
                     </h3>
-                    <p className="text-zinc-400 text-sm font-normal">
+                    <p className="text-zinc-400 text-[13px] font-normal">
                       Our manufacturing and product specialists are here to guide you with personal recommendations.
                     </p>
                   </div>

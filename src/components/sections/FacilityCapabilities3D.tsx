@@ -111,9 +111,9 @@ function CapabilityCardContent({ card }: { card: CapabilityCard }) {
       </div>
 
       {/* Card Center: High-Contrast Pure Black Title & Readable Content */}
-      <div className="relative z-10 my-auto pt-2">
+      <div className="relative z-10       ">
         <div className="flex items-center justify-between mb-0.5">
-          <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950">
+          <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950">
             {card.title}
           </h3>
           <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
@@ -186,14 +186,18 @@ export default function FacilityCapabilities3D() {
         transformPerspective: 1200,
       });
 
-      const xOffset = 106;
+      const isXl = window.innerWidth >= 1280;
+      // Use carefully tuned offsets because 3D perspective (perspective: 1400px & rotationY) 
+      // visually distorts true pixel boundaries. These values visually align the outer edges 
+      // of the cards with the Navbar logo and CTA button.
+      const xOffset = isXl ? 116 : 108;
 
       // Pinned card assembly with pinSpacing: true
       // Once assembled and observed, FacilityCapabilities3D unpins cleanly and scrolls away completely so the previous section is GONE FULLY.
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
-          start: "top top",
+          start: "top -182px", // Pins when the py-28 padding scrolls out of view, leaving title at top
           end: "+=850",
           pin: true,
           pinSpacing: true,
@@ -299,7 +303,7 @@ export default function FacilityCapabilities3D() {
     <section
       ref={containerRef}
       id="facility-capabilities-3d"
-      className="relative w-full lg:h-screen lg:min-h-screen lg:max-h-screen bg-transparent text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-[30px] lg:py-0 px-[30px] lg:px-[50px] select-none z-10"
+      className="relative w-full lg:min-h-screen bg-transparent text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-20 sm:py-28 px-[30px] lg:px-[50px] select-none z-10"
     >
       {/* Background Soft Studio Ambient Radial Glow */}
       <div
@@ -311,14 +315,14 @@ export default function FacilityCapabilities3D() {
       />
 
       {/* Header */}
-      <div className="relative z-20 text-center max-w-2xl mx-auto mb-6 sm:mb-8 md:mb-10 px-[30px] lg:px-[50px]">
-        <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-2 sm:mb-2.5 inline-flex items-center gap-2.5">
+      <div className="relative z-20 text-center  max-w-2xl mx-auto  mb-6 sm:mb-8 md:mb-10 px-[30px] lg:px-[50px]">
+        <div className="text-[10px] sm:text-[11px] font-mono  tracking-[0.25em] uppercase text-zinc-500 mb-2 sm:mb-2.5 inline-flex items-center gap-2.5">
           <span className="w-5 h-px bg-[#ed2690]" />
           <span className="font-bold text-zinc-700">01 — FACILITY CAPABILITIES</span>
           <span className="w-5 h-px bg-[#ed2690]" />
         </div>
 
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-zinc-950 tracking-tight leading-tight mb-2">
+        <h2 className="text-2xl sm:text-3xl md:text-3xl font-light text-zinc-950 tracking-tight leading-tight mb-2">
           Advanced <strong className="font-extrabold text-black">Manufacturing Standards</strong>
         </h2>
 
@@ -341,7 +345,7 @@ export default function FacilityCapabilities3D() {
               border: `1.5px solid ${card.accentColor}35`,
               boxShadow: `inset 0 0 32px ${card.accentColor}18, inset 0 2px 4px rgba(255,255,255,0.9), 0 16px 36px -8px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.12)`,
             }}
-            className="relative w-full min-h-[220px] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 text-zinc-900 flex flex-col justify-between overflow-hidden shadow-sm group cursor-pointer transition-all duration-300 hover:scale-[1.01]"
+            className="relative w-full min-h-[240px] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 text-zinc-900 flex flex-col justify-between overflow-hidden shadow-sm group cursor-pointer transition-all duration-300 hover:scale-[1.01]"
           >
             <CapabilityCardContent card={card} />
           </div>
@@ -349,8 +353,8 @@ export default function FacilityCapabilities3D() {
       </div>
 
       {/* 2. Desktop 3D Perspective 3-Column Assembly (Screen >= 1024px) */}
-      <div className="hidden lg:flex relative z-10 w-full max-w-6xl h-[300px] items-center justify-center [perspective:1400px]">
-        <div className="relative w-[330px] xl:w-[360px] h-[240px] flex items-center justify-center [transform-style:preserve-3d]">
+      <div className="hidden lg:flex relative z-10 w-full max-w-[1408px] mx-auto h-[400px] items-center justify-center [perspective:1400px]">
+        <div className="relative w-[310px] xl:w-[340px] h-[320px] flex items-center justify-center [transform-style:preserve-3d]">
           {CAPABILITY_CARDS.map((card, idx) => (
             <div
               key={`desktop-${card.id}`}

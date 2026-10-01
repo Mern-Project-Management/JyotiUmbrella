@@ -68,7 +68,7 @@ export default function ContactUsPage() {
         </div>
 
         {/* Main Content Area strictly max-w-[1408px] matching Navbar & PageBanner */}
-        <div className="relative z-10 w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] space-y-[30px] lg:space-y-[50px]">
+        <div className="relative z-10 w-full max-w-[1408px] mx-auto px-[30px] lg:px-[50px] py-20 sm:py-28 space-y-[30px] lg:space-y-[50px]">
           {/* Top Section: Contact Info Cards + Send Message Form */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-[30px] lg:gap-[50px] items-start">
             {/* Left Column: Contact Information Cards (5 cols) */}
@@ -78,10 +78,10 @@ export default function ContactUsPage() {
                   <span className="text-sm">❖</span>
                   <span>CONNECT WITH US</span>
                 </div>
-                <h2 className="text-[#0f172a] text-3xl sm:text-4xl font-medium tracking-tight mb-4">
+                <h2 className="text-[#0f172a] text-2xl sm:text-3xl font-medium tracking-tight mb-4">
                   Let’s Start a <span className="font-bold text-[#ed2690]">Conversation.</span>
                 </h2>
-                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                <p className="text-zinc-600 text-[13px] sm:text-[16px] leading-relaxed">
                   Whether you need bulk distribution, bespoke canopy branding, or quick retail assistance, our dedicated team is at your service.
                 </p>
               </div>
@@ -101,13 +101,13 @@ export default function ContactUsPage() {
                       <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
                         Phone &amp; WhatsApp
                       </div>
-                      <div className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors">
+                      <div className="text-sm sm:text-[16px] font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors">
                         +91 98200 00000
                       </div>
-                      <div className="text-sm text-zinc-600 font-medium">
+                      <div className="text-[13px] text-zinc-600 font-medium">
                         +91 (22) 2345 6789
                       </div>
-                      <p className="text-xs text-zinc-400 mt-1">
+                      <p className="text-[11px] text-zinc-400 mt-1">
                         Mon to Sat, 9:30 AM – 6:30 PM IST
                       </p>
                     </div>
@@ -127,13 +127,13 @@ export default function ContactUsPage() {
                       <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
                         Email Inquiries
                       </div>
-                      <div className="text-base sm:text-lg font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors truncate">
+                      <div className="text-sm sm:text-[16px] font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors truncate">
                         info@jyotiumbrella.com
                       </div>
-                      <div className="text-sm text-zinc-600 font-medium truncate">
+                      <div className="text-[13px] text-zinc-600 font-medium truncate">
                         sales@jyotiumbrella.com
                       </div>
-                      <p className="text-xs text-zinc-400 mt-1">
+                      <p className="text-[11px] text-zinc-400 mt-1">
                         Expect a response within 2–4 business hours
                       </p>
                     </div>
@@ -150,10 +150,10 @@ export default function ContactUsPage() {
                       <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">
                         Headquarters &amp; Works
                       </div>
-                      <h3 className="text-base font-bold text-zinc-900 mb-1">
+                      <h3 className="text-sm font-bold text-zinc-900 mb-1">
                         Jyoti Umbrella Manufacturing Unit
                       </h3>
-                      <p className="text-sm text-zinc-600 leading-relaxed font-normal">
+                      <p className="text-[13px] text-zinc-600 leading-relaxed font-normal">
                         Industrial Area, Phase-II, Mumbai,<br />
                         Maharashtra - 400001, India
                       </p>
@@ -163,7 +163,7 @@ export default function ContactUsPage() {
               </div>
 
               {/* Trust badges */}
-              <div className="p-5 rounded-2xl bg-zinc-100/70 border border-zinc-200/80 flex items-center justify-between gap-4 text-xs font-medium text-zinc-700">
+              <div className="p-5 rounded-2xl bg-zinc-100/70 border border-zinc-200/80 flex items-center justify-between gap-4 text-[11px] font-medium text-zinc-700">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#ed2690]" />
                   <span>Direct Factory</span>
@@ -190,10 +190,10 @@ export default function ContactUsPage() {
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>SEND US A MESSAGE</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#0f172a] tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] tracking-tight">
                     How Can We Help You?
                   </h3>
-                  <p className="text-sm text-zinc-500 mt-1">
+                  <p className="text-[13px] text-zinc-500 mt-1">
                     Fill out the form below and our dedicated umbrella consultant will get back to you shortly.
                   </p>
                 </div>
@@ -208,7 +208,7 @@ export default function ContactUsPage() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-2">
                         Full Name <span className="text-[#ed2690]">*</span>
                       </label>
                       <input
@@ -216,13 +216,13 @@ export default function ContactUsPage() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal"
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] font-normal"
                         placeholder="e.g. Rahul Sharma"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-2">
                         Email Address <span className="text-[#ed2690]">*</span>
                       </label>
                       <input
@@ -230,7 +230,7 @@ export default function ContactUsPage() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal"
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] font-normal"
                         placeholder="rahul@example.com"
                       />
                     </div>
@@ -238,26 +238,26 @@ export default function ContactUsPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-2">
                         Phone Number
                       </label>
                       <input
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal"
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] font-normal"
                         placeholder="+91 XXXXX XXXXX"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-2">
                         Inquiry Type <span className="text-[#ed2690]">*</span>
                       </label>
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm font-normal cursor-pointer"
+                        className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] font-normal cursor-pointer"
                       >
                         <option value="General Inquiry">General Inquiry</option>
                         <option value="Bulk & Wholesale Orders">Bulk &amp; Wholesale Orders</option>
@@ -269,7 +269,7 @@ export default function ContactUsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-2">
                       Your Message <span className="text-[#ed2690]">*</span>
                     </label>
                     <textarea
@@ -277,7 +277,7 @@ export default function ContactUsPage() {
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all resize-none text-sm font-normal"
+                      className="w-full px-4 py-3.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all resize-none text-[13px] font-normal"
                       placeholder="Share details regarding your umbrella requirements, quantities, or questions..."
                     />
                   </div>
@@ -295,7 +295,7 @@ export default function ContactUsPage() {
                     />
                   </div>
 
-                  <p className="text-center text-xs text-zinc-400 pt-1 font-normal">
+                  <p className="text-center text-[11px] text-zinc-400 pt-1 font-normal">
                     We respect your privacy. No spam guaranteed.
                   </p>
                 </form>
@@ -311,7 +311,7 @@ export default function ContactUsPage() {
                   <Navigation className="w-3.5 h-3.5" />
                   <span>OUR FACTORY LOCATION</span>
                 </div>
-                <h2 className="text-[#0f172a] text-3xl sm:text-4xl font-medium tracking-tight">
+                <h2 className="text-[#0f172a] text-2xl sm:text-3xl font-medium tracking-tight">
                   Locate Us in <span className="font-bold text-[#ed2690]">Mumbai.</span>
                 </h2>
               </div>
@@ -351,19 +351,19 @@ export default function ContactUsPage() {
                       <Sparkles className="w-3 h-3" />
                       <span>Jyoti Umbrella Works</span>
                     </div>
-                    <p className="text-sm font-bold text-zinc-900 leading-snug">
+                    <p className="text-[13px] font-bold text-zinc-900 leading-snug">
                       Industrial Area, Phase-II, Mumbai
                     </p>
-                    <p className="text-xs text-zinc-500 mt-0.5">
+                    <p className="text-[11px] text-zinc-500 mt-0.5">
                       Maharashtra - 400001, India
                     </p>
                     <div className="mt-3 pt-3 border-t border-zinc-100 flex items-center justify-between">
-                      <span className="text-xs text-zinc-500 font-medium">Walk-ins with appointment</span>
+                      <span className="text-[11px] text-zinc-500 font-medium">Walk-ins with appointment</span>
                       <a
                         href="https://maps.google.com/?q=Mumbai,Maharashtra,India"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#ed2690] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#ed2690] hover:underline"
                       >
                         Directions <ExternalLink className="w-3 h-3" />
                       </a>

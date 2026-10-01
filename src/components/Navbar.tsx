@@ -194,7 +194,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-wide uppercase text-zinc-800">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-[12px] xl:text-[14px] font-semibold tracking-wide uppercase text-zinc-800">
           <Link
             href="/about-us"
             className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
@@ -513,13 +513,12 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
         </nav>
 
         {/* CTA Button - Inquire Now in brand theme layout */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4">
           <InquireButton href="/contact-us" text="Inquire Now" size="md" variant="pink" />
         </div>
 
         {/* Mobile Header Quick Actions */}
-        <div className="flex md:hidden items-center gap-2">
-          <InquireButton href="/contact-us" text="Inquire" size="sm" variant="pink" />
+        <div className="flex lg:hidden items-center gap-2">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-black cursor-pointer"
@@ -538,12 +537,12 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
       {mobileMenuOpen && (
         <div
           data-lenis-prevent="true"
-          className="md:hidden bg-white/95 backdrop-blur-xl border-b border-zinc-200 px-6 py-6 space-y-3 text-left shadow-lg text-zinc-900 max-h-[85vh] overflow-y-auto overscroll-contain"
+          className="lg:hidden bg-white/95 backdrop-blur-xl px-5 py-4 space-y-1 text-left shadow-lg text-zinc-900 h-[calc(100dvh-60px)] overflow-y-auto overscroll-contain"
         >
           <Link
             href="/about-us"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
             About Us
           </Link>
@@ -551,7 +550,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           <Link
             href="/products"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
             Products
           </Link>
@@ -559,7 +558,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           <Link
             href="/brands"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
             Brands
           </Link>
@@ -567,7 +566,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           <Link
             href="/manufacturing"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
             Manufacturing
           </Link>
@@ -575,7 +574,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           <Link
             href="/blogs"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
             Blogs
           </Link>
@@ -583,44 +582,44 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           <Link
             href="/contact-us"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-2 font-medium"
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
             Contact Us
           </Link>
           
-          <div className="border-t border-zinc-200 pt-2">
-            <div className="text-xs uppercase tracking-wider text-zinc-500 font-bold mb-2 px-2">
+          <div className="border-t border-zinc-200 pt-2 mt-2">
+            <div className="text-[10px] uppercase tracking-wider text-zinc-500 font-bold mb-1 px-2">
               More Info
             </div>
             <Link
               href="/corporate-solutions"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
             >
               Corporate Solutions
             </Link>
             <Link
               href="/india-presence"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
             >
               India Presence
             </Link>
             <Link
               href="/customize-umbrella"
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-2 pl-4 font-medium"
+              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
             >
               Customize Umbrella
             </Link>
           </div>
 
-          <div className="pt-3">
+          <div className="pt-3 pb-8">
             <InquireButton
               href="/contact-us"
               text="Inquire Now"
               size="lg"
-              className="w-full justify-between"
+              className="w-full justify-between text-sm"
               variant="pink"
               onClick={() => setMobileMenuOpen(false)}
             />

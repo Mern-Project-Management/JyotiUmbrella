@@ -158,7 +158,7 @@ export default function BlogDetailPage({
                 </div>
 
                 {/* Meta Bar */}
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-zinc-500 pb-4 mb-6 border-b border-zinc-200">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] sm:text-xs text-zinc-500 pb-4 mb-6 border-b border-zinc-200">
                   <div className="flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-[#e83193]" />
                     <span className="font-medium">
@@ -182,19 +182,19 @@ export default function BlogDetailPage({
                 </div>
 
                 {/* Article Title */}
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0f172a] leading-tight mb-6 tracking-tight">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#0f172a] leading-tight mb-6 tracking-tight">
                   {blog.title}
                 </h1>
 
                 {/* Lead Excerpt Box with Left Brand Border */}
                 <div className="p-5 sm:p-6 rounded-2xl bg-zinc-50 border-l-4 border-[#e83193] mb-8 shadow-sm">
-                  <p className="text-base sm:text-lg text-zinc-800 font-medium leading-relaxed mb-0">
+                  <p className="text-sm sm:text-[16px] text-zinc-800 font-medium leading-relaxed mb-0">
                     {blog.excerpt}
                   </p>
                 </div>
 
                 {/* Rich Article Body Content */}
-                <div className="text-zinc-700 leading-relaxed text-base sm:text-lg space-y-6">
+                <div className="text-zinc-700 leading-relaxed text-[13px] sm:text-sm space-y-6">
                   <p>
                     Weather protection is more than just staying shielded from rain; it is about dependability,
                     craftsmanship, and everyday comfort. Whether you are commuting through a stormy morning or
@@ -202,7 +202,7 @@ export default function BlogDetailPage({
                     of mind.
                   </p>
 
-                  <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 pt-4 pb-2 tracking-tight">
+                  <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-zinc-900 pt-4 pb-2 tracking-tight">
                     Engineering Excellence &amp; Wind Resistance Standards
                   </h2>
 
@@ -215,10 +215,10 @@ export default function BlogDetailPage({
 
                   {/* Bullet points with styled check icons */}
                   <div className="bg-zinc-50 rounded-2xl p-6 border border-zinc-200/80 my-6">
-                    <h3 className="text-lg font-bold text-zinc-900 mb-4">
+                    <h3 className="text-base font-bold text-zinc-900 mb-4">
                       Key Highlights of Our Construction:
                     </h3>
-                    <ul className="space-y-3 text-sm sm:text-base">
+                    <ul className="space-y-3 text-[13px] sm:text-sm">
                       <li className="flex items-start gap-3">
                         <CheckCircle2 className="w-5 h-5 text-[#e83193] shrink-0 mt-0.5" />
                         <span>
@@ -246,7 +246,7 @@ export default function BlogDetailPage({
                     </ul>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-bold text-zinc-900 pt-2 pb-1 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-bold text-zinc-900 pt-2 pb-1 tracking-tight">
                     Care &amp; Storage Protocols for Extended Durability
                   </h3>
 
@@ -259,14 +259,14 @@ export default function BlogDetailPage({
                 </div>
 
                 {/* Highlight Quote Banner with Dark Gradient & Brand Pink Accent */}
-                <div className="p-8 sm:p-10 my-10 rounded-3xl text-white relative overflow-hidden shadow-xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-850 border border-zinc-800">
+                <div className="p-8 sm:p-10 my-10 rounded-3xl text-white relative overflow-hidden shadow-xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-900 border border-zinc-800">
                   <div className="absolute -top-10 -right-10 w-48 h-48 bg-[#e83193]/15 rounded-full blur-3xl pointer-events-none" />
                   <Quote className="w-12 h-12 text-[#e83193]/40 mb-4" />
-                  <p className="text-lg sm:text-xl font-semibold leading-relaxed mb-4">
+                  <p className="text-base sm:text-lg font-semibold leading-relaxed mb-4">
                     &ldquo;True weather protection is not an expense—it is an investment in human comfort,
                     craftsmanship, and enduring everyday peace of mind.&rdquo;
                   </p>
-                  <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+                  <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-zinc-400">
                     — Jyoti Master Craftsmen &amp; Engineering Team
                   </span>
                 </div>
@@ -280,8 +280,8 @@ export default function BlogDetailPage({
                       </span>
                       <span className="text-xs text-zinc-400 font-medium">Article Quick Reference</span>
                     </div>
-                    <h3 className="text-2xl font-bold text-zinc-900">Frequently Asked Questions</h3>
-                    <p className="text-sm text-zinc-500 mt-1">
+                    <h3 className="text-xl font-bold text-zinc-900">Frequently Asked Questions</h3>
+                    <p className="text-[13px] text-zinc-500 mt-1">
                       Find quick answers and expert insights related to &ldquo;{blog.title}&rdquo;.
                     </p>
                   </div>
@@ -306,7 +306,7 @@ export default function BlogDetailPage({
                             className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                             aria-expanded={isOpen}
                           >
-                            <span className="flex items-center gap-3 text-base sm:text-lg font-bold text-zinc-900">
+                            <span className="flex items-center gap-3 text-sm sm:text-[16px] font-bold text-zinc-900">
                               <span
                                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${
                                   isOpen ? "bg-[#e83193] text-white" : "bg-zinc-100 text-zinc-600"
@@ -330,7 +330,7 @@ export default function BlogDetailPage({
                           </button>
 
                           {isOpen && (
-                            <div className="px-5 pb-5 pt-1 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal border-t border-zinc-100">
+                            <div className="px-5 pb-5 pt-1 text-[13px] sm:text-[16px] text-zinc-600 leading-relaxed font-normal border-t border-zinc-100">
                               {faq.answer}
                             </div>
                           )}
@@ -340,44 +340,7 @@ export default function BlogDetailPage({
                   </div>
                 </div>
 
-                {/* Related Insight Articles Grid */}
-                {relatedBlogs.length > 0 && (
-                  <div className="mt-14 pt-8 border-t border-zinc-200">
-                    <h3 className="text-2xl font-bold text-zinc-900 mb-6">Related Insight Articles</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                      {relatedBlogs.map((item) => (
-                        <div
-                          key={item.id}
-                          className="bg-white rounded-2xl border border-zinc-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
-                        >
-                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              fill
-                              className="object-cover"
-                              sizes="(max-width: 768px) 100vw, 33vw"
-                            />
-                          </div>
-                          <div className="p-4 flex flex-col justify-between flex-grow">
-                            <h4 className="text-sm font-bold text-zinc-900 line-clamp-2 leading-snug mb-3 hover:text-[#e83193] transition-colors">
-                              <Link href={`/blogs/${item.slug}`}>{item.title}</Link>
-                            </h4>
-                            <div className="pt-3 border-t border-zinc-100 mt-auto">
-                              <InquireButton
-                                href={`/blogs/${item.slug}`}
-                                text="Read Article"
-                                size="sm"
-                                variant="pink"
-                                className="w-full justify-between"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+               
               </article>
             </div>
 
@@ -388,9 +351,9 @@ export default function BlogDetailPage({
                 <div className="mb-4">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-1.5 h-5 bg-[#e83193] rounded-full" />
-                    <h3 className="text-lg font-bold text-zinc-900">Search Blogs</h3>
+                    <h3 className="text-base font-bold text-zinc-900">Search Blogs</h3>
                   </div>
-                  <p className="text-xs text-zinc-500 font-normal">
+                  <p className="text-[11px] text-zinc-500 font-normal">
                     Search and explore our umbrella knowledge library to stay informed.
                   </p>
                 </div>
@@ -403,7 +366,7 @@ export default function BlogDetailPage({
                   <input
                     type="search"
                     placeholder="Search articles..."
-                    className="w-full pl-4 pr-11 py-3 rounded-xl border border-zinc-300 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
+                    className="w-full pl-4 pr-11 py-3 rounded-xl border border-zinc-300 text-[13px] text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
                   />
                   <button
                     type="submit"
@@ -420,9 +383,9 @@ export default function BlogDetailPage({
                 <div className="mb-4">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-1.5 h-5 bg-[#e83193] rounded-full" />
-                    <h3 className="text-lg font-bold text-zinc-900">Contact Us</h3>
+                    <h3 className="text-base font-bold text-zinc-900">Contact Us</h3>
                   </div>
-                  <p className="text-xs text-zinc-500 font-normal">
+                  <p className="text-[11px] text-zinc-500 font-normal">
                     Have questions about our custom umbrellas or bulk corporate orders? Send us a quick message.
                   </p>
                 </div>
@@ -440,7 +403,7 @@ export default function BlogDetailPage({
                         placeholder="Your Name *"
                         value={inquiryForm.name}
                         onChange={(e) => setInquiryForm({ ...inquiryForm, name: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-[13px] text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
                       />
                     </div>
                     <div>
@@ -450,7 +413,7 @@ export default function BlogDetailPage({
                         placeholder="Email Address *"
                         value={inquiryForm.email}
                         onChange={(e) => setInquiryForm({ ...inquiryForm, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-[13px] text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
                       />
                     </div>
                     <div>
@@ -461,7 +424,7 @@ export default function BlogDetailPage({
                         placeholder="Enter 10-digit mobile number *"
                         value={inquiryForm.phone}
                         onChange={(e) => setInquiryForm({ ...inquiryForm, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-[13px] text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all"
                       />
                     </div>
                     <div>
@@ -471,7 +434,7 @@ export default function BlogDetailPage({
                         placeholder="Your Message or Requirement *"
                         value={inquiryForm.message}
                         onChange={(e) => setInquiryForm({ ...inquiryForm, message: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all resize-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-[13px] text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e83193]/20 focus:border-[#e83193] transition-all resize-none"
                       />
                     </div>
                     <InquireButton
@@ -489,7 +452,7 @@ export default function BlogDetailPage({
               <div className="bg-white p-6 sm:p-7 rounded-3xl border border-zinc-200/90 shadow-sm">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-5 bg-[#e83193] rounded-full" />
-                  <h3 className="text-lg font-bold text-zinc-900">Recent Posts</h3>
+                  <h3 className="text-base font-bold text-zinc-900">Recent Posts</h3>
                 </div>
                 <div className="space-y-4">
                   {recentBlogs.map((recent) => (
@@ -507,14 +470,14 @@ export default function BlogDetailPage({
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-[11px] font-medium text-zinc-400 mb-1">
+                        <div className="text-[10px] font-medium text-zinc-400 mb-1">
                           {new Date(recent.date).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
                           })}
                         </div>
-                        <h4 className="text-xs sm:text-sm font-bold text-zinc-800 group-hover:text-[#e83193] transition-colors line-clamp-2 leading-snug">
+                        <h4 className="text-[11px] sm:text-xs font-bold text-zinc-800 group-hover:text-[#e83193] transition-colors line-clamp-2 leading-snug">
                           {recent.title}
                         </h4>
                       </div>

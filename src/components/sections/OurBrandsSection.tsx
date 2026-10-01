@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 // ── Brand Data ─────────────────────────────────────────────────────────────────
 // Add / remove brands here — positions are auto-calculated
@@ -305,9 +306,11 @@ export default function OurBrandsSection() {
                 </span>
               </div>
               <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-                One umbrella.
+                <AnimatedTextTitle text="One umbrella." textColor="#18181b" />
                 <br />
-                <strong className="font-black text-black">Multiple identities.</strong>
+                <strong className="font-black text-black">
+                  <AnimatedTextTitle text="Multiple identities." textColor="#09090b" delay={0.35} />
+                </strong>
               </h2>
               <p
                 className="mt-2 text-[16px] leading-relaxed max-w-[34ch] hidden lg:block text-zinc-500 font-normal"

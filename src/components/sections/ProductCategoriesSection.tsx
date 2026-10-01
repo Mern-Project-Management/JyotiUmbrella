@@ -8,6 +8,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCT_CATEGORIES, ProductCategory } from "@/data/productCategoriesData";
 import InquireButton from "@/components/ui/InquireButton";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -869,7 +870,10 @@ export default function ProductCategoriesSection() {
                 02 — Product Categories
               </span>
               <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-                Made for <strong className="font-black text-black">every forecast.</strong>
+                <AnimatedTextTitle text="Made for" textColor="#18181b" />{" "}
+                <strong className="font-black text-black">
+                  <AnimatedTextTitle text="every forecast." textColor="#09090b" delay={0.3} />
+                </strong>
               </h2>
             </div>
           </div>

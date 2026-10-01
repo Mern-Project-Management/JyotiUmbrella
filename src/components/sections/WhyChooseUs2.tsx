@@ -9,6 +9,7 @@ import {
   Headphones,
 } from "lucide-react";
 import InquireButton from "@/components/ui/InquireButton";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 const FEATURES = [
   {
@@ -132,7 +133,7 @@ export default function WhyChooseUs2() {
   return (
     <section
       id="why-choose-us"
-      className="relative z-30 w-full overflow-hidden text-zinc-900 py-20 sm:py-28 border-t border-zinc-200/80 border-b border-zinc-200/80 bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9]/70 to-[#f8fafc]"
+      className="relative z-30 w-full overflow-hidden text-zinc-900 py-8 sm:py-12 border-t border-zinc-200/80 border-b border-zinc-200/80 bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9]/70 to-[#f8fafc]"
     >
       {/* ── Soft Ambient Theme Lighting & Subtle Gradients ── */}
       {/* Center atmospheric warm pearl light pool */}
@@ -202,9 +203,9 @@ export default function WhyChooseUs2() {
 
             {/* Heading — Single row */}
             <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-              Why{" "}
+              <AnimatedTextTitle text="Why" textColor="#18181b" />{" "}
               <strong className="font-black text-black">
-                Choose Us.
+                <AnimatedTextTitle text="Choose Us." textColor="#09090b" delay={0.2} />
               </strong>
             </h2>
 
@@ -242,7 +243,7 @@ export default function WhyChooseUs2() {
             <InquireButton
               href="/contact-us"
               text="Explore Collection"
-              variant="dark"
+              variant="pink"
               size="md"
             />
           </div>

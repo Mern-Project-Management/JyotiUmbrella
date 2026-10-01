@@ -362,12 +362,12 @@ export default function ManufacturingTimeline() {
       />
 
       {/* Sleek Dynamic Frame Tracker HUD - Positioned below navbar on mobile/tablet to prevent overlap with hamburger menu */}
-      <div className="absolute top-[75px] sm:top-[80px] lg:top-[40px] right-[20px] sm:right-[30px] lg:right-[50px] z-20 flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-zinc-200/90 shadow-xs pointer-events-none text-zinc-700">
+      {/* <div className="absolute top-[75px] sm:top-[80px] lg:top-[40px] right-[20px] sm:right-[30px] lg:right-[50px] z-20 flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-zinc-200/90 shadow-xs pointer-events-none text-zinc-700">
         <span className="w-2 h-2 rounded-full bg-[#ed2690] animate-pulse" />
         <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-wider uppercase">
           FRAME {String(activeFrame + 1).padStart(3, "0")} / {TOTAL_FRAMES}
         </span>
-      </div>
+      </div> */}
 
       {/* 
         Custom Frame Intermediate Text Overlays:
@@ -404,17 +404,17 @@ export default function ManufacturingTimeline() {
               )}
 
               {/* Title */}
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-zinc-950 mb-1">
+              <h3 className="text-2xl sm:text-3xl md:text-3xl font-extrabold tracking-tight leading-tight text-zinc-950 mb-1">
                 {callout.title}
               </h3>
 
               {/* Subtitle */}
-              <p className="text-xs sm:text-sm font-semibold text-[#ed2690] tracking-wide mb-2">
+              <p className="text-xs sm:text-[16px] font-semibold text-[#ed2690] tracking-wide mb-2">
                 {callout.subtitle}
               </p>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm font-normal leading-relaxed text-zinc-700 mb-3.5">
+              <p className="text-xs sm:text-[16px] font-normal leading-relaxed text-zinc-700 mb-3.5">
                 {callout.description}
               </p>
 

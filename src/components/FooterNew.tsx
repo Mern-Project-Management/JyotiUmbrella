@@ -88,51 +88,15 @@ export default function FooterNew() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>ARCHITECTS OF SHELTER • EST. 1974</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-4xl font-light text-white tracking-tight leading-tight">
               Designed for every{" "}
               <span className="font-bold text-[#ed2690]">forecast.</span>
             </h2>
-            <p className="text-zinc-400 text-sm sm:text-base font-normal leading-relaxed mt-3 max-w-xl">
+            <p className="text-zinc-400 text-xs sm:text-sm font-normal leading-relaxed mt-3 max-w-xl">
               Precision aerodynamic engineering, generational Indian craftsmanship, and contemporary style to shield what matters most.
             </p>
           </div>
 
-          {/* Quick Newsletter Subscribe */}
-          <div className="w-full lg:max-w-md bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 sm:p-6 backdrop-blur-md">
-            <div className="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5 flex items-center justify-between">
-              <span>Stay Ahead of the Storm</span>
-              <span className="text-[10px] text-[#ed2690] font-mono lowercase">catalog &amp; updates</span>
-            </div>
-            <p className="text-xs text-zinc-500 mb-4 font-normal">
-              Subscribe to receive new season releases, seasonal care guides, and bulk catalog updates.
-            </p>
-
-            {isSubscribed ? (
-              <div className="p-3 rounded-xl bg-zinc-800/80 border border-emerald-500/30 text-emerald-400 text-xs font-medium flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Thank you for subscribing to Jyoti Umbrella updates!</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="relative flex items-center">
-                <input
-                  type="email"
-                  required
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter your email address..."
-                  className="w-full bg-zinc-950/80 border border-zinc-700/80 rounded-xl pl-4 pr-28 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ed2690] focus:ring-2 focus:ring-[#ed2690]/20 transition-all"
-                />
-                <InquireButton
-                  type="submit"
-                  text="Join"
-                  icon={Send}
-                  variant="white"
-                  size="sm"
-                  className="absolute right-1 top-1/2 -translate-y-1/2"
-                />
-              </form>
-            )}
-          </div>
         </div>
 
         {/* Main Links Grid (5 columns) */}
@@ -202,7 +166,7 @@ export default function FooterNew() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
               <span>Products</span>
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-xs">
               {productLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
@@ -222,7 +186,7 @@ export default function FooterNew() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
               <span>B2B &amp; Factory</span>
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text- xs">
               {b2bLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
@@ -242,7 +206,7 @@ export default function FooterNew() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
               <span>Storm Journal</span>
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-xs">
               {resourceLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link
@@ -262,7 +226,7 @@ export default function FooterNew() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
               <span>Company</span>
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-xs">
               {companyLinks.map((link, idx) => (
                 <li key={idx}>
                   <Link

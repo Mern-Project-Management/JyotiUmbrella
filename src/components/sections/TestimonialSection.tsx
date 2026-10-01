@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Star, ShieldCheck, MapPin, Sparkles, Check } from "lucide-react";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -272,12 +273,13 @@ export default function TestimonialSection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="testimonials"
-      className="relative w-full"
-      style={{ height: "460vh" }}
-    >
+    <div className="py-20 sm:py-28 bg-[#f8fafc] border-y border-zinc-100">
+      <section
+        ref={sectionRef}
+        id="testimonials"
+        className="relative w-full"
+        style={{ height: "460vh" }}
+      >
       {/* ── PINNED 100VH FULL-SCREEN 3D TESTIMONIALS STAGE ── */}
       <div
         ref={pinViewportRef}
@@ -308,8 +310,10 @@ export default function TestimonialSection() {
           </div>
 
           <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-            Tested by Nature.{" "}
-            <strong className="font-black text-black">Loved by Explorers.</strong>
+            <AnimatedTextTitle text="Tested by Nature." textColor="#18181b" />{" "}
+            <strong className="font-black text-black">
+              <AnimatedTextTitle text="Loved by Explorers." textColor="#09090b" delay={0.35} />
+            </strong>
           </h2>
           <p className="mt-1 text-xs sm:text-sm font-mono text-zinc-600 uppercase tracking-widest font-semibold">
             Real Stories of Storm Defense & Tailored Luxury
@@ -353,7 +357,7 @@ export default function TestimonialSection() {
                   <div className="flex flex-col text-left min-w-0 leading-tight">
                     {/* Name + Verified Pink Dot */}
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[15px] sm:text-base font-extrabold text-zinc-950 tracking-tight">
+                      <span className="text-[13px] sm:text-[14px] font-extrabold text-zinc-950 tracking-tight">
                         {t.name}
                       </span>
                       <span className="w-2 h-2 rounded-full bg-[#ed2690] inline-block shrink-0" />
@@ -363,12 +367,12 @@ export default function TestimonialSection() {
                     </div>
 
                     {/* Designation - Dark & Clear (zinc-800 font-semibold) */}
-                    <p className="text-xs sm:text-[13px] text-zinc-800 font-semibold truncate mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-zinc-800 font-semibold truncate mt-0.5">
                       {t.role}
                     </p>
 
                     {/* Location - Clear (zinc-600 font-medium) */}
-                    <div className="flex items-center gap-1 text-xs text-zinc-600 font-medium mt-0.5">
+                    <div className="flex items-center gap-1 text-[11px] text-zinc-600 font-medium mt-0.5">
                       <MapPin className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
                       <span className="truncate">{t.location}</span>
                     </div>
@@ -386,24 +390,24 @@ export default function TestimonialSection() {
                           className="w-4 h-4 fill-[#ed2690] text-[#ed2690] drop-shadow-xs"
                         />
                       ))}
-                      <span className="ml-1 text-xs font-mono font-bold text-zinc-900">
+                      <span className="ml-1 text-[11px] font-mono font-bold text-zinc-900">
                         5.0
                       </span>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-[10px] font-mono tracking-wider uppercase font-bold">
+                    <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-[9px] sm:text-[10px] font-mono tracking-wider uppercase font-bold">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
                       <span>{t.badge}</span>
                     </div>
                   </div>
 
                   {/* Highlight Headline */}
-                  <div className="text-xs sm:text-sm font-mono font-bold text-[#ed2690] uppercase tracking-wider mt-3">
+                  <div className="text-[11px] sm:text-xs font-mono font-bold text-[#ed2690] uppercase tracking-wider mt-3">
                     &ldquo;{t.highlight}&rdquo;
                   </div>
 
                   {/* Full Review Text */}
-                  <p className="text-sm sm:text-base text-zinc-800 leading-relaxed font-normal mt-2 italic">
+                  <p className="text-xs sm:text-[13px] text-zinc-800 leading-relaxed font-normal mt-2 italic">
                     &ldquo;{t.review}&rdquo;
                   </p>
 
@@ -424,5 +428,6 @@ export default function TestimonialSection() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

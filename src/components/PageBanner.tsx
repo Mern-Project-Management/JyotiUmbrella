@@ -27,41 +27,31 @@ export default function PageBanner({
   const hasMarginOverride = className?.includes("mb-");
 
   return (
-    <div className={`relative w-full h-[440px] sm:h-[460px] md:h-[460px] lg:h-[480px] min-h-[440px] sm:min-h-[460px] md:min-h-[460px] lg:min-h-[480px] overflow-hidden flex flex-col justify-center pt-24 sm:pt-28 pb-8 md:pb-10 ${hasMarginOverride ? "" : "mb-[30px] lg:mb-[50px]"} ${className || ""}`}>
+    <div className={`relative w-full h-[440px] sm:h-[420px] md:h-[460px] lg:h-[480px] min-h-[440px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[480px] overflow-hidden flex flex-col justify-center pt-28 sm:pt-32 pb-6 sm:pb-8 md:pb-10  ${className || ""}`}>
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
           src={backgroundImage || "/banner1.png"}
           alt={title || "Umbrella Background"}
           fill
-          className="object-cover md:object-[70%_center] xl:object-center"
+          className="object-cover object-[65%_center] md:object-[70%_center] xl:object-center"
           priority
         />
         {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/10 to-transparent sm:from-black/20" />
       </div>
 
       {/* Content with safe clearance below fixed navbar */}
       <div className="relative z-10 w-full">
-        <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12">
+        <div className="w-full max-w-[1408px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="max-w-4xl">
             {/* Breadcrumbs - Positioned cleanly below the navbar */}
-            <div className="mb-6 mt-1">
+            <div className="mb-3 sm:mb-6 mt-1">
               <Breadcrumbs items={breadcrumbItems} variant="light" />
             </div>
 
-            {/* Icon and Badge */}
-            {/* {icon && (
-              <div className="flex items-center gap-3 mb-6">
-                {icon}
-                <span className="text-xs font-mono tracking-[0.3em] uppercase text-white/70 font-bold">
-                  {subtitle || "Jyoti Umbrella"}
-                </span>
-              </div>
-            )} */}
-
             {/* Title - Managed via root .main-title typography */}
-            <h1 className="main-title text-white mb-6 drop-shadow-2xl">
+            <h1 className="main-title text-white max-w-sm sm:max-w-md mb-3 sm:mb-6 drop-shadow-2xl">
               {highlightText && trimmed.includes(highlightText) ? (
                 <>
                   <span className="font-light">
@@ -87,12 +77,12 @@ export default function PageBanner({
             </h1>
 
             {/* Description */}
-            <p className="text-lg md:text-xl text-black leading-relaxed  drop-shadow-lg max-w-2xl">
+            <p className="text-sm sm:text-base md:text-sm text-black leading-relaxed drop-shadow-lg max-w-sm sm:max-w-md">
               {description}
             </p>
 
             {/* Decorative line */}
-            <div className="mt-8 w-20 h-1 bg-gradient-to-r from-[#ed2690] to-transparent" />
+            <div className="mt-5 sm:mt-8 w-16 sm:w-20 h-1 bg-gradient-to-r from-[#ed2690] to-transparent" />
           </div>
         </div>
       </div>

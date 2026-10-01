@@ -143,18 +143,13 @@ export default function ProductionCapacitySection() {
   }, []);
 
   return (
+    
     <section
       ref={sectionRef}
       id="production-capacity"
-      className="relative w-full py-[30px] lg:py-[50px] bg-transparent text-zinc-900 overflow-hidden"
+      className="relative w-full  bg-transparent text-zinc-900 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-[30px] lg:px-[50px]">
-        {/* Main Light Card Container with Soft Pink Glow & Crisp Border */}
-        <div
-          ref={cardBoxRef}
-          className="max-w-5xl mx-auto rounded-3xl p-[30px] lg:p-[50px]"
-        >
-          {/* Subtle Ambient Pink Glow Gradient at the Top */}
+         {/* Subtle Ambient Pink Glow Gradient at the Top */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -162,6 +157,13 @@ export default function ProductionCapacitySection() {
                 "radial-gradient(ellipse 75% 45% at 50% 0%, rgba(237,38,144,0.045) 0%, rgba(248,250,252,0) 70%)",
             }}
           />
+      <div className="max-w-7xl mx-auto px-[30px] lg:px-[50px]">
+        {/* Main Light Card Container with Soft Pink Glow & Crisp Border */}
+        <div
+          ref={cardBoxRef}
+          className="max-w-5xl mx-auto rounded-3xl px-[30px] lg:px-[50px] py-20 sm:py-28"
+        >
+       
 
           <div ref={headerRef} className="relative z-10 text-center">
             {/* Pill Badge */}
@@ -172,12 +174,12 @@ export default function ProductionCapacitySection() {
             </div>
 
             {/* Heading in Signature Clean Light Typography */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-zinc-950 mb-4 leading-[1.1]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-zinc-950 mb-4 leading-[1.1]">
               Global <strong className="font-extrabold text-black">Production Capacity</strong>
             </h2>
 
             {/* Description */}
-            <p className="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
+            <p className="text-[13px] sm:text-sm text-zinc-600 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
               Our advanced facilities produce over 1 million umbrellas annually with
               automated multi-axis precision, continuous stress audits, and guaranteed on-time global distribution.
             </p>
@@ -200,13 +202,13 @@ export default function ProductionCapacitySection() {
                     ref={(el) => {
                       counterRefs.current[idx] = el;
                     }}
-                    className="text-4xl sm:text-5xl font-black text-zinc-950 tracking-tight mb-1.5 group-hover:text-[#ed2690] transition-colors duration-300 font-medium"
+                    className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-tight mb-1.5 group-hover:text-[#ed2690] transition-colors duration-300 font-medium"
                   >
                     0{metric.suffix}
                   </div>
 
                   {/* Subtitle / Description */}
-                  <p className="text-[16px] text-zinc-500 font-normal leading-relaxed text-center">
+                  <p className="text-xs sm:text-[13px] text-zinc-500 font-normal leading-relaxed text-center">
                     {metric.sublabel}
                   </p>
                 </div>
@@ -214,7 +216,7 @@ export default function ProductionCapacitySection() {
             </div>
 
             {/* Bottom Certification Badge */}
-            <div className="mt-[30px] lg:mt-[50px] pt-[20px] lg:pt-[30px] border-t border-zinc-100 flex items-center justify-center gap-2 text-xs font-mono text-zinc-400">
+            <div className="mt-[30px] lg:mt-[50px] pt-[20px] lg:pt-[30px] border-t border-zinc-100 flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-mono text-zinc-400">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
               <span>Certified ISO 9001:2015 &amp; FSC Audited Manufacturing Facility</span>
             </div>

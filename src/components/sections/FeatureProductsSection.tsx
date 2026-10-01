@@ -750,10 +750,7 @@ export default function FeatureProductsSection() {
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white font-mono text-xs">
-              <Sparkles className="w-3.5 h-3.5 text-white animate-pulse" />
-              <span>Scroll right to left • 3D Parallax</span>
-            </div>
+         
             {/* Active Index Pill */}
             <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white font-mono text-xs font-bold">
               <span>{activeProduct.indexStr}</span>
@@ -811,7 +808,7 @@ export default function FeatureProductsSection() {
                     {prod.specs.map((spec) => (
                       <span
                         key={spec}
-                        className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[10px] font-mono uppercase tracking-wider font-semibold shadow-xs"
+                        className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[14px] font-mono uppercase tracking-wider font-semibold shadow-xs"
                       >
                         {spec}
                       </span>
@@ -840,7 +837,7 @@ export default function FeatureProductsSection() {
                 <button
                   key={prod.id}
                   onClick={() => navigateToProduct(idx)}
-                  className={`relative text-xs sm:text-sm font-semibold tracking-wider transition-all duration-300 whitespace-nowrap cursor-pointer pb-2 ${isActive ? "text-white font-bold scale-105" : "text-white/60 hover:text-white"
+                  className={`relative text-[16px] font-semibold tracking-wider transition-all duration-300 whitespace-nowrap cursor-pointer pb-2 ${isActive ? "text-white font-bold scale-105" : "text-white/60 hover:text-white"
                     }`}
                 >
                   <span>{prod.name}</span>
@@ -861,7 +858,7 @@ export default function FeatureProductsSection() {
               Specs Info
             </button>
             <InquireButton
-              href={activeProduct.link}
+              href="/products"
               text="Discover"
               size="md"
               variant="pink"

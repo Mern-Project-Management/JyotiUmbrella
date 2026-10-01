@@ -65,9 +65,9 @@ export default function AboutOverviewSection() {
       </svg>
 
       {/* Company Overview Section (Theme-friendly with Umbrella Silhouette & Custom Branding) */}
-      <section className="w-full mb-[30px] lg:mb-[50px]">
-        <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12">
-          <div className="backdrop-blur-xl rounded-3xl py-2 sm:py-4 relative overflow-hidden">
+      <section className="w-full py-20 sm:py-28">
+        <div className="w-full max-w-[1408px] mx-auto  md:px-12">
+          <div className="backdrop-blur-xl rounded-3xl px-2 relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Side: Images & Umbrella Shape & Watermark */}
@@ -171,7 +171,15 @@ export default function AboutOverviewSection() {
                       WebkitTextStroke: "1.5px rgba(237, 38, 144, 0.22)",
                     }}
                   >
-                    JYOTI UMBRELLA
+                    JYOTI
+                  </div>
+                  <div
+                    className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black uppercase tracking-wider text-transparent select-none whitespace-nowrap opacity-65 leading-none"
+                    style={{
+                      WebkitTextStroke: "1.5px rgba(237, 38, 144, 0.22)",
+                    }}
+                  >
+                    UMBRELLA
                   </div>
                 </div>
               </div>
@@ -179,19 +187,19 @@ export default function AboutOverviewSection() {
               {/* Right Side: Content, Quote, Feature Bullets & Mission */}
               <div className="lg:col-span-6 flex flex-col">
                 {/* Top Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-[#ed2690] text-xs font-bold uppercase tracking-wider mb-4 w-fit">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-[#ed2690] text-[12px] font-bold uppercase tracking-wider mb-6 sm:mb-8 w-fit">
                   <Sparkles className="w-3.5 h-3.5 fill-[#ed2690]" />
                   <span>About Us</span>
                 </div>
 
                 {/* Main Title */}
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.2] mb-3">
+                <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium tracking-tight leading-[1.2] mb-3">
                   <AnimatedTextTitle
                     text="We Are Committed To Delivering"
                     textColor="#18181b"
                     className="text-zinc-900"
                   />{" "}
-                  <br className="hidden sm:inline" />
+                  {/* <br className="hidden sm:inline" /> */}
                   <AnimatedTextTitle
                     text="High Quality Weather Defense"
                     textColor="#ed2690"
@@ -201,40 +209,13 @@ export default function AboutOverviewSection() {
                 </h2>
 
                 {/* Lead Description */}
-                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                <p className="text-zinc-600 text-sm sm:text-md leading-relaxed mb-6 font-normal">
                   Driven by purpose and engineering excellence, we craft storm-resilient umbrellas,
                   stay rooted in innovation, and uphold five decades of master craftsmanship that
                   define our journey forward.
                 </p>
 
-                {/* Leadership Quote Card */}
-                <div className="bg-white/85 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-[#dfd2c4]/80 shadow-sm mb-6">
-                  <div className="flex items-start gap-3.5">
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-[#ed2690]/30 flex-shrink-0 shadow-xs">
-                      <Image
-                        src="/images/about/craftsman-portrait.jpg"
-                        alt="Mr. Gajendra Choubisa"
-                        fill
-                        className="object-cover [object-position:50%_15%]"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-sm font-bold text-zinc-900 mb-1">
-                        Inspiring Growth and Innovation
-                      </h4>
-                      <p className="text-xs text-zinc-600 leading-relaxed italic mb-2">
-                        &ldquo;It&apos;s an honor to stand before you today as we reflect on our journey and envision the path ahead.&rdquo;
-                      </p>
-                      <div className="text-xs">
-                        <span className="font-bold text-zinc-900">Our CEO </span>
-                        <span className="font-bold text-[#ed2690]">Mr. Gajendra Choubisa</span>
-                        <p className="text-[11px] text-zinc-500 mt-0.5">
-                          Let&apos;s continue to dream big, act boldly — Thank you.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+               
 
                 {/* 2-Column Diamond Checklist */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 mb-6 text-xs sm:text-[13px] text-zinc-700 font-medium">
@@ -265,19 +246,7 @@ export default function AboutOverviewSection() {
                 </div>
 
                 {/* Mission & Vision Row */}
-                <div className="flex items-center gap-3 pt-4 border-t border-[#dfd2c4]/70">
-                  <div className="w-10 h-10 rounded-full bg-pink-50 border border-pink-100 flex items-center justify-center text-[#ed2690] flex-shrink-0 shadow-xs">
-                    <Target className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h5 className="text-xs sm:text-sm font-bold text-zinc-900">
-                      Our Mission & Vision
-                    </h5>
-                    <p className="text-[11px] sm:text-xs text-zinc-500 leading-normal">
-                      Delivering exceptional storm defense umbrellas to protect and empower every journey.
-                    </p>
-                  </div>
-                </div>
+               
 
               </div>
 

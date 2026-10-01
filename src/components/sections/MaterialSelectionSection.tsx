@@ -137,86 +137,35 @@ export default function MaterialSelectionSection() {
   const [activeStep, setActiveStep] = useState<number>(0);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const cardStage = cardStageRef.current;
     const container = containerRef.current;
-    if (!cardStage || !container) return;
+    if (!section || !cardStage || !container) return;
 
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
     if (cards.length === 0) return;
 
     const ctx = gsap.context(() => {
-      // Initialize: Card 0 is 100% visible and centered; cards 1..n start above view
-      gsap.set(cards[0], { yPercent: 0, opacity: 1, scale: 1, zIndex: 10 });
-
-      for (let i = 1; i < cards.length; i++) {
-        gsap.set(cards[i], {
-          yPercent: -130, // Starts completely above screen
-          opacity: 0,
-          scale: 0.96,
-          zIndex: 10 + i,
-        });
-      }
-
-      // Master Scroll-Driven Pinning Timeline
-      // Pinned ONLY when card stage reaches under the navbar (after user has scrolled past the title)
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: cardStage,
-          pin: true,
-          pinSpacing: true,
-          start: "top 72px", // Pins right beneath navbar after title has scrolled past
-          end: `+=${cards.length * 150}%`, // Generous scroll distance for comfortable reading
-          scrub: 0.5,
-          anticipatePin: 1,
-        },
-      });
-
-      // 1. DWELL FOR CARD 0: First card remains 100% visible, stationary, and readable
-      tl.to({}, {
-        duration: 2.8,
-        onStart: () => setActiveStep(0),
-        onReverseComplete: () => setActiveStep(0),
-      });
-
-      // 2. Sequential transitions: Card comes from top, previous card hides, then dwells
-      for (let i = 1; i < cards.length; i++) {
-        const prevCard = cards[i - 1];
-        const currentCard = cards[i];
-
-        // Transition: previous card fades out, current card enters from top
-        tl.to(
-          prevCard,
+      // Elegant fade-up animation for each card as it enters the viewport
+      cards.forEach((card, index) => {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 80, scale: 0.96 },
           {
-            opacity: 0,
-            scale: 0.94,
-            yPercent: 12,
-            duration: 1.2,
-            ease: "power2.inOut",
-          },
-          `step-${i}`
-        );
-
-        tl.to(
-          currentCard,
-          {
-            yPercent: 0,
             opacity: 1,
+            y: 0,
             scale: 1,
             duration: 1.2,
-            ease: "power2.out",
-            onStart: () => setActiveStep(i),
-            onReverseComplete: () => setActiveStep(i - 1),
-          },
-          `step-${i}`
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          }
         );
-
-        // Dwell for current card so it stays fully visible before next transition
-        tl.to({}, {
-          duration: 2.5,
-          onStart: () => setActiveStep(i),
-        });
-      }
-    }, cardStage);
+      });
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
@@ -224,14 +173,14 @@ export default function MaterialSelectionSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-transparent text-zinc-900 overflow-hidden"
+      className="relative w-full bg-zinc-50 border-t border-zinc-200/60 text-zinc-900 overflow-hidden"
     >
       {/* Subtle architectural dot grid texture */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />
 
-      {/* Top Header - Natural flow so user scrolls through and passes it completely */}
-      <div className="relative max-w-6xl mx-auto w-full py-[30px] lg:py-[30px] px-[30px] lg:px-[50px] z-20">
-        <div className="border-b border-zinc-200/80 pb-4">
+      {/* Top Header - Natural flow on all screens */}
+      <div className="relative max-w-6xl mx-auto w-full pt-16 sm:pt-24 pb-8 lg:pb-12 px-[30px] lg:px-[50px] z-20">
+        <div className="border-b border-zinc-200/80 pb-6 lg:pb-8">
           <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-zinc-200 bg-white text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-zinc-600 mb-2 shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
             <span>RAW MATERIAL METALLURGY & TEXTILES</span>
@@ -239,20 +188,20 @@ export default function MaterialSelectionSection() {
             <span>SPECIFICATION DECK</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-zinc-950 leading-tight">
             Material Engineering & <span className="font-extrabold text-zinc-900">Selection</span>
           </h2>
         </div>
       </div>
 
-      {/* Pinned Card Showcase Stage - Pins ONLY after title has passed */}
+      {/* Card Showcase Stage - Standard vertical flow */}
       <div
         ref={cardStageRef}
-        className="relative w-full h-[calc(100vh-72px)] min-h-[520px] flex items-center justify-center px-[30px] lg:px-[50px] py-[20px] lg:py-[30px] overflow-hidden z-10"
+        className="relative w-full flex flex-col items-center justify-center px-[30px] lg:px-[50px] pb-16 lg:pb-24 z-10"
       >
         <div
           ref={containerRef}
-          className="relative max-w-6xl w-full h-[470px] sm:h-[490px] lg:h-[520px] flex items-center justify-center"
+          className="relative max-w-6xl w-full flex flex-col gap-8 lg:gap-12"
         >
           {CORE_MATERIALS.map((mat, idx) => (
             <div
@@ -260,12 +209,12 @@ export default function MaterialSelectionSection() {
               ref={(el) => {
                 cardsRef.current[idx] = el;
               }}
-              className="absolute inset-0 w-full h-full rounded-2xl sm:rounded-3xl bg-white border border-zinc-200/90 shadow-xl overflow-hidden p-6 sm:p-7 lg:p-8"
+              className="relative w-full h-auto rounded-2xl sm:rounded-3xl bg-white border border-zinc-200/90 shadow-xl overflow-hidden p-5 sm:p-6 lg:p-7"
             >
               {/* Inner 2-Column Responsive Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch h-full w-full">
+              <div className="flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 h-full w-full">
                 {/* Left Column: Photorealistic Image - Exactly Equal Padding Top and Bottom */}
-                <div className="lg:col-span-5 xl:col-span-5 h-full w-full flex flex-col">
+                <div className="lg:col-span-5 xl:col-span-5 h-[220px] sm:h-[280px] lg:h-full w-full shrink-0 lg:shrink flex flex-col">
                   <div className="group relative w-full h-full rounded-2xl overflow-hidden border border-zinc-200/90 bg-zinc-100 shadow-sm flex-1">
                     <Image
                       src={mat.imageSrc}
@@ -290,24 +239,24 @@ export default function MaterialSelectionSection() {
                 </div>
 
                 {/* Right Column: Deep-Dive Technical Specifications */}
-                <div className="lg:col-span-7 xl:col-span-7 h-full flex flex-col justify-between py-0.5">
+                <div className="lg:col-span-7 xl:col-span-7 h-full flex flex-col justify-between py-1 min-h-0">
                   <div>
-                    <div className="text-[10px] sm:text-[11px] font-mono font-bold text-[#ed2690] uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                    <div className="text-[10px] sm:text-[10px] font-mono font-bold text-[#ed2690] uppercase tracking-wider mb-1 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>0{idx + 1} OF 04 • {mat.category}</span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-zinc-950 tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-zinc-950 tracking-tight leading-snug">
                       {mat.name}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-zinc-500 mt-0.5 font-medium leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-zinc-500 mt-0.5 font-medium leading-relaxed">
                       {mat.tagline}
                     </p>
                   </div>
 
                   {/* Description */}
-                  <p className="text-xs sm:text-[13px] text-zinc-700 leading-relaxed font-normal bg-zinc-50 p-2.5 sm:p-3 rounded-xl border border-zinc-200/80">
+                  <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed font-normal bg-zinc-50 p-2 sm:p-2.5 rounded-xl border border-zinc-200/80">
                     {mat.description}
                   </p>
 
@@ -316,7 +265,7 @@ export default function MaterialSelectionSection() {
                     {mat.specs.map((sp, sIdx) => (
                       <div
                         key={sIdx}
-                        className="p-2 sm:p-2.5 rounded-xl bg-zinc-50/90 border border-zinc-200/90 space-y-0.5"
+                        className="p-2 rounded-xl bg-zinc-50/90 border border-zinc-200/90 space-y-0.5"
                       >
                         <div className="text-[9px] sm:text-[10px] font-mono text-zinc-500 uppercase truncate">
                           {sp.label}

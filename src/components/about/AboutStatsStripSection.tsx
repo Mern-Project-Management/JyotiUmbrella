@@ -86,7 +86,7 @@ export default function AboutStatsStripSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="w-full mb-[30px] lg:mb-[50px]">
+    <section ref={sectionRef} className="w-full ">
       <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12">
         <div className="relative rounded-3xl bg-gradient-to-r from-[#0d0d12] via-[#17101e] to-[#0d0d12] p-6 sm:p-8 lg:p-10 shadow-2xl shadow-black/60 overflow-hidden border border-white/10">
           

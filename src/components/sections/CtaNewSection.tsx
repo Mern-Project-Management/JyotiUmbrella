@@ -13,6 +13,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import InquireButton from "@/components/ui/InquireButton";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,7 +90,7 @@ export default function CtaNewSection() {
     <section
       ref={sectionRef}
       id="cta"
-      className="relative w-full py-20 sm:py-28 bg-white text-zinc-900 overflow-hidden border-t border-zinc-200/80"
+      className="relative w-full py-8 sm:py-12 bg-white text-zinc-900 overflow-hidden border-t border-zinc-200/80"
     >
       {/* Soft ambient radial glow */}
       <div
@@ -113,11 +114,14 @@ export default function CtaNewSection() {
         </div>
 
         <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-          Ready for Your <br />
-          <strong className="font-black text-black">Next Season?</strong>
+          <AnimatedTextTitle text="Ready for Your" textColor="#18181b" />
+          <br />
+          <strong className="font-black text-black">
+            <AnimatedTextTitle text="Next Season?" textColor="#09090b" delay={0.35} />
+          </strong>
         </h2>
 
-        <p className="text-sm sm:text-base text-zinc-600 max-w-xl mx-auto font-normal mb-10 sm:mb-12 leading-relaxed">
+        <p className="text-[15px] sm:text-[18px] text-zinc-600 max-w-xl mx-auto font-normal mb-10 sm:mb-12 leading-[1.8]">
           Request custom wholesale catalog pricing and tailored quotations for corporate gifting, bulk supply, or bespoke brand manufacturing.
         </p>
 
@@ -183,8 +187,8 @@ export default function CtaNewSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      placeholder="e.g. Rahul Sharma / Acme Corp"
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm"
+                      placeholder="Your Name / Company Name"
+                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm placeholder:text-[16px]"
                     />
                   </div>
 
@@ -201,8 +205,8 @@ export default function CtaNewSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, contact: e.target.value })
                       }
-                      placeholder="rahul@example.com / +91..."
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm"
+                      placeholder="name@company.com or +91 98765 43210"
+                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm placeholder:text-[16px]"
                     />
                   </div>
                 </div>
@@ -278,8 +282,8 @@ export default function CtaNewSection() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    placeholder="Mention custom logo printing, specific colors, rib specifications, or delivery deadlines..."
-                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm resize-none"
+                    placeholder="Briefly describe your custom requirements, preferred colors, or branding details..."
+                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm placeholder:text-[16px] resize-none"
                   />
                 </div>
 

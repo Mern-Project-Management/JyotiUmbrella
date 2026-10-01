@@ -22,10 +22,10 @@ export default function CategoryProductCard({
     `/images/products/categories/${category.slug}/duo.jpg`;
 
   return (
-    <div className="group bg-white rounded-[26px] sm:rounded-[18px] p-4 sm:p-6 border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+    <div className="group bg-white rounded-[20px] sm:rounded-[16px] p-3.5 sm:p-4 border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
       {/* 1. Image Container with Internal Padding & Clean Rounded Corners */}
       <div>
-        <div className="relative w-full aspect-[4/3] rounded-[16px] sm:rounded-[12px] overflow-hidden bg-gradient-to-b from-[#eeeaf3] to-[#e4dfea]">
+        <div className="relative w-full aspect-[4/3] rounded-[12px] sm:rounded-[10px] overflow-hidden bg-gradient-to-b from-[#eeeaf3] to-[#e4dfea]">
           {/* Main Clickable Image showing the clean DUO View */}
           <Link
             href={category.link || `/${category.slug}`}
@@ -43,30 +43,30 @@ export default function CategoryProductCard({
           </Link>
 
           {/* Top-Right White Pill Badge (Matches Reference: White Capsule with Category Tag) */}
-          <div className="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-md rounded-full px-4 shadow-sm border border-black/5 pointer-events-none z-10">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-zinc-800">
+          <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md rounded-xl px-3 py-1.5 flex items-center justify-center shadow-sm border border-black/5 pointer-events-none z-10">
+            <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-800 leading-none mt-[1px]">
               {category.tag}
             </span>
           </div>
         </div>
 
         {/* 2. Text Content Area */}
-        <div className="pt-4 sm:pt-5">
+        <div className="pt-3 sm:pt-4">
           <Link href={category.link || `/${category.slug}`}>
-            <h3 className="text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors leading-snug line-clamp-1">
+            <h3 className="text-[15px] sm:text-[16px] font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors leading-snug line-clamp-1">
               {category.name}
             </h3>
           </Link>
 
-          <p className="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2 mt-2 font-normal">
+          <p className="text-[11px] sm:text-[12px] text-slate-500 leading-relaxed line-clamp-2 mt-1 font-normal">
             {category.description}
           </p>
         </div>
       </div>
 
       {/* 3. Card Footer (Matches Reference: Hairline Divider + Pink Link with ↗ + Muted Count) */}
-      <div className="pt-3">
-        <div className="border-t border-slate-100 mb-3.5" />
+      <div className="pt-2">
+        <div className="border-t border-slate-100 mb-2.5" />
         <div className="flex items-center justify-between gap-2">
           <InquireButton
             href={category.link || `/${category.slug}`}
@@ -74,7 +74,7 @@ export default function CategoryProductCard({
             size="sm"
             variant="pink"
           />
-          <span className="text-slate-400 font-medium text-xs">
+          <span className="text-slate-400 font-medium text-[10px] sm:text-[11px]">
             {category.productCount} Products
           </span>
         </div>

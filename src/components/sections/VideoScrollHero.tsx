@@ -401,9 +401,9 @@ export default function VideoScrollHero() {
       >
         <div className="flex flex-row items-center justify-center gap-2 sm:gap-3 md:gap-4 lg:gap-5 h-full">
           {/* Secondary Line (Left / Inner): "umbrellas" in lowercase matching logo */}
-          <div className="[writing-mode:vertical-rl] flex items-center justify-center">
+          <div className="[writing-mode:vertical-rl] flex items-end justify-end relative -bottom-20">
             <span
-              className={`text-xs sm:text-sm md:text-base font-bold tracking-[0.45em] lowercase select-none transition-colors duration-300 ${
+              className={`text-[9px] sm:text-[10px] md:text-xs font-bold tracking-[0.45em] lowercase select-none transition-colors duration-300 ${
                 currentBg.isDark ? "text-zinc-400" : "text-zinc-600"
               }`}
             >
@@ -413,7 +413,7 @@ export default function VideoScrollHero() {
 
           {/* Primary Line (Right / Outer): "JYOTI" managed within 70vh with +20% font size */}
           <div className="[writing-mode:vertical-rl] flex items-center justify-center">
-            <div className="relative inline-flex items-center text-[clamp(3rem,12.6vh,8.2rem)] uppercase font-bold tracking-[0.08em] select-none transition-all duration-300 leading-none">
+            <div className="relative inline-flex items-center text-[clamp(3.5rem,15vh,10rem)] uppercase font-bold tracking-[0.08em] select-none transition-all duration-300 leading-none">
               {["J", "Y", "O", "T", "I"].map((letter, idx) => (
                 <span key={idx} className="relative inline-block">
                   {/* Base Hollow Outline Letter (Always visible behind) */}

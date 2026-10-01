@@ -33,7 +33,7 @@ export default function AboutUsPage() {
 
         {/* 1. Company Overview Section */}
         <AboutOverviewSection />
-
+    
         {/* 3. Panoramic Stats Counter Strip */}
         <AboutStatsStripSection />
         {/* 2. Purpose & Pillars (Mission, Vision, Core Values) Section */}

@@ -61,8 +61,8 @@ export default function ProductsPage() {
         />
 
         {/* Filter Section */}
-        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
-          <div className="max-w-7xl mx-auto">
+        <section className="px-[30px] lg:px-[50px] relative z-10">
+          <div className="max-w-7xl mx-auto pt-16 lg:pt-20 pb-10 lg:pb-12">
             <div className="flex items-center gap-4 mb-6">
               <Filter className="w-5 h-5 text-[#ed2690]" />
               <span className="text-sm font-medium text-zinc-900 uppercase tracking-wider">
@@ -74,10 +74,10 @@ export default function ProductsPage() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(tag)}
-                  className={`px-5 py-1 sm:px-6 rounded-full text-xs sm:text-sm font-medium uppercase tracking-wider transition-all duration-300 ${
+                  className={`px-4 py-1.5 sm:px-5 sm:py-1.5 rounded-full text-[11px] sm:text-[12px] font-bold uppercase tracking-wider transition-all duration-300 ${
                     selectedTag === tag
-                      ? "bg-[#ed2690] text-white shadow-lg shadow-[#ed2690]/25 scale-105"
-                      : "bg-white/80 backdrop-blur-sm text-zinc-800 hover:bg-white border border-white/60 shadow-xs"
+                      ? "bg-[#ed2690] text-white shadow-md shadow-[#ed2690]/25 scale-[1.02]"
+                      : "bg-white/80 backdrop-blur-sm text-zinc-600 hover:text-zinc-900 hover:bg-white border border-zinc-200/60 shadow-xs hover:shadow-sm"
                   }`}
                 >
                   {tag}
@@ -88,7 +88,7 @@ export default function ProductsPage() {
         </section>
 
         {/* Products Grid */}
-        <section className="px-[30px] lg:px-[50px] mb-[30px] lg:mb-[50px] relative z-10">
+        <section className="px-[30px] lg:px-[50px] pb-20 lg:pb-28 relative z-10">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] lg:gap-[50px]">
               {filteredCategories.map((category, idx) => (

@@ -255,12 +255,12 @@ export default function QualityControlProcessSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-[30px] lg:py-[50px] px-[30px] lg:px-[50px] bg-transparent text-zinc-900 border-t border-zinc-200/90 overflow-hidden"
+      className="relative py-20 sm:py-28 px-[30px] lg:px-[50px] bg-transparent text-zinc-900 border-t border-zinc-200/90 overflow-hidden"
     >
       {/* Subtle architectural dot grid pattern for off-white theme */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative max-w-7xl  mx-auto">
         {/* Section Header */}
         <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-[30px] lg:mb-[50px]">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 bg-white/90 backdrop-blur-md text-[11px] font-mono tracking-widest uppercase text-zinc-600 mb-3.5 shadow-xs">
@@ -270,12 +270,12 @@ export default function QualityControlProcessSection() {
             <span>ZERO-DEFECT VALIDATION</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-zinc-950 leading-[1.12]">
+          <h2 className="text-2xl sm:text-3xl md:text-3xl font-light tracking-tight text-zinc-950 leading-[1.12]">
             Quality Control & <br className="hidden sm:inline" />
             <span className="font-extrabold text-zinc-900">Laboratory Validation</span>
           </h2>
 
-          <p className="mt-3.5 text-sm sm:text-base text-zinc-600 leading-relaxed font-normal">
+          <p className="mt-3.5 text-[13px] sm:text-sm text-zinc-600 leading-relaxed font-normal">
             Every production batch undergoes an exhaustive six-phase physical laboratory audit.
             Explore each testing stage below with calibrated telemetry metrics and certified standard norms.
           </p>
@@ -358,18 +358,18 @@ export default function QualityControlProcessSection() {
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-zinc-950 tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-zinc-950 tracking-tight leading-snug">
                       {item.title}
                     </h3>
 
-                    <p className="text-xs text-zinc-500 mt-1 font-normal leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-zinc-500 mt-1 font-normal leading-relaxed">
                       {item.subtitle}
                     </p>
                   </div>
 
                   {/* Objective & Apparatus */}
                   <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
-                    <p className="text-xs text-zinc-700 leading-relaxed font-normal">
+                    <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed font-normal">
                       {item.objective}
                     </p>
                     <div className="text-[10px] font-mono text-zinc-500 border-t border-zinc-200 pt-1.5 flex items-center gap-1.5">
@@ -388,7 +388,7 @@ export default function QualityControlProcessSection() {
                         <div className="text-[9px] font-mono text-zinc-500 uppercase truncate">
                           {param.label}
                         </div>
-                        <div className="text-sm sm:text-base font-extrabold text-zinc-950">
+                        <div className="text-xs sm:text-sm font-extrabold text-zinc-950">
                           {param.value}
                         </div>
                         <div className="text-[9px] font-mono text-zinc-400 truncate">
@@ -426,14 +426,14 @@ export default function QualityControlProcessSection() {
         {/* Bottom Quality Certification Summary Banner */}
         <div className="mt-[30px] lg:mt-[50px] p-6 sm:p-8 rounded-3xl bg-white border border-zinc-200/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#ed2690]/10 text-[#ed2690] flex items-center justify-center shrink-0 border border-[#ed2690]/20 shadow-xs">
-              <Award className="w-6 h-6" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#ed2690]/10 text-[#ed2690] flex items-center justify-center shrink-0 border border-[#ed2690]/20 shadow-xs">
+              <Award className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
-              <h4 className="text-base sm:text-lg font-bold text-zinc-950">
+              <h4 className="text-sm sm:text-base font-bold text-zinc-950">
                 ISO 9001:2015 & ASTM Certified Manufacturing Standards
               </h4>
-              <p className="text-xs text-zinc-600 mt-0.5 max-w-2xl leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-zinc-600 mt-0.5 max-w-2xl leading-relaxed">
                 Every Jyoti umbrella leaving our facility carries documented batch traceability,
                 aerodynamic wind tunnel certification, and zero-leakage monsoon guarantees.
               </p>
@@ -441,10 +441,10 @@ export default function QualityControlProcessSection() {
           </div>
 
           <div className="shrink-0 flex items-center gap-2.5">
-            <span className="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-xs font-mono text-zinc-700 font-semibold">
+            <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-[11px] font-mono text-zinc-700 font-semibold">
               AQL 1.0 STANDARD
             </span>
-            <span className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700 font-bold">
+            <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-mono text-emerald-700 font-bold">
               100% INSPECTED
             </span>
           </div>

@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import InquireButton from "@/components/ui/InquireButton";
 import blogsData from "@/data/blogs.json";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,7 +60,7 @@ export default function BlogsSection() {
     <section
       ref={sectionRef}
       id="blogs"
-      className="relative w-full py-24 sm:py-32 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80"
+      className="relative w-full py-8 sm:py-12 bg-[#f8fafc] text-zinc-900 overflow-hidden border-t border-zinc-200/80"
     >
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
@@ -81,10 +82,13 @@ export default function BlogsSection() {
             </div>
 
             <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-              From the World of <strong className="font-black text-black">Umbrellas.</strong>
+              <AnimatedTextTitle text="From the World of" textColor="#18181b" />{" "}
+              <strong className="font-black text-black">
+                <AnimatedTextTitle text="Umbrellas." textColor="#09090b" delay={0.35} />
+              </strong>
             </h2>
 
-            <p className="text-base text-zinc-600 font-normal leading-relaxed">
+            <p className="text-[18px] text-zinc-600 font-normal leading-relaxed">
               Discover useful guides, umbrella care tips, design stories and insights into the world of weather protection.
             </p>
           </div>
@@ -145,19 +149,19 @@ export default function BlogsSection() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors line-clamp-2 leading-snug mb-3">
+                  <h3 className="text-lg sm:text-sm font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors line-clamp-2 leading-snug mb-3">
                     {blog.title}
                   </h3>
 
                   {/* Excerpt */}
-                  <p className="text-sm text-zinc-500 leading-relaxed line-clamp-2 font-normal mb-4">
+                  <p className="text-xs text-zinc-500 leading-relaxed line-clamp-2 font-normal mb-4">
                     {blog.excerpt}
                   </p>
                 </div>
 
                 {/* Divider & Read Full Article with Diagonal Arrow */}
                 <div className="pt-4 border-t border-zinc-100 flex items-center justify-between mt-auto">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ed2690] group-hover:gap-2.5 transition-all">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ed2690] group-hover:gap-2.5 transition-all">
                     <span>Read Full Article</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>

@@ -41,20 +41,20 @@ export default function InquireButton({
 
   // Size classes
   const sizeClasses = {
-    sm: "pl-4 pr-1.5 py-1.5 text-xs gap-2.5",
-    md: "pl-5 pr-2 py-1.5 text-[13.5px] gap-3",
+    sm: "pl-3 pr-1 py-1 text-[11px] gap-2",
+    md: "pl-4 pr-1.5 py-1.5 text-[13px] sm:text-[14px] gap-2.5",
     lg: "pl-6 pr-2.5 py-2.5 text-sm sm:text-base gap-3.5",
   }[size];
 
   const iconSizes = {
-    sm: "w-6 h-6 rounded-lg",
-    md: "w-7 h-7 sm:w-8 sm:h-8 rounded-xl",
+    sm: "w-5 h-5 rounded-[6px]",
+    md: "w-6 h-6 sm:w-7 sm:h-7 rounded-[10px]",
     lg: "w-9 h-9 rounded-xl",
   }[size];
 
   const arrowSizes = {
-    sm: "w-3.5 h-3.5",
-    md: "w-4 h-4",
+    sm: "w-3 h-3",
+    md: "w-3.5 h-3.5",
     lg: "w-4.5 h-4.5",
   }[size];
 

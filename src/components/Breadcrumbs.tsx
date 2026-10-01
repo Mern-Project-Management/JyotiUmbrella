@@ -22,28 +22,28 @@ export default function Breadcrumbs({ items, variant = "default" }: BreadcrumbsP
   if (variant === "light") {
     return (
       <nav aria-label="Breadcrumb">
-        <ol className="flex items-center flex-wrap gap-2 text-sm">
+        <ol className="flex items-center flex-wrap gap-2 text-xs">
           <li>
             <Link
               href="/"
               className="flex items-center gap-2 text-white hover:text-white transition-colors"
             >
-              <Home className="w-4 h-4" />
+              {/* <Home className="w-4 h-4" /> */}
               <span className="font-medium">Home</span>
             </Link>
           </li>
           {displayItems.map((item, index) => (
             <li key={index} className="flex items-center gap-2">
-              <ChevronRight className="w-4 h-4 text-[#ec2991]/60" />
+              <ChevronRight className="w-4 h-4 text-white/60" />
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="text-[#ec2991]/60 hover:text-white transition-colors font-medium"
+                  className="text-white hover:text-white/80 transition-colors drop-shadow-sm"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span className="text-[#ec2991] font-medium">
+                <span className="text-[#ec2991] font-medium drop-shadow-sm">
                   {item.label}
                 </span>
               )}
@@ -67,7 +67,7 @@ export default function Breadcrumbs({ items, variant = "default" }: BreadcrumbsP
               className="flex items-center gap-2 text-zinc-600 hover:text-[#ed2690] transition-colors"
             >
               <Home className="w-4 h-4" />
-              <span className="font-medium">Home</span>
+              <span className="font-[13px]">Home</span>
             </Link>
           </li>
           {items.map((item, index) => (

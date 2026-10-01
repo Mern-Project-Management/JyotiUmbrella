@@ -69,10 +69,11 @@ export default function AnimatedTextTitle({
   return (
     <Component
       ref={containerRef as any}
-      className={`normal-case inline-block ${className}`}
+      className={`normal-case ${className}`}
       style={{
         whiteSpace: "normal",
         lineHeight: "1.3",
+        listStyle: "none",
       }}
     >
       {words.map((word, wIdx) => (

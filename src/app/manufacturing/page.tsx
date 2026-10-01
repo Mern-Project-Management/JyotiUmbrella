@@ -15,7 +15,7 @@ export default function ManufacturingPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-gradient-to-b from-[#ded8e7]/30 via-[#f5f2f8]/30 to-[#ece7f2]/30 text-zinc-900 selection:bg-[#ed2690] selection:text-white overflow-x-hidden relative">
+      <main className="min-h-screen bg-gradient-to-b  from-[#ded8e7]/30 via-[#f5f2f8]/30 to-[#ece7f2]/30 text-zinc-900 selection:bg-[#ed2690] selection:text-white overflow-x-hidden relative">
         {/* Atmospheric ambient glows matching banner2.png lavender/lilac studio tones */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
           <div className="absolute top-[12%] right-[8%] w-[600px] h-[600px] bg-[#c3b8d2]/25 rounded-full blur-[140px]" />

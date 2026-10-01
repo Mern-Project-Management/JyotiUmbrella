@@ -120,31 +120,30 @@ export default function CategoryCatalogPageContent({
           ]}
           icon={<Package className="w-8 h-8 text-[#ed2690]" />}
           backgroundImage="/banner2.png"
-          highlightText={category.name}
         />
 
         {/* Main Content Container matching Hyginelab container py-5 */}
         <div id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           
           {/* 2. Catalog Control Bar */}
-          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-zinc-200/80 mb-6 sm:mb-8">
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-zinc-200/80 mb-6 sm:mb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
               <div>
-                <div className="flex items-center gap-2 mb-2 flex-wrap">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white bg-[#ed2690] shadow-xs">
+                <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-white bg-[#ed2690] shadow-xs uppercase tracking-wider">
                     Jyoti Brand
                   </span>
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white bg-zinc-800">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-white bg-zinc-800 shadow-xs uppercase tracking-wider">
                     {totalItems} Products
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 mb-0">
+                <h2 className="text-lg sm:text-xl font-bold text-zinc-900 mb-0 leading-tight">
                   {category.name} Catalog
                 </h2>
               </div>
 
-              <div className="text-left md:text-right">
-                <span className="text-zinc-500 text-xs sm:text-sm font-semibold block">
+              <div className="text-left md:text-right mt-1 md:mt-0">
+                <span className="text-zinc-500 text-[11px] sm:text-xs font-semibold block">
                   Showing{" "}
                   <span className="text-[#ed2690] font-bold">
                     {totalItems > 0 ? startIndex + 1 : 0}–{endIndex}
@@ -161,7 +160,7 @@ export default function CategoryCatalogPageContent({
             {/* Search Input with Clear Button */}
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <Search className="h-4 w-4 text-zinc-400" />
+                <Search className="h-3.5 w-3.5 text-zinc-400" />
               </div>
               <input
                 type="text"
@@ -171,13 +170,13 @@ export default function CategoryCatalogPageContent({
                   setCurrentPage(1);
                 }}
                 placeholder={`Search ${category.name} by model name, code, or feature...`}
-                className="w-full pl-10 pr-4 py-2.5 bg-zinc-50 hover:bg-zinc-100/70 focus:bg-white text-zinc-900 text-sm rounded-xl border border-zinc-200/90 focus:border-[#ed2690] focus:ring-2 focus:ring-[#ed2690]/20 transition-all outline-none"
+                className="w-full pl-9 pr-4 py-2 bg-zinc-50 hover:bg-zinc-100/70 focus:bg-white text-zinc-900 text-[12px] sm:text-[13px] rounded-xl border border-zinc-200/90 focus:border-[#ed2690] focus:ring-2 focus:ring-[#ed2690]/20 transition-all outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs text-zinc-400 hover:text-zinc-700 font-semibold"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[10px] sm:text-[11px] text-zinc-400 hover:text-zinc-700 font-bold uppercase tracking-wider"
                 >
                   Clear
                 </button>
@@ -191,77 +190,84 @@ export default function CategoryCatalogPageContent({
               {currentProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="card group bg-white rounded-2xl border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                  className="group relative bg-white rounded-[20px] sm:rounded-[16px] p-3.5 sm:p-4 border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
                 >
-                  {/* Image Viewport (Fixed height 260px matching Hyginelab reference) */}
-                  <div>
-                    <div className="relative h-[240px] sm:h-[260px] bg-zinc-50 border-b border-zinc-100 text-center overflow-hidden">
-                      <Image
-                        src={product.images[0]?.src || `/images/products/categories/${categorySlug}/duo.jpg`}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                      />
+                  {/* Full Card Clickable Area */}
+                  <Link 
+                    href={getProductHref(product.slug)} 
+                    className="absolute inset-0 z-0" 
+                    aria-label={`View ${product.name} specifications`} 
+                  />
 
-                      {/* Top-left Code Tag */}
-                      <span className="absolute top-3 left-3 bg-zinc-900/95 text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded-md shadow-xs z-10">
-                        {product.id}
-                      </span>
-                    </div>
+                  {/* 1. Image Container with Internal Padding & Clean Rounded Corners */}
+                  <div className="pointer-events-none">
+                    <div className="relative w-full aspect-[4/3] rounded-[12px] sm:rounded-[10px] overflow-hidden bg-gradient-to-b from-[#eeeaf3] to-[#e4dfea]">
+                      <div className="block w-full h-full relative">
+                        <Image
+                          src={product.images[0]?.src || `/images/products/categories/${categorySlug}/duo.jpg`}
+                          alt={product.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
+                      </div>
 
-                    {/* Card Body */}
-                    <div className="p-4 sm:p-5 flex flex-col">
-                      {/* Brand Pill */}
-                      <div className="mb-2">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-pink-50 text-[#ed2690] border border-pink-200/80 text-[11px] font-bold">
+                      {/* Top-Right Pill Badge (Brand instead of Category) */}
+                      <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md rounded-xl px-3 py-1.5 flex items-center justify-center shadow-sm border border-black/5 z-10">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#ed2690] leading-none mt-[1px]">
                           {product.brand}
                         </span>
                       </div>
 
-                      {/* Product Title */}
-                      <h3 className="font-bold text-zinc-900 text-base mb-2 group-hover:text-[#ed2690] transition-colors leading-snug line-clamp-1">
-                        <Link href={getProductHref(product.slug)}>
-                          {product.name}
-                        </Link>
+                      {/* Top-Left Code Tag */}
+                      <span className="absolute top-3 left-3 bg-zinc-900/95 text-white font-mono text-[9px] sm:text-[10px] font-bold px-2 py-1 rounded-md shadow-xs z-10">
+                        {product.id}
+                      </span>
+                    </div>
+
+                    {/* 2. Text Content Area */}
+                    <div className="pt-3 sm:pt-4">
+                      <h3 className="text-[15px] sm:text-[16px] font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors leading-snug line-clamp-1">
+                        {product.name}
                       </h3>
 
-                      {/* Short Description (2-line clamp) */}
-                      <p className="text-zinc-500 text-xs sm:text-sm line-clamp-2 mb-3 leading-relaxed font-normal">
+                      <p className="text-[11px] sm:text-[12px] text-slate-500 leading-relaxed line-clamp-2 mt-1 font-normal mb-3">
                         {product.description}
                       </p>
 
                       {/* Specification Pills */}
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[11px] font-medium border border-zinc-200/60">
+                      <div className="flex flex-wrap gap-1.5 mb-2">
+                        <span className="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[10px] font-medium border border-zinc-200/60">
                           Folded: {product.specs.foldedLength}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[11px] font-medium border border-zinc-200/60">
+                        <span className="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[10px] font-medium border border-zinc-200/60">
                           Weight: {product.specs.weight}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[11px] font-medium border border-zinc-200/60">
+                        <span className="px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[10px] font-medium border border-zinc-200/60">
                           Arc: {product.specs.openDiameter}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Card Action Buttons (View Details & Quote button) */}
-                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-zinc-100 flex items-center gap-2">
-                    <InquireButton
-                      href={getProductHref(product.slug)}
-                      text="Details"
-                      variant="dark"
-                      size="sm"
-                      className="flex-1"
-                    />
-                    <InquireButton
-                      href={`/contact-us?subject=Commercial Quote for ${encodeURIComponent(product.name)} (${product.id})`}
-                      text="Quote"
-                      icon={Send}
-                      variant="pink"
-                      size="sm"
-                    />
+                  {/* 3. Card Footer with Action Buttons */}
+                  <div className="pt-2 relative z-10">
+                    <div className="border-t border-slate-100 mb-2.5 pointer-events-none" />
+                    <div className="flex items-center justify-between gap-2">
+                      <InquireButton
+                        href={getProductHref(product.slug)}
+                        text="View Specs"
+                        variant="dark"
+                        size="sm"
+                      />
+                      <InquireButton
+                        href={`/contact-us?subject=Commercial Quote for ${encodeURIComponent(product.name)} (${product.id})`}
+                        text="Quote"
+                        icon={Send}
+                        variant="pink"
+                        size="sm"
+                      />
+                    </div>
                   </div>
                 </div>
               ))}

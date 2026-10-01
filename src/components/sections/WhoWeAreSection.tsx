@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import InquireButton from "@/components/ui/InquireButton";
+import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,10 +90,13 @@ export default function WhoWeAreSection() {
             </div>
 
             <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-              Who We <strong className="font-black text-black">Are.</strong>
+              <AnimatedTextTitle text="Who We" textColor="#18181b" />{" "}
+              <strong className="font-black text-black">
+                <AnimatedTextTitle text="Are." textColor="#09090b" delay={0.3} />
+              </strong>
             </h2>
 
-            <p className="text-base sm:text-lg text-zinc-600 leading-relaxed font-normal mb-4 max-w-lg">
+            <p className="text-base sm:text-sm text-zinc-500 leading-relaxed font-normal mb-4 max-w-lg">
               We create premium umbrellas that combine thoughtful engineering, refined materials, and contemporary design. From everyday protection to statement pieces, every umbrella is designed to deliver reliable performance with an unmistakable sense of style.
             </p>
 
