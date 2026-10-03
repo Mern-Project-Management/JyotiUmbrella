@@ -38,10 +38,10 @@ export default function CustomFaqSection() {
     <section className="py-16 bg-white border-t border-zinc-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="inline-block text-xs font-mono font-bold uppercase tracking-wider text-[#ed2690] bg-[#ed2690]/10 mb-5 px-3 py-1 rounded-full">
+          <span className="inline-block text-xs font-mono font-bold uppercase tracking-wider text-[#ed2690] bg-[#ed2690]/10 mb-3 px-3 py-1 rounded-full">
             Custom Manufacturing FAQ
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 mt-5 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium text-zinc-900 mt-2 tracking-tight">
             <AnimatedTextTitle
               text="Frequently Asked"
               textColor="#18181b"
@@ -51,10 +51,10 @@ export default function CustomFaqSection() {
               text="Questions"
               textColor="#ed2690"
               delay={0.35}
-              className="text-[#ed2690]"
+              className="text-[#ed2690] font-bold"
             />
           </h2>
-          <p className="text-zinc-500 text-sm sm:text-base mt-4 leading-relaxed">
+          <p className="text-zinc-500 text-[11px] sm:text-xs mt-4 leading-relaxed">
             Everything you need to know about our custom umbrella manufacturing process.
           </p>
         </div>
@@ -68,7 +68,7 @@ export default function CustomFaqSection() {
               <button
                 type="button"
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full p-4 sm:p-5 text-left font-bold text-zinc-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:text-[#ed2690] transition-colors cursor-pointer"
+                className="w-full p-4 sm:p-5 text-left font-bold text-zinc-900 text-xs sm:text-sm flex items-center justify-between gap-4 hover:text-[#ed2690] transition-colors cursor-pointer"
               >
                 <span>{faq.q}</span>
                 {openFaq === idx ? (
@@ -78,7 +78,7 @@ export default function CustomFaqSection() {
                 )}
               </button>
               {openFaq === idx && (
-                <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-200/60 pt-3 bg-white">
+                <div className="px-4 sm:px-5 pb-5 text-[11px] sm:text-xs text-zinc-600 leading-relaxed border-t border-zinc-200/60 pt-3 bg-white">
                   {faq.a}
                 </div>
               )}

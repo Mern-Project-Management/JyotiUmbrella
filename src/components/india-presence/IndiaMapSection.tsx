@@ -323,12 +323,12 @@ export default function IndiaMapSection() {
             </div>
 
             {/* Main Headline: signature font-light + strong font-extrabold from manufacturing page */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-zinc-950 tracking-tight leading-[1.12] mb-5">
+            <h2 className="text-2xl sm:text-3xl lg:text-3xl font-light text-zinc-950 tracking-tight leading-[1.12] mb-5">
               Discover Our <strong className="font-extrabold text-black">Offices &amp; Depots</strong> Across India &amp; Visit Us
             </h2>
 
             {/* Description matching manufacturing page typography */}
-            <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed mb-6 font-normal">
+            <p className="text-[11px] sm:text-xs md:text-sm text-zinc-600 leading-relaxed mb-6 font-normal">
               <strong className="text-zinc-900 font-semibold">Jyoti Umbrella</strong> operates across key commercial &amp; industrial hubs:{" "}
               <span className="text-zinc-800 font-medium">
                 Vapi, Valsad, Umbergaon, Sarigam, Silvassa, Mumbai, Nashik, Goa, Kerala, Rajasthan &amp; MP.
@@ -364,11 +364,11 @@ export default function IndiaMapSection() {
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 mb-1">
+                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-950 mb-1">
                   {activeHub.name}
                 </h3>
                 
-                <p className="text-xs text-zinc-500 mb-3 flex items-start gap-1.5 font-normal">
+                <p className="text-[11px] text-zinc-500 mb-3 flex items-start gap-1.5 font-normal">
                   <MapPin className="w-3.5 h-3.5 text-zinc-400 mt-0.5 flex-shrink-0" />
                   <span>{activeHub.address}</span>
                 </p>

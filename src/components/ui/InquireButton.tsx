@@ -41,9 +41,9 @@ export default function InquireButton({
 
   // Size classes
   const sizeClasses = {
-    sm: "pl-3 pr-1 py-1 text-[11px] gap-2",
-    md: "pl-4 pr-1.5 py-1.5 text-[13px] sm:text-[14px] gap-2.5",
-    lg: "pl-6 pr-2.5 py-2.5 text-sm sm:text-base gap-3.5",
+    sm: "pl-5 pr-2 py-1 text-[11px] gap-2",
+    md: "pl-7 pr-3 py-1.5 text-[13px] sm:text-[14px] gap-2.5",
+    lg: "pl-10 pr-4 py-2.5 text-sm sm:text-base gap-3.5",
   }[size];
 
   const iconSizes = {

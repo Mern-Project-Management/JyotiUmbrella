@@ -13,11 +13,11 @@ export default function CustomTestimonialsSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-mono font-bold uppercase tracking-widest mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-mono font-semibold uppercase tracking-widest mb-5">
             <Star className="w-3.5 h-3.5 text-[#ed2690] fill-[#ed2690]" />
             <span>Verified Client Experiences</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium text-white tracking-tight leading-tight">
             <AnimatedTextTitle
               text="Trusted by Industry"
               textColor="#ffffff"
@@ -27,10 +27,10 @@ export default function CustomTestimonialsSection() {
               text="Leaders"
               textColor="#ed2690"
               delay={0.35}
-              className="text-[#ed2690]"
+              className="text-[#ed2690] font-bold"
             />
           </h2>
-          <p className="text-zinc-300 text-sm sm:text-base mt-5 leading-relaxed">
+          <p className="text-zinc-300 text-[11px] sm:text-xs w-4/5 m-auto mt-5 leading-relaxed">
             Discover why premier corporations, palace hotels, and retail conglomerates choose Jyoti Umbrella for custom manufacturing.
           </p>
         </div>
@@ -92,25 +92,7 @@ export default function CustomTestimonialsSection() {
           ))}
         </div>
 
-        {/* Trust Metrics Bar */}
-        <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-white">45+ Years</div>
-            <div className="text-xs text-zinc-400 mt-0.5 font-medium">Manufacturing Heritage</div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-[#ed2690]">500K+</div>
-            <div className="text-xs text-zinc-400 mt-0.5 font-medium">Bespoke Units Produced</div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-white">99.8%</div>
-            <div className="text-xs text-zinc-400 mt-0.5 font-medium">First-Pass QA Acceptance</div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-black text-emerald-400">4.9 / 5.0</div>
-            <div className="text-xs text-zinc-400 mt-0.5 font-medium">Corporate Partner Rating</div>
-          </div>
-        </div>
+      
       </div>
     </section>
   );

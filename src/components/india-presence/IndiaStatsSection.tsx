@@ -153,7 +153,7 @@ export default function IndiaStatsSection() {
               className="bg-white rounded-2xl sm:rounded-[22px] p-6 sm:p-8 border border-zinc-200/90 hover:border-[#ed2690]/40 shadow-xs hover:shadow-lg hover:shadow-zinc-900/5 transition-all duration-300 flex flex-col items-center justify-center text-center group cursor-default"
             >
               {/* Top Pill Badge matching reference image */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-600 mb-4 sm:mb-5 shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-zinc-200 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-zinc-600 mb-4 sm:mb-5 shadow-2xs">
                 {metric.icon}
                 <span className="font-semibold text-zinc-600">{metric.label}</span>
               </div>
@@ -163,13 +163,13 @@ export default function IndiaStatsSection() {
                 ref={(el) => {
                   counterRefs.current[idx] = el;
                 }}
-                className="text-4xl sm:text-5xl lg:text-5xl font-bold text-zinc-950 tracking-tight mb-2 group-hover:text-[#ed2690] transition-colors duration-300 font-sans"
+                className="text-3xl sm:text-3xl lg:text-3xl font-bold text-zinc-950 tracking-tight mb-2 group-hover:text-[#ed2690] transition-colors duration-300 font-sans"
               >
                 0{metric.suffix}
               </div>
 
               {/* Subtitle / Description */}
-              <p className="text-xs sm:text-sm text-zinc-500 font-normal leading-relaxed text-center max-w-[220px]">
+              <p className="text-[11px] sm:text-xs text-zinc-500 font-normal leading-relaxed text-center max-w-[220px]">
                 {metric.sublabel}
               </p>
             </div>

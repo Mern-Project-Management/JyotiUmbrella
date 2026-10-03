@@ -98,7 +98,7 @@ export default function DarkPortfolioCarousel({}: DarkPortfolioCarouselProps) {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Past Projects &amp; Custom Portfolio</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium tracking-tight text-white leading-tight">
               <AnimatedTextTitle
                 text="Production Showcase"
                 textColor="#ffffff"
@@ -108,10 +108,10 @@ export default function DarkPortfolioCarousel({}: DarkPortfolioCarouselProps) {
                 text="Archive"
                 textColor="#ed2690"
                 delay={0.35}
-                className="text-[#ed2690]"
+                className="text-[#ed2690] font-bold"
               />
             </h2>
-            <p className="text-zinc-400 text-xs sm:text-sm mt-5 max-w-xl leading-relaxed">
+            <p className="text-zinc-400 text-[11px] sm:text-xs mt-5 max-w-xl leading-relaxed">
               Authentic batch deliveries manufactured in our Mumbai industrial plant. Hover over any umbrella to preview the smooth multi-layer depth cascade.
             </p>
           </div>

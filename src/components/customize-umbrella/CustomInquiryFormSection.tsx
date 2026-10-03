@@ -48,7 +48,7 @@ export default function CustomInquiryFormSection({
               <Send className="w-3.5 h-3.5" />
               <span>Direct Factory Quotation</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium text-zinc-900 tracking-tight leading-tight">
               <AnimatedTextTitle
                 text="Request a Custom Quote &"
                 textColor="#18181b"
@@ -58,10 +58,10 @@ export default function CustomInquiryFormSection({
                 text="Digital Proof"
                 textColor="#ed2690"
                 delay={0.35}
-                className="text-[#ed2690]"
+                className="text-[#ed2690] font-bold"
               />
             </h2>
-            <p className="text-zinc-600 text-sm mt-5 leading-relaxed">
+            <p className="text-zinc-600 text-[11px] sm:text-xs mt-5 leading-relaxed">
               Provide your project parameters below. Our corporate design and engineering engineers will review your request, prepare a complimentary 3D visual mockup, and issue an official wholesale quotation within 24 hours.
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function CustomInquiryFormSection({
         </div>
 
         {/* Right: Comprehensive Inquiry Form (7 Cols) */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-zinc-200 shadow-xl p-6 sm:p-10">
+        <div className="lg:col-span-7 bg-white rounded-3xl border border-zinc-200 shadow-xl p-5 sm:p-6">
           {formSubmitted ? (
             <div className="py-12 text-center space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
@@ -134,7 +134,7 @@ export default function CustomInquiryFormSection({
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="space-y-6">
+            <form onSubmit={onSubmit} className="space-y-4">
               {formError && (
                 <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
                   {formError}
@@ -143,12 +143,12 @@ export default function CustomInquiryFormSection({
 
               {/* Group 1: Contact Details */}
               <div>
-                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-3">
+                <h4 className="text-xs font-medium tracking-wider text-zinc-400 mb-3">
                   Section 1: Contact Information
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Full Name *
                     </label>
                     <input
@@ -157,11 +157,11 @@ export default function CustomInquiryFormSection({
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder="e.g. Vikram Malhotra"
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Company / Organization *
                     </label>
                     <input
@@ -170,11 +170,11 @@ export default function CustomInquiryFormSection({
                       value={formData.companyName}
                       onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                       placeholder="e.g. TechCorp Solutions Ltd"
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Business Work Email *
                     </label>
                     <input
@@ -183,11 +183,11 @@ export default function CustomInquiryFormSection({
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="vikram@company.com"
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Phone / WhatsApp Number *
                     </label>
                     <input
@@ -196,7 +196,7 @@ export default function CustomInquiryFormSection({
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+91 98200 00000"
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -204,18 +204,18 @@ export default function CustomInquiryFormSection({
 
               {/* Group 2: Product Specifications */}
               <div className="pt-2 border-t border-zinc-100">
-                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-3">
+                <h4 className="text-xs font-medium  tracking-wider text-zinc-400 mb-3">
                   Section 2: Custom Specifications
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Umbrella Type
                     </label>
                     <select
                       value={formData.umbrellaModel}
                       onChange={(e) => setFormData({ ...formData, umbrellaModel: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
                     >
                       <option value="Executive 3-Fold Auto">Executive 3-Fold Auto Open/Close</option>
                       <option value="Heavy-Duty Windproof">Heavy-Duty Windproof StormDefier</option>
@@ -226,13 +226,13 @@ export default function CustomInquiryFormSection({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Estimated Order Quantity
                     </label>
                     <select
                       value={formData.quantity}
                       onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
                     >
                       <option value="500 - 1,000 Units">500 - 1,000 Units (Standard MOQ)</option>
                       <option value="1,000 - 2,500 Units">1,000 - 2,500 Units</option>
@@ -242,7 +242,7 @@ export default function CustomInquiryFormSection({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Primary Color / Pantone Code
                     </label>
                     <input
@@ -250,18 +250,18 @@ export default function CustomInquiryFormSection({
                       value={formData.pantoneColor}
                       onChange={(e) => setFormData({ ...formData, pantoneColor: e.target.value })}
                       placeholder="e.g. Navy Blue or PMS 293C"
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Logo Printing Placement
                     </label>
                     <select
                       value={formData.logoPanels}
                       onChange={(e) => setFormData({ ...formData, logoPanels: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
                     >
                       <option value="1 Panel">1 Panel Single Logo</option>
                       <option value="2 Panels Opposite">2 Panels Opposite (Recommended)</option>
@@ -279,7 +279,7 @@ export default function CustomInquiryFormSection({
                 </h4>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-zinc-700 mb-1">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
                       Special Requirements or Packaging Notes
                     </label>
                     <textarea
@@ -287,7 +287,7 @@ export default function CustomInquiryFormSection({
                       value={formData.specialRequirements}
                       onChange={(e) => setFormData({ ...formData, specialRequirements: e.target.value })}
                       placeholder="e.g. Need matching gift box with silver foil, specific handle material, or Pantone reference."
-                      className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none resize-none"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none resize-none"
                     />
                   </div>
 
@@ -314,7 +314,7 @@ export default function CustomInquiryFormSection({
                   text={formSubmitting ? "Generating Specification Brief..." : "Submit"}
                   icon={Send}
                   variant="pink"
-                  size="lg"
+                  size="md"
                   className="w-auto justify-between"
                 />
                 <p className="text-[11px] text-zinc-400 text-center mt-2.5">

@@ -318,53 +318,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                   })}
                 </div>
 
-                {/* Theme-Friendly Bottom Ribbon */}
-                <div className="bg-zinc-50/95 border-t border-zinc-100 px-6 lg:px-7 py-3 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5 text-[12px] text-zinc-500">
-                    <span className="font-bold text-zinc-700 uppercase tracking-wider text-[10px]">
-                      Other Series:
-                    </span>
-                    <Link
-                      href="/windproof-umbrellas"
-                      onClick={() => setProductsDropdownOpen(false)}
-                      className="hover:text-[#ed2690] transition-colors font-medium text-zinc-600"
-                    >
-                      Windproof
-                    </Link>
-                    <span className="text-zinc-300">•</span>
-                    <Link
-                      href="/travel-umbrellas"
-                      onClick={() => setProductsDropdownOpen(false)}
-                      className="hover:text-[#ed2690] transition-colors font-medium text-zinc-600"
-                    >
-                      Travel Series
-                    </Link>
-                    <span className="text-zinc-300">•</span>
-                    <Link
-                      href="/premium-umbrellas"
-                      onClick={() => setProductsDropdownOpen(false)}
-                      className="hover:text-[#ed2690] transition-colors font-medium text-zinc-600"
-                    >
-                      Bespoke Heritage
-                    </Link>
-                    <span className="text-zinc-300">•</span>
-                    <Link
-                      href="/transparent-umbrellas"
-                      onClick={() => setProductsDropdownOpen(false)}
-                      className="hover:text-[#ed2690] transition-colors font-medium text-zinc-600"
-                    >
-                      Transparent Chic
-                    </Link>
-                  </div>
-                  <Link
-                    href="/products"
-                    onClick={() => setProductsDropdownOpen(false)}
-                    className="group inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#ed2690] hover:text-black transition-colors"
-                  >
-                    <span>View All 8 Categories & Specs</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-                </div>
+
               </div>
             </div>
           </div>
@@ -514,7 +468,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
 
         {/* CTA Button - Inquire Now in brand theme layout */}
         <div className="hidden lg:flex items-center gap-4">
-          <InquireButton href="/contact-us" text="Inquire Now" size="md" variant="pink" />
+          <InquireButton href="/contact-us" text="Inquire Now" size="md" variant="pink" className="!pl-4 !pr-1.5" />
         </div>
 
         {/* Mobile Header Quick Actions */}
