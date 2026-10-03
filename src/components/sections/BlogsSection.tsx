@@ -26,14 +26,35 @@ interface BlogItem {
 export default function BlogsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
 
   const blogs: BlogItem[] = (blogsData as BlogItem[]).slice(0, 3);
 
   useEffect(() => {
     const grid = gridRef.current;
-    if (!grid) return;
+    const header = headerRef.current;
+    if (!grid || !header) return;
 
     const ctx = gsap.context(() => {
+      // Header Animation
+      gsap.fromTo(
+        header.children,
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.15,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: header,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Grid Animation
       gsap.fromTo(
         grid.children,
         { y: 30, opacity: 0.2 },
@@ -70,8 +91,8 @@ export default function BlogsSection() {
 
       <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div className="max-w-2xl">
+        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="max-w-2xl flex flex-col">
             <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-4 flex items-center gap-3">
               <span className="w-6 h-px bg-[#ed2690]" />
               <span className="font-bold">08 — FROM THE WORLD OF UMBRELLAS</span>
@@ -81,8 +102,8 @@ export default function BlogsSection() {
               Stories, Guides &amp; Inspiration
             </div>
 
-            <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-              <AnimatedTextTitle text="From the World of" textColor="#18181b" />{" "}
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-3">
+              <AnimatedTextTitle text="From the World of" textColor="#18181b" />{" "} <br/>
               <strong className="font-black text-black">
                 <AnimatedTextTitle text="Umbrellas." textColor="#09090b" delay={0.35} />
               </strong>

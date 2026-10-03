@@ -106,6 +106,7 @@ export default function TestimonialSection() {
   const pinViewportRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Active story index (0 to 4)
   const [activeStoryIdx, setActiveStoryIdx] = useState<number>(0);
@@ -211,6 +212,20 @@ export default function TestimonialSection() {
         },
       });
 
+      // Phase 0: Fade and slide the header up out of the way so cards have full height
+      if (headerRef.current) {
+        scrubTl.to(
+          headerRef.current,
+          {
+            y: isMobile ? -100 : -150,
+            opacity: 0,
+            duration: 0.5,
+            ease: "power2.out",
+          },
+          0
+        );
+      }
+
       TESTIMONIALS.forEach((_, i) => {
         const card = cards[i];
         const cardStartTime = i * 1.0;
@@ -273,7 +288,7 @@ export default function TestimonialSection() {
   }, []);
 
   return (
-    <div className="py-20 sm:py-28 bg-[#f8fafc] border-y border-zinc-100">
+    <div className="bg-[#f8fafc] border-y border-zinc-100">
       <section
         ref={sectionRef}
         id="testimonials"
@@ -283,7 +298,7 @@ export default function TestimonialSection() {
       {/* ── PINNED 100VH FULL-SCREEN 3D TESTIMONIALS STAGE ── */}
       <div
         ref={pinViewportRef}
-        className="relative w-full h-screen min-h-screen overflow-hidden flex flex-col justify-between select-none bg-[#f8fafc] text-zinc-900 transition-colors duration-300"
+        className="relative w-full h-screen min-h-screen overflow-hidden flex flex-col items-center justify-center select-none bg-[#f8fafc] text-zinc-900 transition-colors duration-300"
       >
         {/* Ambient Subtle Radial Lighting */}
         <div
@@ -294,22 +309,15 @@ export default function TestimonialSection() {
           }}
         />
 
-        {/* Faint Architectural Background Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
-          <span className="text-[10vw] font-black text-zinc-900/[0.035] tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap select-none text-center">
-            TESTIMONIALS
-          </span>
-        </div>
-
         {/* ── TOP HEADER (Centered Tagline, Headline, & Subtitle) ── */}
-        <header className="relative z-40 w-full max-w-5xl mx-auto px-6 pt-8 sm:pt-12 pb-2 text-center pointer-events-none">
-          <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-zinc-600 font-bold mb-2 inline-flex items-center justify-center gap-3">
+        <header ref={headerRef} className="absolute top-0 left-0 right-0 z-40 w-full max-w-5xl mx-auto px-6 pt-20 sm:pt-28 pb-12 text-center pointer-events-none">
+          <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-zinc-600 font-bold mb-4 inline-flex items-center justify-center gap-3">
             <span className="w-6 h-px bg-[#ed2690]" />
             <span>06 — VERIFIED EXPERIENCES</span>
             <span className="w-6 h-px bg-[#ed2690]" />
           </div>
 
-          <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
+          <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-4">
             <AnimatedTextTitle text="Tested by Nature." textColor="#18181b" />{" "}
             <strong className="font-black text-black">
               <AnimatedTextTitle text="Loved by Explorers." textColor="#09090b" delay={0.35} />
@@ -319,6 +327,13 @@ export default function TestimonialSection() {
             Real Stories of Storm Defense & Tailored Luxury
           </p>
         </header>
+
+        {/* Faint Architectural Background Watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
+          <span className="text-[10vw] font-black text-zinc-900/[0.035] tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap select-none text-center">
+            TESTIMONIALS
+          </span>
+        </div>
 
         {/* ── MAIN 3D CARDS FLOATING ARENA ── */}
         <div

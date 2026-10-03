@@ -508,7 +508,7 @@ export default function PersistentUmbrellaCanvas() {
       const brandsEl = document.getElementById("our-brands");
       const whoRect = whoWeAreEl ? whoWeAreEl.getBoundingClientRect() : null;
       const brandsRect = brandsEl ? brandsEl.getBoundingClientRect() : null;
-      
+
       const isInWhoWeAre = whoRect && whoRect.top < window.innerHeight && whoRect.bottom > 0;
       const isInBrands = brandsRect && brandsRect.top <= 0 && brandsRect.bottom > 0;
 
@@ -523,7 +523,7 @@ export default function PersistentUmbrellaCanvas() {
 
       if (groupCenter) {
         groupCenter.visible = cur.opacity > 0.01;
-        
+
         // In Who We Are: rotate continuously but follow interpolated position
         if (isInWhoWeAre) {
           groupCenter.position.set(
@@ -544,7 +544,7 @@ export default function PersistentUmbrellaCanvas() {
           const orbitPos = getDockWorldPos(orbitEl);
           const fixedX = orbitPos ? orbitPos.x : 0.48 * (window.innerWidth < 768 ? 0.0 : 1.0);
           const fixedY = orbitPos ? orbitPos.y : -0.14;
-          
+
           groupCenter.position.set(fixedX, fixedY, 0.0);
           groupCenter.rotation.set(
             0.15, // Fixed tilt

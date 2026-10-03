@@ -110,29 +110,30 @@ const FEATURED_PRODUCTS: FeaturedProduct[] = [
     specs: ["24cm Pocket Profile", "Aircraft Aluminum Core", "Rapid Automatic Fold", "Quick-Dry Sheath"],
     link: "/products/urban-fold",
   },
+
   {
-    id: "UMB-004",
-    indexStr: "04",
-    name: "Executive Shield",
-    slug: "executive-shield",
-    category: "Bespoke Prestige",
-    headline: "Grand Canopy Executive Presence",
-    description: "A refined statement piece with handcrafted natural wood crook handle, solid brass hardware, and bespoke architectural proportions.",
-    badge: "BESPOKE CRAFT",
-    bgColor: "#ed2690", // Signature Jyoti Pink / Magenta
-    pillColor: "#ffffff",
-    pillTextColor: "#be185d",
+    id: "UMB-005",
+    indexStr: "05",
+    name: "Nimbus Eco",
+    slug: "nimbus-eco",
+    category: "Sustainable Prestige",
+    headline: "Woven From Ocean Plastics",
+    description: "A statement in sustainability. The canopy is spun from 100% upcycled marine plastics, paired with a natural bamboo shaft for an ultra-low carbon footprint.",
+    badge: "100% UPCYCLED",
+    bgColor: "#14532d", // Deep Emerald Green
+    pillColor: "#d9f99d",
+    pillTextColor: "#14532d",
     theme: {
-      canopyColor: "#ed2690",
-      metalColor: "#1c1917",
-      gripColor: "#451a03",
-      roughness: 0.32,
-      metalness: 0.35,
-      openScale: 1.08,
-      closedScale: 0.98,
+      canopyColor: "#059669",
+      metalColor: "#a3e635",
+      gripColor: "#78350f",
+      roughness: 0.6,
+      metalness: 0.15,
+      openScale: 1.05,
+      closedScale: 0.95,
     },
-    specs: ["Handcrafted Wood Handle", "Brass Finishing Ferrules", "Executive Cane Length", "UV-Block Treated"],
-    link: "/products/executive-shield",
+    specs: ["Bamboo Core Shaft", "Ocean-Bound Plastics", "Wind-Vented Design", "Carbon Neutral"],
+    link: "/products/nimbus-eco",
   },
 ];
 
@@ -499,11 +500,31 @@ export default function FeatureProductsSection() {
       m.currentY += (m.targetY - m.currentY) * 0.08;
 
       const isMobile = window.innerWidth < 1024;
+      const aspect = window.innerWidth / window.innerHeight;
+      
+      // Calculate dynamic horizontal bounds to prevent the umbrellas from getting cropped
+      // on narrower aspect ratios (like devtools open or tablets).
+      // The camera frustum half-width at z=0.45 is roughly (aspect * 0.84)
+      const frustumHalfWidth = aspect * 0.84;
+      // Adjusted radius to allow it to shift slightly more to the right without clipping
+      const umbrellaRadius = isMobile ? 0.6 : 0.8;
+      
+      let dynamicOpenX = frustumHalfWidth - umbrellaRadius;
+      if (!isMobile && dynamicOpenX > 0.72) dynamicOpenX = 0.72; // Increased clamp to allow shifting right
+      if (isMobile && dynamicOpenX > 0.35) dynamicOpenX = 0.35;
+      if (dynamicOpenX < 0) dynamicOpenX = 0; // Don't push past center
+      
+      let dynamicClosedX = -frustumHalfWidth + umbrellaRadius;
+      if (!isMobile && dynamicClosedX < -0.72) dynamicClosedX = -0.72;
+      if (isMobile && dynamicClosedX < -0.35) dynamicClosedX = -0.35;
+      if (dynamicClosedX > 0) dynamicClosedX = 0;
+
       // Open umbrella positioned on the RIGHT BOTTOM SIDE so product name is 100% readable
-      const openBaseX = isMobile ? 0.58 : 0.88;
-      const openBaseY = isMobile ? -0.18 : -0.26;
+      const openBaseX = dynamicOpenX;
+      // Shifted umbrella up slightly (was -0.26)
+      const openBaseY = isMobile ? -0.15 : -0.12;
       // Closed umbrella positioned on the LEFT SIDE behind text with increased size
-      const closedBaseX = isMobile ? -0.52 : -0.82;
+      const closedBaseX = dynamicClosedX;
       const closedBaseY = 0.04;
 
       const travelDist = isMobile ? 3.0 : 4.0;
@@ -656,7 +677,7 @@ export default function FeatureProductsSection() {
         id: "featured-products-pin",
         trigger: section,
         start: "top top",
-        end: "+=360%",
+        end: "+=460%",
         pin: pinViewport,
         pinSpacing: true,
         scrub: 0.5, // Ultra-smooth scrubbed interaction
@@ -716,7 +737,7 @@ export default function FeatureProductsSection() {
       ref={sectionRef}
       id="feature-products"
       className="relative w-full"
-      style={{ height: "340vh" }}
+      style={{ height: "420vh" }}
     >
       {/* ── PINNED 100VH FULL-HEIGHT DELASSUS SHOWCASE VIEWPORT ── */}
       <div
@@ -754,7 +775,7 @@ export default function FeatureProductsSection() {
             {/* Active Index Pill */}
             <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white font-mono text-xs font-bold">
               <span>{activeProduct.indexStr}</span>
-              <span className="text-white/60">/ 04</span>
+              <span className="text-white/60">/ 0{FEATURED_PRODUCTS.length}</span>
             </div>
           </div>
         </header>
@@ -828,7 +849,7 @@ export default function FeatureProductsSection() {
         </div>
 
         {/* ── BOTTOM CONTROLS & DISCOVER BUTTON (Exact Delassus Match) ── */}
-        <footer className="relative z-40 w-full max-w-7xl mx-auto px-6 sm:px-10 pb-5 sm:pb-6 pt-3 flex flex-col md:flex-row md:items-end justify-between gap-4 border-t border-white/20">
+        <footer className="relative z-40 w-full max-w-7xl mx-auto px-6 sm:px-10 pb-2 sm:pb-3 pt-3 flex flex-col md:flex-row md:items-end justify-between gap-4 border-t border-white/20">
           {/* Left: Product Names Horizontal List */}
           <div className="flex items-center gap-4 sm:gap-8 overflow-x-auto scrollbar-none py-1">
             {FEATURED_PRODUCTS.map((prod, idx) => {
@@ -851,16 +872,16 @@ export default function FeatureProductsSection() {
 
           {/* Right: Specs Drawer & Delassus-Style Rounded Pill CTA Button */}
           <div className="flex items-center gap-3">
-            <button
+            {/* <button
               onClick={() => setSpecsModalOpen(true)}
               className="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-mono tracking-wider font-bold transition-all border border-white/25 cursor-pointer"
             >
               Specs Info
-            </button>
+            </button> */}
             <InquireButton
               href="/products"
               text="Discover"
-              size="md"
+              size="sm"
               variant="pink"
             />
           </div>

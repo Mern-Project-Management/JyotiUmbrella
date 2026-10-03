@@ -90,7 +90,7 @@ export default function CtaNewSection() {
     <section
       ref={sectionRef}
       id="cta"
-      className="relative w-full py-8 sm:py-12 bg-white text-zinc-900 overflow-hidden border-t border-zinc-200/80"
+      className="relative w-full min-h-[85vh] flex flex-col items-center justify-center py-10 sm:py-12 bg-white text-zinc-900 overflow-hidden border-t border-zinc-200/80"
     >
       {/* Soft ambient radial glow */}
       <div
@@ -101,43 +101,38 @@ export default function CtaNewSection() {
         }}
       />
 
-      <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+      <div className="relative z-30 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center flex flex-col items-center justify-center">
         {/* Section Header */}
-        <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-5 inline-flex items-center gap-3">
+        <div className="text-[10px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-4 inline-flex items-center gap-3">
           <span className="w-6 h-px bg-[#ed2690]" />
           <span className="font-bold">07 — THE INVITATION</span>
           <span className="w-6 h-px bg-[#ed2690]" />
         </div>
 
-        <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
-          Protection that goes wherever life takes you.
-        </div>
-
-        <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-          <AnimatedTextTitle text="Ready for Your" textColor="#18181b" />
-          <br />
+        <h2 className="text-3xl sm:text-4xl xl:text-5xl font-light tracking-tight text-zinc-950 leading-tight mb-4">
+          <AnimatedTextTitle text="Ready for Your" textColor="#18181b" />{" "}
           <strong className="font-black text-black">
             <AnimatedTextTitle text="Next Season?" textColor="#09090b" delay={0.35} />
           </strong>
         </h2>
 
-        <p className="text-[15px] sm:text-[18px] text-zinc-600 max-w-xl mx-auto font-normal mb-10 sm:mb-12 leading-[1.8]">
+        <p className="text-[14px] sm:text-[15px] text-zinc-600 max-w-lg mx-auto font-normal mb-8 leading-relaxed">
           Request custom wholesale catalog pricing and tailored quotations for corporate gifting, bulk supply, or bespoke brand manufacturing.
         </p>
 
-        {/* ── Centered Form Container (Without left 3D umbrella box) ── */}
-        <div className="max-w-3xl mx-auto mb-14 text-left">
+        {/* ── Centered Form Container (Compact) ── */}
+        <div className="w-full max-w-3xl mx-auto mb-8 text-left">
           <div
             ref={formCardRef}
-            className="relative rounded-3xl bg-white/95 backdrop-blur-2xl border border-zinc-200/90 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08),0_0_35px_rgba(237,38,144,0.07)] p-6 sm:p-10 overflow-hidden transition-shadow duration-300 hover:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.12),0_0_45px_rgba(237,38,144,0.12)]"
+            className="relative rounded-2xl bg-white/95 backdrop-blur-2xl border border-zinc-200/90 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08),0_0_35px_rgba(237,38,144,0.07)] p-5 sm:p-7 overflow-hidden transition-shadow duration-300 hover:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.12),0_0_45px_rgba(237,38,144,0.12)]"
           >
             {/* Floating Top Badge */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ed2690]/10 border border-[#ed2690]/20 text-[#ed2690] text-[11px] font-mono uppercase tracking-wider font-bold">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ed2690]/10 border border-[#ed2690]/20 text-[#ed2690] text-[10px] font-mono uppercase tracking-wider font-bold">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Instant Factory Inquiry &amp; Catalog</span>
+                <span>Instant Inquiry</span>
               </div>
-              <div className="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-500 font-mono">
+              <div className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-zinc-500 font-mono">
                 <Clock className="w-3.5 h-3.5 text-[#ed2690]" />
                 <span>Avg. response: &lt; 2 hrs</span>
               </div>
@@ -172,13 +167,12 @@ export default function CtaNewSection() {
               </div>
             ) : (
               /* Main Inquiry Form */
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {/* Name */}
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-2">
-                      Full Name / Company{" "}
-                      <span className="text-[#ed2690]">*</span>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5">
+                      Full Name / Company <span className="text-[#ed2690]">*</span>
                     </label>
                     <input
                       type="text"
@@ -188,15 +182,14 @@ export default function CtaNewSection() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       placeholder="Your Name / Company Name"
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm placeholder:text-[16px]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] placeholder:text-[13px]"
                     />
                   </div>
 
                   {/* Email / WhatsApp */}
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-2">
-                      Email or WhatsApp Phone{" "}
-                      <span className="text-[#ed2690]">*</span>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5">
+                      Email or WhatsApp Phone <span className="text-[#ed2690]">*</span>
                     </label>
                     <input
                       type="text"
@@ -206,91 +199,73 @@ export default function CtaNewSection() {
                         setFormData({ ...formData, contact: e.target.value })
                       }
                       placeholder="name@company.com or +91 98765 43210"
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm placeholder:text-[16px]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] placeholder:text-[13px]"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {/* Category */}
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-2">
-                      Umbrella Category{" "}
-                      <span className="text-[#ed2690]">*</span>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5">
+                      Umbrella Category <span className="text-[#ed2690]">*</span>
                     </label>
                     <select
                       value={formData.category}
                       onChange={(e) =>
                         setFormData({ ...formData, category: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] cursor-pointer"
                     >
-                      <option value="Corporate Gifting & Branding">
-                        Corporate Gifting &amp; Branding
-                      </option>
-                      <option value="Bulk Wholesale Supply">
-                        Bulk Wholesale Supply
-                      </option>
-                      <option value="Premium Golf & Windproof">
-                        Premium Golf &amp; Windproof
-                      </option>
-                      <option value="Compact Pocket & 3-Fold">
-                        Compact Pocket &amp; 3-Fold
-                      </option>
-                      <option value="Custom Printed / Designer">
-                        Custom Printed / Designer
-                      </option>
-                      <option value="Transparent / Kids Collection">
-                        Transparent / Kids Collection
-                      </option>
+                      <option value="Corporate Gifting & Branding">Corporate Gifting &amp; Branding</option>
+                      <option value="Bulk Wholesale Supply">Bulk Wholesale Supply</option>
+                      <option value="Premium Golf & Windproof">Premium Golf &amp; Windproof</option>
+                      <option value="Compact Pocket & 3-Fold">Compact Pocket &amp; 3-Fold</option>
+                      <option value="Custom Printed / Designer">Custom Printed / Designer</option>
+                      <option value="Transparent / Kids Collection">Transparent / Kids Collection</option>
                     </select>
                   </div>
 
                   {/* Quantity Needed */}
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-2">
-                      Estimated Quantity{" "}
-                      <span className="text-[#ed2690]">*</span>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5">
+                      Estimated Quantity <span className="text-[#ed2690]">*</span>
                     </label>
                     <select
                       value={formData.quantity}
                       onChange={(e) =>
                         setFormData({ ...formData, quantity: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] cursor-pointer"
                     >
-                      <option value="Sample / 1 - 25 pcs">
-                        Sample / 1 - 25 pcs
-                      </option>
+                      <option value="Sample / 1 - 25 pcs">Sample / 1 - 25 pcs</option>
                       <option value="50 - 250 pcs">50 - 250 pcs</option>
                       <option value="250 - 1,000 pcs">250 - 1,000 pcs</option>
-                      <option value="1,000+ pcs (Wholesale)">
-                        1,000+ pcs (Wholesale)
-                      </option>
+                      <option value="1,000+ pcs (Wholesale)">1,000+ pcs (Wholesale)</option>
                     </select>
                   </div>
                 </div>
 
                 {/* Specifics */}
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-zinc-700 font-bold mb-2">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-zinc-700 font-bold mb-1.5">
                     Requirements / Customization Details
                   </label>
                   <textarea
-                    rows={3}
+                    rows={2}
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    placeholder="Briefly describe your custom requirements, preferred colors, or branding details..."
-                    className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-sm placeholder:text-[16px] resize-none"
+                    placeholder="Briefly describe your requirements..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/70 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-[#ed2690] focus:outline-none focus:ring-4 focus:ring-[#ed2690]/10 transition-all text-[13px] placeholder:text-[13px] resize-none"
                   />
                 </div>
 
                 {/* Submit Row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                  <div className="flex items-center gap-2 text-xs text-zinc-500 font-mono">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                  <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 font-mono">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>Direct Factory Supply • Quality Guaranteed</span>
                   </div>
 
@@ -309,23 +284,7 @@ export default function CtaNewSection() {
           </div>
         </div>
 
-        {/* Secondary Action Links */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
-          <InquireButton
-            href="/products"
-            text="Explore Collection"
-            variant="dark"
-            size="md"
-            className="w-full sm:w-auto"
-          />
-          <InquireButton
-            href="/contact-us"
-            text="Contact Us"
-            variant="pink"
-            size="md"
-            className="w-full sm:w-auto"
-          />
-        </div>
+
       </div>
     </section>
   );

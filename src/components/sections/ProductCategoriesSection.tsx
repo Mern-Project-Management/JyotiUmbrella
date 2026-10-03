@@ -248,8 +248,8 @@ export default function ProductCategoriesSection() {
       const nextGroup = nextSlot === "A" ? state.groupA : state.groupB;
 
       // Conveyor flow: ALWAYS from RIGHT to LEFT
-      const enterFromRightX = state.baseX + 1.45; // Starts on the right
-      const exitToLeftX      = state.baseX - 1.45; // Exits to the left
+      const enterFromRightX = state.baseX + 2.75; // Starts on the right
+      const exitToLeftX      = state.baseX - 2.75; // Exits to the left
 
       // 1. Prepare next umbrella at the RIGHT entry point
       applyThemeToGroup(nextSlot, nextIdx);
@@ -257,7 +257,7 @@ export default function ProductCategoriesSection() {
       if (nextGroup) {
         const cat = PRODUCT_CATEGORIES[nextIdx];
         const isMobile = window.innerWidth < 1024;
-        const targetScale = (cat?.theme.scale ?? 0.85) * (isMobile ? 0.76 : 1.0);
+        const targetScale = 0.85 * (isMobile ? 0.76 : 1.0) * 1.4;
         const targetRotX = cat?.theme.tiltX ?? 0.24;
         const targetRotZ = cat?.theme.tiltZ ?? 0.06;
 
@@ -573,9 +573,12 @@ export default function ProductCategoriesSection() {
 
         mixerBRef.current = new THREE.AnimationMixer(modelB);
 
-        const isMobile = window.innerWidth < 1024;
-        threeStateRef.current.baseX = isMobile ? 0 : 0.38;
-        threeStateRef.current.baseY = isMobile ? -0.1 : 0.0;
+        const w = window.innerWidth;
+        const isPhone = w < 640;
+        const isTablet = w >= 640 && w < 1024;
+        const isMobile = w < 1024;
+        threeStateRef.current.baseX = isPhone ? 0 : (isTablet ? 0.6 : 0.75); // Shifted right on desktop
+        threeStateRef.current.baseY = isPhone ? 0.1 : 0.0;
 
         const currentCat = PRODUCT_CATEGORIES[activeIndexRef.current] || PRODUCT_CATEGORIES[0];
         const targetRotX = currentCat.theme.tiltX ?? 0.24;
@@ -584,13 +587,13 @@ export default function ProductCategoriesSection() {
         // Group A: Start directly in place (Centered)
         groupA.position.set(threeStateRef.current.baseX, threeStateRef.current.baseY, 0.45);
         groupA.rotation.set(targetRotX, -0.32, targetRotZ);
-        groupA.scale.setScalar((currentCat.theme.scale ?? 0.85) * (isMobile ? 0.76 : 1.0));
+        groupA.scale.setScalar(0.85 * (isMobile ? 0.76 : 1.0) * 1.4);
         groupA.visible = true;
 
         // Group B: Standby off-screen
-        groupB.position.set(threeStateRef.current.baseX + 1.45, threeStateRef.current.baseY, 0.45);
+        groupB.position.set(threeStateRef.current.baseX + 2.75, threeStateRef.current.baseY, 0.45);
         groupB.rotation.set(targetRotX, -0.15, targetRotZ);
-        groupB.scale.setScalar((currentCat.theme.scale ?? 0.85) * (isMobile ? 0.76 : 1.0));
+        groupB.scale.setScalar(0.85 * (isMobile ? 0.76 : 1.0) * 1.4);
         groupB.visible = false;
 
         // Apply theme immediately
@@ -626,9 +629,10 @@ export default function ProductCategoriesSection() {
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
 
-      const isMobile = window.innerWidth < 1024;
-      threeStateRef.current.baseX = isMobile ? 0 : 0.38;
-      threeStateRef.current.baseY = isMobile ? -0.1 : 0.0;
+      const isPhone = w < 640;
+      const isTablet = w >= 640 && w < 1024;
+      threeStateRef.current.baseX = isPhone ? 0 : (isTablet ? 0.4 : 0.55); // Shifted right on desktop
+      threeStateRef.current.baseY = isPhone ? 0.1 : 0.0;
     };
     window.addEventListener("resize", handleResize);
 
@@ -703,13 +707,17 @@ export default function ProductCategoriesSection() {
     if (!section || !pinContainer) return;
 
     const ctx = gsap.context(() => {
-      // PHASE A: Scroll-driven ENTRANCE from Who We Are into Pin position
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 85%",
-        end: "top top",
-        scrub: 0.5,
-        onUpdate: (self) => {
+      const mm = gsap.matchMedia();
+
+      // DESKTOP: SCROLL-DRIVEN EXPERIENCE
+      mm.add("(min-width: 1024px)", () => {
+        // PHASE A: Scroll-driven ENTRANCE from Who We Are into Pin position
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top 85%",
+          end: "top top",
+          scrub: 0.5,
+          onUpdate: (self) => {
           const p = self.progress;
           const state = threeStateRef.current;
           const activeGroup = activeUmbrellaSlotRef.current === "A" ? state.groupA : state.groupB;
@@ -812,6 +820,26 @@ export default function ProductCategoriesSection() {
           }
         },
       });
+      });
+
+      // MOBILE/TABLET: CONTINUOUS AUTO-SLIDER (No pinning)
+      mm.add("(max-width: 1023px)", () => {
+        if (canvasMountRef.current) {
+          canvasMountRef.current.style.opacity = "1";
+        }
+        
+        // Simple entrance animation for the card
+        if (cardEl) {
+          gsap.set(cardEl, { x: 0, opacity: 1 });
+        }
+
+        const interval = setInterval(() => {
+          const nextTarget = (activeIndexRef.current + 1) % PRODUCT_CATEGORIES.length;
+          selectCategory(nextTarget);
+        }, 3500); // Auto-advance every 3.5 seconds
+
+        return () => clearInterval(interval);
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -823,13 +851,12 @@ export default function ProductCategoriesSection() {
     <section
       ref={sectionRef}
       id="product-categories"
-      className="relative w-full bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white"
-      style={{ height: "520vh" }}
+      className="relative w-full bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white min-h-[100svh] lg:h-[520vh]"
     >
       {/* ── PINNED 3D SHOWCASE VIEWPORT ── */}
       <div
         ref={pinContainerRef}
-        className="relative w-full h-screen overflow-hidden flex flex-col justify-between bg-[#f8fafc]"
+        className="relative w-full min-h-[100svh] lg:h-screen lg:overflow-hidden flex flex-col justify-between bg-[#f8fafc]"
       >
         {/* Soft Ambient Background Lighting */}
         <div
@@ -841,7 +868,7 @@ export default function ProductCategoriesSection() {
         />
 
         {/* Faint Oversized Architectural Watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
+        <div className="absolute hidden sm:block inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
           <span className="text-[clamp(2.5rem,8.5vw,8.5rem)] font-black text-zinc-900/[0.035] tracking-[0.1em] sm:tracking-[0.15em] uppercase whitespace-nowrap select-none text-center">
             COLLECTION
           </span>
@@ -863,13 +890,13 @@ export default function ProductCategoriesSection() {
           <div className="flex items-center gap-3">
             <span
               className="w-2.5 h-2.5 rounded-full animate-pulse transition-colors duration-500 shadow-xs flex-shrink-0"
-              style={{ backgroundColor: activeCategory.theme.color }}
+            
             />
             <div>
               <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-zinc-500 font-bold block">
                 02 — Product Categories
               </span>
-              <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
+              <h2 className="text-4xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-8">
                 <AnimatedTextTitle text="Made for" textColor="#18181b" />{" "}
                 <strong className="font-black text-black">
                   <AnimatedTextTitle text="every forecast." textColor="#09090b" delay={0.3} />
@@ -883,15 +910,15 @@ export default function ProductCategoriesSection() {
               Precision engineered architecture
             </p>
             {/* Active Category Indicator */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-200 bg-white/90 backdrop-blur-md shadow-xs">
+            {/* <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-200 bg-white/90 backdrop-blur-md shadow-xs">
               <span className="text-xs font-mono font-bold text-zinc-900">{activeCategory.id}</span>
               <span className="text-[10px] font-mono text-zinc-400">/ 08</span>
-            </div>
+            </div> */}
           </div>
         </header>
 
         {/* ── MAIN STAGE: UMBRELLA + SLIDER CARD ── */}
-        <div className="relative flex-1 w-full max-w-7xl mx-auto px-6 sm:px-10 flex items-center z-10 overflow-hidden">
+        <div className="relative flex-1 w-full max-w-7xl mx-auto px-6 sm:px-10 flex items-center z-10 lg:overflow-hidden pt-12 pb-2 lg:py-0">
           {/* Dedicated Three.js WebGL Canvas */}
           <div
             ref={canvasMountRef}
@@ -899,15 +926,15 @@ export default function ProductCategoriesSection() {
           />
 
           {/* 2-Column Responsive Layout: Left Active Card, Right Umbrella Stage */}
-          <div className="relative z-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
-            {/* ── LEFT COLUMN: Compact Card ── */}
-            <div className="lg:col-span-5 pointer-events-auto">
+          <div className="relative z-20 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-center pointer-events-none self-end sm:self-center pb-2 sm:pb-0">
+            {/* ── LEFT COLUMN: Compact Card (Tablet/Desktop) ── */}
+            <div className="hidden sm:block sm:col-span-1 lg:col-span-5 pointer-events-auto">
               <div
                 ref={cardContainerRef}
-                className="relative flex flex-col p-5 sm:p-6 rounded-2xl bg-white/95 border border-zinc-200/90 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.07)] backdrop-blur-2xl transition-none max-w-sm"
+                className="relative flex flex-col p-5 lg:p-6 rounded-2xl bg-white/95 border border-zinc-200/90 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.07)] backdrop-blur-2xl transition-none w-full"
               >
-                {/* Meta Top Line */}
-                <div className="flex items-center justify-between gap-2 mb-3">
+                {/* Meta Top Line (Hidden on Phone) */}
+                <div className="hidden sm:flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span
                       className="inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs font-black text-white transition-colors duration-500 shadow-xs"
@@ -925,12 +952,12 @@ export default function ProductCategoriesSection() {
                 </div>
 
                 {/* Category Name */}
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 mb-1 font-mono uppercase leading-tight">
+                <h3 className="text-xl font-bold tracking-tight text-zinc-950 font-mono uppercase leading-tight text-left">
                   {activeCategory.name}
                 </h3>
 
                 {/* Headline */}
-                <p className="text-xs font-mono uppercase tracking-wider text-[#ed2690] mb-2 font-semibold">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#ed2690] mt-1 mb-2 font-medium">
                   {activeCategory.headline}
                 </p>
 
@@ -940,7 +967,7 @@ export default function ProductCategoriesSection() {
                 </p>
 
                 {/* Key Technical Specs */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
+                {/* <div className="flex flex-wrap gap-1.5 mb-4">
                   {activeCategory.specs.map((spec) => (
                     <span
                       key={spec}
@@ -949,16 +976,18 @@ export default function ProductCategoriesSection() {
                       {spec}
                     </span>
                   ))}
-                </div>
+                </div> */}
 
                 {/* High-Contrast CTA Button */}
-                <InquireButton
-                  href={activeCategory.link}
-                  text="Explore Collection"
-                  size="md"
-                  variant="dark"
-                  className="w-full justify-between"
-                />
+                <div className="mt-2">
+                  <InquireButton
+                    href={activeCategory.link}
+                    text="Explore Collection"
+                    size="md"
+                    variant="dark"
+                    className="w-full justify-between"
+                  />
+                </div>
               </div>
             </div>
 
@@ -967,67 +996,34 @@ export default function ProductCategoriesSection() {
           </div>
         </div>
 
-        {/* ── BOTTOM CONTROLS & CATEGORY STRIP ── */}
-        <footer className="relative z-20 w-full max-w-7xl mx-auto px-6 pb-4 sm:pb-6 pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-zinc-200/80">
-          {/* Prev / Next controls */}
-          <div className="flex items-center gap-2 order-2 sm:order-1">
-            <button
-              onClick={() => {
-                const nextIdx = (activeIndex - 1 + PRODUCT_CATEGORIES.length) % PRODUCT_CATEGORIES.length;
-                selectCategory(nextIdx, true);
-              }}
-              className="p-1.5 rounded-full border border-zinc-200 bg-white/90 text-zinc-700 hover:text-black hover:bg-zinc-100 hover:border-zinc-300 transition-all shadow-2xs active:scale-95 cursor-pointer"
-              title="Previous Category"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              onClick={() => {
-                const nextIdx = (activeIndex + 1) % PRODUCT_CATEGORIES.length;
-                selectCategory(nextIdx, true);
-              }}
-              className="p-1.5 rounded-full border border-zinc-200 bg-white/90 text-zinc-700 hover:text-black hover:bg-zinc-100 hover:border-zinc-300 transition-all shadow-2xs active:scale-95 cursor-pointer"
-              title="Next Category"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-            <span className="text-[9.5px] font-mono uppercase text-zinc-400 font-semibold ml-1">
-              Navigate
-            </span>
-          </div>
+        {/* Spacer to provide bottom padding without affecting UI layout */}
+        <div className="h-10 sm:h-10 w-full flex-shrink-0 pointer-events-none" />
 
-          {/* Category Quick Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1 order-1 sm:order-2 max-w-full">
-            {PRODUCT_CATEGORIES.map((cat, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => selectCategory(idx, true)}
-                  className={`px-3 py-1.5 rounded-full font-mono text-[9px] tracking-wide uppercase transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
-                    isActive
-                      ? "bg-zinc-950 text-white font-bold shadow-md scale-105 border border-zinc-800"
-                      : "bg-white/90 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 border border-zinc-200/90 shadow-2xs"
-                  }`}
-                >
-                  <span
-                    className="w-1.5 h-1.5 rounded-full flex-shrink-0 transition-transform duration-300"
-                    style={{
-                      backgroundColor: cat.theme.color,
-                      transform: isActive ? "scale(1.25)" : "scale(1)",
-                      boxShadow: isActive ? `0 0 8px ${cat.theme.color}` : "none",
-                    }}
-                  />
-                  <span className="whitespace-nowrap">{cat.name.replace(" Umbrellas", "")}</span>
-                </button>
-              );
-            })}
-          </div>
-        </footer>
+        {/* ── MOBILE ONLY TITLE (Absolute Bottom) ── */}
+        <div className="absolute bottom-8 left-0 right-0 z-30 flex flex-col items-center justify-center pointer-events-none sm:hidden px-4">
+          <h3 className="text-[17px] font-black tracking-widest text-zinc-900 font-mono uppercase text-center drop-shadow-sm">
+            {activeCategory.name}
+          </h3>
+          <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-[#ed2690] mt-1.5 font-bold">
+            {activeCategory.tag}
+          </span>
+        </div>
+
+        {/* ── SLIDE INDICATORS (DOTS) FOR MOBILE/TABLET ── */}
+        <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center items-center gap-1.5 lg:hidden">
+          {PRODUCT_CATEGORIES.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => selectCategory(idx)}
+              className={`transition-all duration-500 rounded-full ${
+                activeIndex === idx
+                  ? "w-6 h-1.5 bg-[#ed2690]"
+                  : "w-1.5 h-1.5 bg-zinc-300/80 hover:bg-zinc-400"
+              }`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

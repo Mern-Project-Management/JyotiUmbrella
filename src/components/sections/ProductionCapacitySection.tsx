@@ -161,7 +161,7 @@ export default function ProductionCapacitySection() {
         {/* Main Light Card Container with Soft Pink Glow & Crisp Border */}
         <div
           ref={cardBoxRef}
-          className="max-w-5xl mx-auto rounded-3xl px-[30px] lg:px-[50px] py-20 sm:py-28"
+          className="max-w-5xl mx-auto rounded-3xl px-[30px] lg:px-[50px] py-8 sm:py-12"
         >
        
 

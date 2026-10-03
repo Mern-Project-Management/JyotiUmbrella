@@ -255,7 +255,7 @@ export default function QualityControlProcessSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 sm:py-28 px-[30px] lg:px-[50px] bg-transparent text-zinc-900 border-t border-zinc-200/90 overflow-hidden"
+      className="relative py-8 sm:py-12 px-[30px] lg:px-[50px] bg-transparent text-zinc-900 border-t border-zinc-200/90 overflow-hidden"
     >
       {/* Subtle architectural dot grid pattern for off-white theme */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />

@@ -112,24 +112,24 @@ function computeOrbitState(
 
 // ── Component ───────────────────────────────────────────────────────────────────
 export default function OurBrandsSection() {
-  const sectionRef      = useRef<HTMLElement>(null);
-  const pinRef          = useRef<HTMLDivElement>(null);
-  const brandCardRefs   = useRef<(HTMLDivElement | null)[]>([]);
-  const activeDotRefs   = useRef<(HTMLDivElement | null)[]>([]);
+  const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const brandCardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const activeDotRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeBrand, setActiveBrand] = useState<Brand>(BRANDS[0]);
   const activeBrandIdxRef = useRef(0);
-  const orbitRotRef       = useRef(0);
+  const orbitRotRef = useRef(0);
 
   // ── Orbit updater — called every scroll frame via GSAP, no React re-render ──
   const updateOrbit = useCallback((orbitRotation: number) => {
     orbitRotRef.current = orbitRotation;
-    const N  = BRANDS.length;
+    const N = BRANDS.length;
     const vw = window.innerWidth;
 
     // Find brand at front (max depth)
     let frontIdx = 0;
-    let maxDepth  = -Infinity;
+    let maxDepth = -Infinity;
     for (let i = 0; i < N; i++) {
       const { depth } = computeOrbitState(i, N, orbitRotation, vw);
       if (depth > maxDepth) { maxDepth = depth; frontIdx = i; }
@@ -157,7 +157,7 @@ export default function OurBrandsSection() {
     brandCardRefs.current.forEach((el, i) => {
       if (!el) return;
       const { x, y, zIndex, depth } = computeOrbitState(i, N, orbitRotation, vw);
-      
+
       // Clear, large, crisp scale at every angle with subtle front-facing pop
       const finalScale = depth > 0.4 ? 1.06 : 0.96;
       const finalOpacity = 1.0; // 100% visible and clear at every degree
@@ -183,13 +183,13 @@ export default function OurBrandsSection() {
   useEffect(() => {
     let animationId: number;
     let currentRotation = 0;
-    
+
     const ROTATION_SPEED = 0.006; // Increased rotation speed (doubled from 0.003)
 
     const animate = () => {
       // Continuous rotation without any holds
       currentRotation += ROTATION_SPEED;
-      
+
       updateOrbit(currentRotation);
       animationId = requestAnimationFrame(animate);
     };
@@ -207,13 +207,75 @@ export default function OurBrandsSection() {
     <section
       ref={sectionRef}
       id="our-brands"
-      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80"
-      style={{ height: "110vh" }}
+      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 z-30 lg:z-auto lg:h-[130vh]"
     >
-      {/* ── PINNED VIEWPORT ──────────────────────────────────────────────────── */}
+      {/* ── MOBILE SLIDER VIEWPORT (Hidden on desktop) ────────────────────────── */}
+      <div className="block lg:hidden w-full relative z-30 bg-[#f8fafc] pt-20 pb-24 overflow-hidden">
+        <div className="px-6 mb-10">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="w-5 h-px bg-[#ed2690]" />
+            <span className="text-[10px] font-mono tracking-[0.3em] uppercase font-bold text-zinc-500">
+              03 — House of Brands
+            </span>
+          </div>
+          <h2 className="text-3xl font-light tracking-tight text-zinc-950 leading-tight">
+            One umbrella.<br />
+            <strong className="font-black text-black">Multiple identities.</strong>
+          </h2>
+        </div>
+
+        <style dangerouslySetInnerHTML={{ __html: `
+          @keyframes slide-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+          }
+          @keyframes slide-right {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(0); }
+          }
+          .animate-slide-left {
+            animation: slide-left 25s linear infinite;
+          }
+          .animate-slide-right {
+            animation: slide-right 25s linear infinite;
+          }
+        `}} />
+
+        <div className="flex flex-col gap-6">
+          {/* Row 1: Slide Left */}
+          <div className="flex overflow-hidden w-full group">
+            {[1, 2].map((group) => (
+              <div key={`row1-${group}`} className="flex animate-slide-left shrink-0 gap-4 pr-4">
+                {BRANDS.map((brand, i) => (
+                  <div key={`${brand.id}-${i}`} className="shrink-0 w-[142px] h-[72px] flex items-center justify-center p-1.5 rounded-xl bg-white border border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain scale-125" style={{ maxWidth: "136px", maxHeight: "66px" }} loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Row 2: Slide Right */}
+          <div className="flex overflow-hidden w-full group">
+            {[1, 2].map((group) => (
+              <div key={`row2-${group}`} className="flex animate-slide-right shrink-0 gap-4 pr-4">
+                {[...BRANDS].reverse().map((brand, i) => (
+                  <div key={`${brand.id}-${i}`} className="shrink-0 w-[142px] h-[72px] flex items-center justify-center p-1.5 rounded-xl bg-white border border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain scale-125" style={{ maxWidth: "136px", maxHeight: "66px" }} loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── DESKTOP PINNED VIEWPORT ──────────────────────────────────────────────────── */}
       <div
         ref={pinRef}
-        className="sticky top-0 w-full h-screen overflow-hidden bg-[#f8fafc]"
+        className="hidden lg:block sticky top-0 w-full h-screen overflow-hidden bg-[#f8fafc]"
       >
 
         {/* ── BACKGROUND LAYER ─────────────────────────────────────────────── */}
@@ -269,7 +331,7 @@ export default function OurBrandsSection() {
         >
           {/* Main orbit ellipse centered at 65% (130/200), 58% (58/100) */}
           <ellipse
-            cx="130" cy="65"
+            cx="140" cy="65"
             rx="54" ry="19"
             fill="none"
             stroke="rgba(0,0,0,0.09)"
@@ -291,7 +353,7 @@ export default function OurBrandsSection() {
         </svg>
 
         {/* ── SECTION HEADER (top) ─────────────────────────────────────────── */}
-        <header className="absolute top-0 left-0 right-0 z-40 pt-20 sm:pt-24 lg:pt-28">
+        <header className="absolute top-0 left-0 right-0 z-40 py-10 sm:py-16 lg:py-16">
           <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex items-start justify-between">
             {/* Left: label + headline */}
             <div>
@@ -305,7 +367,7 @@ export default function OurBrandsSection() {
                   03 — House of Brands
                 </span>
               </div>
-              <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
+              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-8">
                 <AnimatedTextTitle text="One umbrella." textColor="#18181b" />
                 <br />
                 <strong className="font-black text-black">
@@ -325,7 +387,7 @@ export default function OurBrandsSection() {
         {/* ── BRAND LOGOS ORBIT (Solar System Style - shifted down to 58%) ── */}
         <div
           id="brand-orbit-center"
-          className="absolute pointer-events-none"
+          className="absolute mb-20 pointer-events-none"
           style={{ top: "65%", left: "65%" }}
           aria-label="Brand orbit"
         >
@@ -336,8 +398,8 @@ export default function OurBrandsSection() {
               ref={(el) => {
                 brandCardRefs.current[i] = el;
               }}
-              className="absolute"
-              style={{ 
+              className="absolute pb-5"
+              style={{
                 willChange: "transform, opacity",
                 transform: "translate(-50%, -50%)"
               }}

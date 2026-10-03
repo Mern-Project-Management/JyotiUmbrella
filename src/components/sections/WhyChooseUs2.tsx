@@ -202,7 +202,7 @@ export default function WhyChooseUs2() {
             </div>
 
             {/* Heading — Single row */}
-            <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-8">
               <AnimatedTextTitle text="Why" textColor="#18181b" />{" "}
               <strong className="font-black text-black">
                 <AnimatedTextTitle text="Choose Us." textColor="#09090b" delay={0.2} />

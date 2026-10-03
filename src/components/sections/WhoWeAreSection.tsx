@@ -79,7 +79,7 @@ export default function WhoWeAreSection() {
       <div className="relative z-30 w-full max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Editorial Content (6 cols) */}
-          <div ref={contentRef} className="lg:col-span-6 flex flex-col justify-center">
+          <div ref={contentRef} className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center">
             <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 flex items-center gap-3">
               <span className="w-6 h-px bg-[#ed2690]" />
               <span className="font-bold">01 — WHO WE ARE</span>
@@ -129,7 +129,7 @@ export default function WhoWeAreSection() {
           </div>
 
           {/* Right Column: 3D Umbrella Focus Area (6 cols) */}
-          <div className="lg:col-span-6 min-h-[380px] lg:min-h-[540px] pointer-events-none flex items-center justify-center relative">
+          <div className="order-1 lg:order-2 lg:col-span-6 min-h-[240px] sm:min-h-[320px] lg:min-h-[540px] pointer-events-none flex items-center justify-center relative">
             {/* Visual spacer where the persistent 3D umbrella floats seamlessly on the right */}
             <div className="text-center opacity-0 select-none">
               [3D Model Floating Right]

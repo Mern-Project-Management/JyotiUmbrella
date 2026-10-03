@@ -303,7 +303,7 @@ export default function FacilityCapabilities3D() {
     <section
       ref={containerRef}
       id="facility-capabilities-3d"
-      className="relative w-full lg:min-h-screen bg-transparent text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-20 sm:py-28 px-[30px] lg:px-[50px] select-none z-10"
+      className="relative w-full lg:min-h-screen bg-transparent text-zinc-900 overflow-hidden flex flex-col justify-center items-center py-8 sm:py-12 px-[30px] lg:px-[50px] select-none z-10"
     >
       {/* Background Soft Studio Ambient Radial Glow */}
       <div
