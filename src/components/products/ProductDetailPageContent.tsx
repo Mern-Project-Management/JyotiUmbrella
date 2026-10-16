@@ -210,38 +210,19 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                       </span>
                     </div>
 
-                    {/* Pricing Block */}
-                    <div className="mb-5 p-3 sm:p-4 rounded-xl bg-zinc-50 border border-zinc-200/90">
-                      <div className="flex items-baseline gap-2 mb-0.5">
-                        <span className="text-xl sm:text-2xl font-black text-zinc-900">
-                          ₹{product.price}
+                    {/* Commercial Pricing on Request Badge */}
+                    <div className="mb-5 p-3 sm:p-4 rounded-xl bg-pink-50/60 border border-pink-200/80 flex items-center justify-between">
+                      <div>
+                        <span className="text-xs font-bold text-zinc-900 block">
+                          Wholesale &amp; Corporate Pricing
                         </span>
-                        <span className="text-[12px] sm:text-[13px] text-zinc-400 line-through">₹{product.mrp}</span>
-                        <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-[4px] border border-emerald-200">
-                          {product.discount}
+                        <span className="text-[11px] text-zinc-600 block mt-0.5">
+                          Tiered volume rates provided on formal commercial RFQ / Quotation
                         </span>
                       </div>
-                      <span className="text-[10px] text-zinc-500 block mb-3">
-                        Inclusive of all manufacturing taxes • Free shipping on qualifying bulk orders
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#ed2690] bg-white px-2.5 py-1 rounded-md border border-pink-200 shrink-0">
+                        Price On Request
                       </span>
-
-                      {/* Bulk Tier Rates */}
-                      <div className="border-t border-zinc-200 pt-2.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-700 block mb-1.5">
-                          Tiered Commercial Wholesale Pricing:
-                        </span>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                          <div className="p-2 rounded-lg bg-white border border-zinc-200 text-center">
-                            <span className="text-[11px] font-bold text-zinc-800 block">{product.bulkPricing.tier1}</span>
-                          </div>
-                          <div className="p-2 rounded-lg bg-white border border-zinc-200 text-center">
-                            <span className="text-[11px] font-bold text-zinc-800 block">{product.bulkPricing.tier2}</span>
-                          </div>
-                          <div className="p-2 rounded-lg bg-pink-50 border border-pink-200 text-center">
-                            <span className="text-[11px] font-bold text-[#ed2690] block">{product.bulkPricing.tier3}</span>
-                          </div>
-                        </div>
-                      </div>
                     </div>
 
                     {/* Color Swatches */}
@@ -653,7 +634,7 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                       </div>
 
                       <div className="pt-2 border-t border-zinc-100 flex items-center justify-between">
-                        <span className="font-black text-zinc-900 text-xs">₹{rel.price}</span>
+                        <span className="font-semibold text-zinc-500 text-[11px]">B2B Wholesale</span>
                         <Link
                           href={`/${rel.category}/${rel.slug}`}
                           className="text-[10px] font-bold text-[#ed2690] hover:text-[#cf2680] flex items-center gap-1"

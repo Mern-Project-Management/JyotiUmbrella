@@ -3,10 +3,11 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ChevronRight, Menu, X, ChevronDown, Building2, MapPin, Sliders, ArrowRight, Layers } from "lucide-react";
+import { Sparkles, ChevronRight, Menu, X, ChevronDown, Building2, MapPin, Sliders, ArrowRight, Layers, Factory, Tag } from "lucide-react";
 import { PRODUCT_CATEGORIES } from "@/data/productCategoriesData";
 import { ALL_PRODUCTS } from "@/data/productsData";
 import InquireButton from "@/components/ui/InquireButton";
+import { useCatalogueModal } from "@/context/CatalogueModalContext";
 
 const MEGA_MENU_COLUMNS = [
   {
@@ -46,6 +47,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
+  const { openModal: openCatalogueModal } = useCatalogueModal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreInfoDropdownOpen, setMoreInfoDropdownOpen] = useState(false);
@@ -324,24 +326,10 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           </div>
 
           <Link
-            href="/brands"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
+            href="/corporate-solutions"
+            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all whitespace-nowrap"
           >
-            Brands
-          </Link>
-
-          <Link
-            href="/manufacturing"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
-          >
-            Manufacturing
-          </Link>
-          
-          <Link
-            href="/blogs"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
-          >
-            Blogs
+            Corporate Solutions
           </Link>
 
           <Link
@@ -387,11 +375,57 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                 className="normal-case bg-white/95 backdrop-blur-2xl border border-zinc-200/90 rounded-2xl shadow-2xl shadow-zinc-900/10 overflow-hidden text-zinc-900 p-2 overscroll-contain"
               >
                 <div className="px-3 pt-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-600 flex items-center justify-between">
-                  <span>Corporate & Services</span>
+                  <span>Explore Jyoti</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
                 </div>
 
                 <div className="space-y-1">
+                  <Link
+                    href="/brands"
+                    onClick={() => setMoreInfoDropdownOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600 group-hover/link:scale-105 transition-transform">
+                      <Tag className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
+                          Our Brands
+                        </span>
+                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+                          Label
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
+                        Signature collections &amp; consumer brand identities
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href="/manufacturing"
+                    onClick={() => setMoreInfoDropdownOpen(false)}
+                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 group-hover/link:scale-105 transition-transform">
+                      <Factory className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
+                          Manufacturing
+                        </span>
+                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
+                          Facility
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
+                        Advanced machinery, CNC bending &amp; QC lab
+                      </p>
+                    </div>
+                  </Link>
+
                   <Link
                     href="/corporate-solutions"
                     onClick={() => setMoreInfoDropdownOpen(false)}
@@ -403,14 +437,14 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
                         <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
-                          Corporate Solutions
+                          Corporate &amp; Custom Solutions
                         </span>
                         <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-pink-50 text-[#ed2690]">
                           B2B
                         </span>
                       </div>
                       <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
-                        Custom branding & bulk enterprise gifting
+                        Bespoke OEM, corporate logo branding &amp; customization
                       </p>
                     </div>
                   </Link>
@@ -437,38 +471,21 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                       </p>
                     </div>
                   </Link>
-
-                  <Link
-                    href="/customize-umbrella"
-                    onClick={() => setMoreInfoDropdownOpen(false)}
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 group-hover/link:scale-105 transition-transform">
-                      <Sliders className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
-                          Customize Umbrella
-                        </span>
-                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
-                          Custom
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
-                        Tailored frames, fabrics, handles & prints
-                      </p>
-                    </div>
-                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </nav>
 
-        {/* CTA Button - Inquire Now in brand theme layout */}
+        {/* CTA Button - Download Catalogue */}
         <div className="hidden lg:flex items-center gap-4">
-          <InquireButton href="/contact-us" text="Inquire Now" size="md" variant="pink" className="!pl-4 !pr-1.5" />
+          <InquireButton
+            onClick={() => openCatalogueModal()}
+            text="Catalogue"
+            size="md"
+            variant="pink"
+            className="!pl-4 !pr-2"
+          />
         </div>
 
         {/* Mobile Header Quick Actions */}
@@ -510,27 +527,11 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           </Link>
 
           <Link
-            href="/brands"
+            href="/corporate-solutions"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
-            Brands
-          </Link>
-
-          <Link
-            href="/manufacturing"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
-          >
-            Manufacturing
-          </Link>
-
-          <Link
-            href="/blogs"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
-          >
-            Blogs
+            Corporate Solutions
           </Link>
 
           <Link
@@ -546,11 +547,25 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
               More Info
             </div>
             <Link
+              href="/brands"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
+            >
+              Our Brands
+            </Link>
+            <Link
+              href="/manufacturing"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
+            >
+              Manufacturing
+            </Link>
+            <Link
               href="/corporate-solutions"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
             >
-              Corporate Solutions
+              Corporate &amp; Custom Solutions
             </Link>
             <Link
               href="/india-presence"
@@ -559,23 +574,18 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
             >
               India Presence
             </Link>
-            <Link
-              href="/customize-umbrella"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
-            >
-              Customize Umbrella
-            </Link>
           </div>
 
           <div className="pt-3 pb-8">
             <InquireButton
-              href="/contact-us"
-              text="Inquire Now"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openCatalogueModal();
+              }}
+              text="Download Catalogue"
               size="lg"
               className="w-full justify-between text-sm"
               variant="pink"
-              onClick={() => setMobileMenuOpen(false)}
             />
           </div>
         </div>

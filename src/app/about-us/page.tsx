@@ -7,6 +7,7 @@ import { Users } from "lucide-react";
 import AboutOverviewSection from "@/components/about/AboutOverviewSection";
 import AboutPurposePillarsSection from "@/components/about/AboutPurposePillarsSection";
 import AboutStatsStripSection from "@/components/about/AboutStatsStripSection";
+import AboutHistorySection from "@/components/about/AboutHistorySection";
 
 export default function AboutUsPage() {
   return (
@@ -36,9 +37,12 @@ export default function AboutUsPage() {
     
         {/* 3. Panoramic Stats Counter Strip */}
         <AboutStatsStripSection />
+
         {/* 2. Purpose & Pillars (Mission, Vision, Core Values) Section */}
         <AboutPurposePillarsSection />
 
+        {/* 4. Company Heritage & History Timeline (1974 - Present) */}
+        <AboutHistorySection />
       </main>
 
       <FooterNew />

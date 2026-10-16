@@ -9,15 +9,18 @@ import {
   ShieldCheck,
   Clock,
   RefreshCw,
+  Download,
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import InquireButton from "@/components/ui/InquireButton";
 import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
+import { useCatalogueModal } from "@/context/CatalogueModalContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function CtaNewSection() {
+  const { openModal: openCatalogueModal } = useCatalogueModal();
   const sectionRef = useRef<HTMLElement>(null);
   const formCardRef = useRef<HTMLDivElement>(null);
 
@@ -116,9 +119,20 @@ export default function CtaNewSection() {
           </strong>
         </h2>
 
-        <p className="text-[14px] sm:text-[15px] text-zinc-600 max-w-lg mx-auto font-normal mb-8 leading-relaxed">
+        <p className="text-[14px] sm:text-[15px] text-zinc-600 max-w-lg mx-auto font-normal mb-6 leading-relaxed">
           Request custom wholesale catalog pricing and tailored quotations for corporate gifting, bulk supply, or bespoke brand manufacturing.
         </p>
+
+        {/* Download Catalogue Action */}
+        <div className="mb-8">
+          <InquireButton
+            onClick={() => openCatalogueModal()}
+            text="Download Full Catalogue PDF"
+            icon={Download}
+            variant="dark"
+            size="md"
+          />
+        </div>
 
         {/* ── Centered Form Container (Compact) ── */}
         <div className="w-full max-w-3xl mx-auto mb-8 text-left">

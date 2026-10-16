@@ -13,8 +13,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import InquireButton from "@/components/ui/InquireButton";
+import { useCatalogueModal } from "@/context/CatalogueModalContext";
 
 export default function FooterNew() {
+  const { openModal: openCatalogueModal } = useCatalogueModal();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
 
@@ -39,15 +41,15 @@ export default function FooterNew() {
   ];
 
   const b2bLinks = [
-    { label: "Corporate Solutions", url: "/corporate-solutions" },
-    { label: "Customize Umbrella", url: "/customize-umbrella" },
+    { label: "Corporate & Custom Solutions", url: "/corporate-solutions" },
     { label: "Manufacturing Unit", url: "/manufacturing" },
     { label: "Pan-India Presence", url: "/india-presence" },
     { label: "Our Brands", url: "/brands" },
+    { label: "Download Catalogue", url: "/contact-us?subject=Catalogue Download Request" },
   ];
 
   const resourceLinks = [
-    { label: "Stories & Insights", url: "/blogs" },
+    { label: "All Blogs & Articles", url: "/blogs" },
     { label: "Umbrella Care Tips", url: "/blogs/cleaning-tips-for-home" },
     { label: "Selection Guide", url: "/blogs/how-to-choose-the-right-umbrella" },
     { label: "Style & Trends", url: "/blogs/umbrella-fashion-trends" },
@@ -189,22 +191,32 @@ export default function FooterNew() {
             <ul className="space-y-2.5 text-xs sm:text- xs">
               {b2bLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Link
-                    href={link.url}
-                    className="text-zinc-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-150"
-                  >
-                    {link.label}
-                  </Link>
+                  {link.label === "Download Catalogue" ? (
+                    <button
+                      type="button"
+                      onClick={() => openCatalogueModal()}
+                      className="text-zinc-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-150 cursor-pointer text-left"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.url}
+                      className="text-zinc-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-150"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4: Resources & Knowledge (lg:col-span-2) */}
+          {/* Column 4: Blogs & Articles (lg:col-span-2) */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
-              <span>Storm Journal</span>
+              <span>Blogs &amp; Insights</span>
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-xs">
               {resourceLinks.map((link, idx) => (

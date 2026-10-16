@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import { CatalogueModalProvider } from "@/context/CatalogueModalContext";
+import CatalogueRequestModal from "@/components/modals/CatalogueRequestModal";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,7 +29,10 @@ export default function RootLayout({
       className={`${inter.variable} antialiased`}
     >
       <body className={`${inter.className} font-sans min-h-screen flex flex-col bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white`}>
-        <SmoothScroll>{children}</SmoothScroll>
+        <CatalogueModalProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+          <CatalogueRequestModal />
+        </CatalogueModalProvider>
       </body>
     </html>
   );

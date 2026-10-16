@@ -50,7 +50,7 @@ export default function AboutPurposePillarsSection() {
   }, []);
 
   return (
-    <section className="w-full sm:py-28 py-20">
+    <section className="w-full py-12 sm:py-16">
       <div className="w-full max-w-[1408px] mx-auto px-6 md:px-12">
         {/* Header with Hyginelab-style Character Text Spring Animation */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
