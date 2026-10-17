@@ -3,44 +3,102 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ChevronRight, Menu, X, ChevronDown, Building2, MapPin, Sliders, ArrowRight, Layers, Factory, Tag } from "lucide-react";
+import { Sparkles, ChevronRight, Menu, X, ChevronDown, Building2, Sliders, ArrowRight, Layers } from "lucide-react";
 import { PRODUCT_CATEGORIES } from "@/data/productCategoriesData";
 import { ALL_PRODUCTS } from "@/data/productsData";
 import InquireButton from "@/components/ui/InquireButton";
 import { useCatalogueModal } from "@/context/CatalogueModalContext";
 
-const MEGA_MENU_COLUMNS = [
+export interface BrandDropdownData {
+  brand: string;
+  displayName: string;
+  tagline: string;
+  badge: string;
+  badgeBg: string;
+  categories: {
+    men: string[];
+    women: string[];
+    kids: string[];
+  };
+  isComingSoon?: boolean;
+}
+
+const BRAND_PRODUCTS_MENU: BrandDropdownData[] = [
   {
-    slug: "automatic-umbrellas",
-    name: "Automatic Umbrellas",
-    badge: "Performance",
+    brand: "eseries",
+    displayName: "ESERIES",
+    tagline: "Executive Precision Umbrellas",
+    badge: "Flagship",
     badgeBg: "bg-zinc-900 text-white",
-    count: 18,
+    categories: {
+      men: [
+        "2 FOLD",
+        "3 FOLD MANUAL",
+        "3 FOLD 10 RIBS",
+        "3 FOLD OVERSIZE",
+        "AOC",
+        "FRP LONG",
+      ],
+      women: [
+        "2 FOLD",
+        "3 FOLD MANUAL",
+        "3 FOLD 10 RIBS",
+        "3 FOLD OVERSIZE",
+        "AOC",
+        "FRP LONG",
+      ],
+      kids: [
+        "LONG",
+      ],
+    },
   },
   {
-    slug: "compact-umbrellas",
-    name: "Compact Umbrellas",
-    badge: "Everyday Carry",
+    brand: "vevey",
+    displayName: "VEVEY",
+    tagline: "Swiss Precision & Everyday Elegance",
+    badge: "Premium",
     badgeBg: "bg-[#ed2690] text-white",
-    count: 24,
+    categories: {
+      men: [
+        "2 FOLD",
+        "3 FOLD MANUAL",
+        "3 FOLD AUTO",
+        "3 FOLD OVERSIZE",
+        "FRP LONG",
+      ],
+      women: [
+        "2 FOLD",
+        "3 FOLD MANUAL",
+        "3 FOLD AUTO",
+        "3 FOLD OVERSIZE",
+      ],
+      kids: [
+        "LONG",
+        "2 FOLD",
+        "3 FOLD",
+      ],
+    },
   },
   {
-    slug: "folding-umbrellas",
-    name: "Folding Umbrellas",
-    badge: "Commuter Flex",
-    badgeBg: "bg-blue-600 text-white",
-    count: 16,
-  },
-  {
-    slug: "golf-umbrellas",
-    name: "Golf Umbrellas",
-    badge: "Sport & Tour",
-    badgeBg: "bg-emerald-700 text-white",
-    count: 12,
+    brand: "kidrella",
+    displayName: "KIDRELLA",
+    tagline: "Where Fun Meets Protection",
+    badge: "Kids Specialist",
+    badgeBg: "bg-amber-500 text-white",
+    categories: {
+      men: [],
+      women: [],
+      kids: [
+        "SAFETY LONG",
+        "2 FOLD COMPACT",
+        "3 FOLD AUTO POP",
+        "MAGIC COLOR PRINT",
+        "REFLECTIVE CANOPY",
+      ],
+    },
+    isComingSoon: true,
   },
 ];
-
-
 
 interface NavbarProps {
   forceSolid?: boolean;
@@ -50,20 +108,16 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
   const { openModal: openCatalogueModal } = useCatalogueModal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreInfoDropdownOpen, setMoreInfoDropdownOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [isHomePage, setIsHomePage] = useState(false);
 
   const productsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const moreInfoTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const productsScrollRef = useRef<HTMLDivElement | null>(null);
-  const moreInfoScrollRef = useRef<HTMLDivElement | null>(null);
 
   // Smooth hover handlers with grace delay
   const handleProductsEnter = () => {
     if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
-    if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
-    setMoreInfoDropdownOpen(false);
     setProductsDropdownOpen(true);
   };
 
@@ -74,24 +128,9 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
     }, 180);
   };
 
-  const handleMoreInfoEnter = () => {
-    if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
-    if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
-    setProductsDropdownOpen(false);
-    setMoreInfoDropdownOpen(true);
-  };
-
-  const handleMoreInfoLeave = () => {
-    if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
-    moreInfoTimeoutRef.current = setTimeout(() => {
-      setMoreInfoDropdownOpen(false);
-    }, 180);
-  };
-
   // Prevent wheel events inside dropdown from scrolling the outer window
   useEffect(() => {
     const el = productsScrollRef.current;
-    const el2 = moreInfoScrollRef.current;
 
     const createWheelHandler = (targetEl: HTMLDivElement) => (e: WheelEvent) => {
       e.stopPropagation();
@@ -104,14 +143,10 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
     };
 
     const onWheel1 = el ? createWheelHandler(el) : null;
-    const onWheel2 = el2 ? createWheelHandler(el2) : null;
-
     if (el && onWheel1) el.addEventListener("wheel", onWheel1, { passive: false });
-    if (el2 && onWheel2) el2.addEventListener("wheel", onWheel2, { passive: false });
 
     return () => {
       if (el && onWheel1) el.removeEventListener("wheel", onWheel1);
-      if (el2 && onWheel2) el2.removeEventListener("wheel", onWheel2);
     };
   }, []);
 
@@ -121,14 +156,12 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
       const target = e.target as HTMLElement;
       if (!target.closest("[data-nav-dropdown]")) {
         setProductsDropdownOpen(false);
-        setMoreInfoDropdownOpen(false);
       }
     };
     document.addEventListener("click", handleClickOutside);
     return () => {
       document.removeEventListener("click", handleClickOutside);
       if (productsTimeoutRef.current) clearTimeout(productsTimeoutRef.current);
-      if (moreInfoTimeoutRef.current) clearTimeout(moreInfoTimeoutRef.current);
     };
   }, []);
 
@@ -196,17 +229,17 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-[12px] xl:text-[14px] font-semibold tracking-wide uppercase text-zinc-800">
+        <nav className="relative hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] xl:text-[14px] font-semibold tracking-wide uppercase text-zinc-800">
           <Link
             href="/about-us"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
+            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all whitespace-nowrap"
           >
             About Us
           </Link>
           
           {/* Products Dropdown */}
           <div
-            className="relative"
+            className="static"
             data-nav-dropdown="true"
             onMouseEnter={handleProductsEnter}
             onMouseLeave={handleProductsLeave}
@@ -216,6 +249,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
               href="/products"
               onClick={(e) => {
                 if (window.innerWidth >= 768) {
+                  e.preventDefault();
                   setProductsDropdownOpen((prev) => !prev);
                 }
               }}
@@ -231,10 +265,10 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
               />
             </Link>
 
-            {/* Mega Menu Dropdown Container with seamless hit bridge */}
+            {/* Mega Menu Dropdown Container spanning between About Us and More Info */}
             <div
               data-lenis-prevent="true"
-              className={`absolute top-full left-1/2 -translate-x-[26%] sm:-translate-x-[28%] lg:-translate-x-[30%] xl:-translate-x-[32%] pt-2.5 w-[920px] lg:w-[1000px] xl:w-[1060px] max-w-[calc(100vw-32px)] z-50 transition-all duration-200 ease-out origin-top ${
+              className={`absolute top-full left-0 right-0 w-full pt-2.5 z-50 transition-all duration-200 ease-out origin-top ${
                 productsDropdownOpen
                   ? "opacity-100 visible scale-100 translate-y-0 pointer-events-auto"
                   : "opacity-0 invisible scale-[0.98] -translate-y-1.5 pointer-events-none"
@@ -244,86 +278,190 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                 {/* Top Subtle Brand Gradient Stripe */}
                 <div className="h-[3px] w-full bg-gradient-to-r from-[#ed2690] via-purple-600 to-blue-600" />
 
-                {/* 4-Column Layout */}
-                <div className="grid grid-cols-4 divide-x divide-zinc-100 p-6 lg:p-7 bg-white">
-                  {MEGA_MENU_COLUMNS.map((col) => {
-                    const colProducts = ALL_PRODUCTS.filter(
-                      (p) => p.category === col.slug
-                    ).slice(0, 5);
+                {/* 3-Brand Grid Layout constrained between About Us and More Info */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200/70 p-4 lg:p-5 bg-white">
+                  {BRAND_PRODUCTS_MENU.map((brand, idx) => (
+                    <div
+                      key={brand.brand}
+                      className={`${
+                        idx === 0
+                          ? "lg:pr-4"
+                          : idx === 1
+                          ? "lg:px-4 pt-3 lg:pt-0"
+                          : "lg:pl-4 pt-3 lg:pt-0"
+                      } flex flex-col justify-between`}
+                    >
+                      <div>
+                        {/* Brand Top Header */}
+                        <div className="flex items-center justify-between gap-1.5 pb-2.5 mb-3 border-b border-zinc-100">
+                          <span className="text-base font-black tracking-wider text-zinc-950 font-mono">
+                            {brand.displayName}
+                          </span>
 
-                    return (
-                      <div
-                        key={col.slug}
-                        className="px-4 lg:px-5 first:pl-0 last:pr-0 flex flex-col justify-between"
-                      >
-                        <div>
-                          {/* Top Row: Category Pill Badge (Left) + View All (Right) */}
-                          <div className="flex items-center justify-between gap-1.5 mb-3">
-                            <span
-                              className={`px-2.5 py-0.5 rounded text-[11px] font-bold tracking-wide uppercase shadow-xs ${col.badgeBg}`}
-                            >
-                              {col.badge}
+                          {brand.isComingSoon ? (
+                            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full shrink-0">
+                              Coming Soon
                             </span>
+                          ) : (
                             <Link
-                              href={`/${col.slug}`}
+                              href={`/products?brand=${brand.brand}`}
                               onClick={() => setProductsDropdownOpen(false)}
-                              className="group/va inline-flex items-center gap-1 text-[12px] font-bold text-[#ed2690] hover:text-black transition-colors"
+                              className="group/brand inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#ed2690] hover:text-black transition-colors shrink-0"
                             >
-                              <span>View All</span>
-                              <span className="transition-transform duration-200 group-hover/va:translate-x-0.5">
+                              <span>All {brand.displayName}</span>
+                              <span className="transition-transform duration-200 group-hover/brand:translate-x-0.5">
                                 →
                               </span>
                             </Link>
-                          </div>
-
-                          {/* Category Heading */}
-                          <Link
-                            href={`/${col.slug}`}
-                            onClick={() => setProductsDropdownOpen(false)}
-                            className="block text-[16px] font-bold text-zinc-950 hover:text-[#ed2690] transition-colors leading-tight mb-3 truncate"
-                            title={col.name}
-                          >
-                            {col.name}
-                          </Link>
-
-                          {/* Horizontal Divider Line */}
-                          <div className="h-px w-full bg-zinc-200/80 mb-3" />
-
-                          {/* Product List */}
-                          <div className="space-y-1">
-                            {/* All [Category] ([Count]) */}
-                            <Link
-                              href={`/${col.slug}`}
-                              onClick={() => setProductsDropdownOpen(false)}
-                              className="block text-[13px] font-bold text-zinc-900 hover:text-[#ed2690] transition-colors py-1 truncate"
-                              title={`All ${col.name} (${col.count})`}
-                            >
-                              All {col.name} ({col.count})
-                            </Link>
-
-                            {/* First 5 Products under this Category */}
-                            {colProducts.map((product) => (
-                              <Link
-                                key={product.id}
-                                href={`/${col.slug}/${product.slug}`}
-                                onClick={() => setProductsDropdownOpen(false)}
-                                className="block text-[12.5px] text-zinc-600 hover:text-[#ed2690] hover:translate-x-1 transition-all py-1 truncate leading-relaxed font-normal"
-                                title={product.name}
-                              >
-                                {product.name}
-                              </Link>
-                            ))}
-                          </div>
+                          )}
                         </div>
+
+                        {/* Brand Categories */}
+                        {brand.isComingSoon ? (
+                          <div className="flex flex-col justify-between h-[calc(100%-44px)]">
+                            <div>
+                              <div className="flex items-center gap-1.5 mb-2 pb-1 border-b border-zinc-100">
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-600">
+                                  KIDS &amp; YOUTH SERIES
+                                </span>
+                              </div>
+                              <ul className="space-y-1.5 mb-3">
+                                {brand.categories.kids.map((item) => (
+                                  <li key={item}>
+                                    <span
+                                      className="text-[11px] font-medium text-zinc-600 flex items-center gap-2 py-0.5"
+                                      title={item}
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                                      <span className="truncate">{item}</span>
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-amber-900 mt-2">
+                              <p className="text-[10px] text-amber-900/90 leading-relaxed font-normal">
+                                Kidrella brand &amp; products launching soon. Dedicated children&apos;s collection with safety tips and fun themes.
+                              </p>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-2 gap-2.5">
+                            {/* Sub-column 1: MEN */}
+                            <div>
+                              <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
+                                  MEN
+                                </span>
+                              </div>
+                              <ul className="space-y-1">
+                                {brand.categories.men.map((item) => (
+                                  <li key={item}>
+                                    <Link
+                                      href={`/products?brand=${brand.brand}&gender=men&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                      onClick={() => setProductsDropdownOpen(false)}
+                                      className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:translate-x-0.5 transition-all block py-0.5 truncate"
+                                      title={item}
+                                    >
+                                      {item}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* Sub-column 2: WOMEN & KIDS */}
+                            <div className="space-y-2.5">
+                              {/* WOMEN */}
+                              <div>
+                                <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
+                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
+                                    WOMEN
+                                  </span>
+                                </div>
+                                <ul className="space-y-1">
+                                  {brand.categories.women.map((item) => (
+                                    <li key={item}>
+                                      <Link
+                                        href={`/products?brand=${brand.brand}&gender=women&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                        onClick={() => setProductsDropdownOpen(false)}
+                                        className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:translate-x-0.5 transition-all block py-0.5 truncate"
+                                        title={item}
+                                      >
+                                        {item}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              {/* KIDS */}
+                              {brand.categories.kids.length > 0 && (
+                                <div>
+                                  <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
+                                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
+                                      KIDS
+                                    </span>
+                                  </div>
+                                  <ul className="space-y-1">
+                                    {brand.categories.kids.map((item) => (
+                                      <li key={item}>
+                                        <Link
+                                          href={`/products?brand=${brand.brand}&gender=kids&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                          onClick={() => setProductsDropdownOpen(false)}
+                                          className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:translate-x-0.5 transition-all block py-0.5 truncate"
+                                          title={item}
+                                        >
+                                          {item}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    );
-                  })}
+                    </div>
+                  ))}
                 </div>
 
-
+                {/* Bottom Bar */}
+                <div className="px-4 py-2.5 bg-zinc-50 border-t border-zinc-100 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2 text-zinc-500 min-w-0">
+                    <Sparkles className="w-3.5 h-3.5 text-[#ed2690] shrink-0" />
+                    <span className="text-[11px] truncate">
+                      Precision umbrella manufacturing collections
+                    </span>
+                  </div>
+                  <Link
+                    href="/products"
+                    onClick={() => setProductsDropdownOpen(false)}
+                    className="font-bold text-zinc-900 hover:text-[#ed2690] transition-colors inline-flex items-center gap-1 shrink-0 text-[11px]"
+                  >
+                    <span>View All</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
+
+          <Link
+            href="/brands"
+            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all whitespace-nowrap"
+          >
+            Brands
+          </Link>
+
+          <Link
+            href="/manufacturing"
+            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all whitespace-nowrap"
+          >
+            Manufacturing
+          </Link>
 
           <Link
             href="/corporate-solutions"
@@ -334,147 +472,10 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
 
           <Link
             href="/contact-us"
-            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all"
+            className="hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] transition-all whitespace-nowrap"
           >
             Contact Us
           </Link>
-          
-          {/* More Info Dropdown */}
-          <div
-            className="relative"
-            data-nav-dropdown="true"
-            onMouseEnter={handleMoreInfoEnter}
-            onMouseLeave={handleMoreInfoLeave}
-          >
-            <button
-              onClick={() => setMoreInfoDropdownOpen((prev) => !prev)}
-              className={`flex items-center gap-1.5 py-1 transition-colors hover:text-black hover:underline underline-offset-4 decoration-[#ed2690] cursor-pointer ${
-                moreInfoDropdownOpen ? "text-[#ed2690]" : ""
-              }`}
-            >
-              <span>More Info</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                  moreInfoDropdownOpen ? "rotate-180 text-[#ed2690]" : "text-zinc-500"
-                }`}
-              />
-            </button>
-
-            {/* Dropdown Container with seamless hit bridge */}
-            <div
-              data-lenis-prevent="true"
-              className={`absolute top-full right-0 pt-2 w-80 z-50 transition-all duration-200 ease-out origin-top-right ${
-                moreInfoDropdownOpen
-                  ? "opacity-100 visible scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 invisible scale-[0.97] -translate-y-1.5 pointer-events-none"
-              }`}
-            >
-              <div
-                ref={moreInfoScrollRef}
-                data-lenis-prevent="true"
-                className="normal-case bg-white/95 backdrop-blur-2xl border border-zinc-200/90 rounded-2xl shadow-2xl shadow-zinc-900/10 overflow-hidden text-zinc-900 p-2 overscroll-contain"
-              >
-                <div className="px-3 pt-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-600 flex items-center justify-between">
-                  <span>Explore Jyoti</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690]" />
-                </div>
-
-                <div className="space-y-1">
-                  <Link
-                    href="/brands"
-                    onClick={() => setMoreInfoDropdownOpen(false)}
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600 group-hover/link:scale-105 transition-transform">
-                      <Tag className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
-                          Our Brands
-                        </span>
-                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
-                          Label
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
-                        Signature collections &amp; consumer brand identities
-                      </p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/manufacturing"
-                    onClick={() => setMoreInfoDropdownOpen(false)}
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 group-hover/link:scale-105 transition-transform">
-                      <Factory className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
-                          Manufacturing
-                        </span>
-                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">
-                          Facility
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
-                        Advanced machinery, CNC bending &amp; QC lab
-                      </p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/corporate-solutions"
-                    onClick={() => setMoreInfoDropdownOpen(false)}
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center flex-shrink-0 text-[#ed2690] group-hover/link:scale-105 transition-transform">
-                      <Building2 className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
-                          Corporate &amp; Custom Solutions
-                        </span>
-                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-pink-50 text-[#ed2690]">
-                          B2B
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
-                        Bespoke OEM, corporate logo branding &amp; customization
-                      </p>
-                    </div>
-                  </Link>
-
-                  <Link
-                    href="/india-presence"
-                    onClick={() => setMoreInfoDropdownOpen(false)}
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100/70 transition-all duration-200 group/link"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center flex-shrink-0 text-amber-600 group-hover/link:scale-105 transition-transform">
-                      <MapPin className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-semibold text-zinc-900 group-hover/link:text-[#ed2690] transition-colors">
-                          India Presence
-                        </span>
-                        <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">
-                          28+ States
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-zinc-500 group-hover/link:text-zinc-600 transition-colors truncate mt-0.5 font-normal">
-                        Nationwide retail and logistics network
-                      </p>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
         </nav>
 
         {/* CTA Button - Download Catalogue */}
@@ -518,12 +519,142 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
             About Us
           </Link>
           
+          {/* Mobile Products Accordion */}
+          <div className="py-1">
+            <div className="flex items-center justify-between py-1.5">
+              <Link
+                href="/products"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-zinc-700 hover:text-black text-sm font-medium"
+              >
+                Products
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                className="p-1 text-zinc-500 hover:text-[#ed2690] cursor-pointer"
+                aria-label="Toggle products menu"
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    mobileProductsOpen ? "rotate-180 text-[#ed2690]" : ""
+                  }`}
+                />
+              </button>
+            </div>
+
+            {mobileProductsOpen && (
+              <div className="pl-2 pr-1 py-2.5 space-y-4 bg-zinc-50/90 rounded-2xl my-1 border border-zinc-200/70">
+                {BRAND_PRODUCTS_MENU.map((brand) => (
+                  <div key={brand.brand} className="space-y-2">
+                    <div className="flex items-center justify-between pb-1 border-b border-zinc-200/80">
+                      <span className="text-xs font-black text-zinc-950 font-mono tracking-wider">
+                        {brand.displayName}
+                      </span>
+                      {brand.isComingSoon && (
+                        <span className="text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded-full">
+                          Coming Soon
+                        </span>
+                      )}
+                    </div>
+
+                    {brand.isComingSoon ? (
+                      <div className="pt-1">
+                        <span className="font-bold text-amber-600 text-[10px] uppercase font-mono block mb-1">
+                          KIDS &amp; YOUTH SERIES (COMING SOON)
+                        </span>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {brand.categories.kids.map((item) => (
+                            <span
+                              key={item}
+                              className="text-zinc-600 text-[11px] truncate py-0.5 flex items-center gap-1.5"
+                            >
+                              <span className="w-1 h-1 rounded-full bg-amber-400 flex-shrink-0" />
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-3 gap-2 text-[11px]">
+                        {/* MEN */}
+                        <div>
+                          <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
+                            MEN
+                          </span>
+                          <div className="space-y-1">
+                            {brand.categories.men.map((item) => (
+                              <Link
+                                key={item}
+                                href={`/products?brand=${brand.brand}&gender=men&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
+                              >
+                                {item}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* WOMEN */}
+                        <div>
+                          <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
+                            WOMEN
+                          </span>
+                          <div className="space-y-1">
+                            {brand.categories.women.map((item) => (
+                              <Link
+                                key={item}
+                                href={`/products?brand=${brand.brand}&gender=women&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
+                              >
+                                {item}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* KIDS */}
+                        <div>
+                          <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
+                            KIDS
+                          </span>
+                          <div className="space-y-1">
+                            {brand.categories.kids.map((item) => (
+                              <Link
+                                key={item}
+                                href={`/products?brand=${brand.brand}&gender=kids&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
+                              >
+                                {item}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           <Link
-            href="/products"
+            href="/brands"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
           >
-            Products
+            Brands
+          </Link>
+
+          <Link
+            href="/manufacturing"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-zinc-700 hover:text-black py-1.5 text-sm font-medium"
+          >
+            Manufacturing
           </Link>
 
           <Link
@@ -541,40 +672,6 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
           >
             Contact Us
           </Link>
-          
-          <div className="border-t border-zinc-200 pt-2 mt-2">
-            <div className="text-[10px] uppercase tracking-wider text-zinc-500 font-bold mb-1 px-2">
-              More Info
-            </div>
-            <Link
-              href="/brands"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
-            >
-              Our Brands
-            </Link>
-            <Link
-              href="/manufacturing"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
-            >
-              Manufacturing
-            </Link>
-            <Link
-              href="/corporate-solutions"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
-            >
-              Corporate &amp; Custom Solutions
-            </Link>
-            <Link
-              href="/india-presence"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-zinc-700 hover:text-[#ed2690] py-1.5 text-sm pl-4 font-medium"
-            >
-              India Presence
-            </Link>
-          </div>
 
           <div className="pt-3 pb-8">
             <InquireButton

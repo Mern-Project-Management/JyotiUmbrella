@@ -8,6 +8,8 @@ import AboutOverviewSection from "@/components/about/AboutOverviewSection";
 import AboutPurposePillarsSection from "@/components/about/AboutPurposePillarsSection";
 import AboutStatsStripSection from "@/components/about/AboutStatsStripSection";
 import AboutHistorySection from "@/components/about/AboutHistorySection";
+import IndiaMapSection from "@/components/india-presence/IndiaMapSection";
+import IndiaStatsSection from "@/components/india-presence/IndiaStatsSection";
 
 export default function AboutUsPage() {
   return (
@@ -35,14 +37,20 @@ export default function AboutUsPage() {
         {/* 1. Company Overview Section */}
         <AboutOverviewSection />
     
-        {/* 3. Panoramic Stats Counter Strip */}
+        {/* 2. Panoramic Stats Counter Strip */}
         <AboutStatsStripSection />
 
-        {/* 2. Purpose & Pillars (Mission, Vision, Core Values) Section */}
+        {/* 3. Purpose & Pillars (Mission, Vision, Core Values) Section */}
         <AboutPurposePillarsSection />
 
-        {/* 4. Company Heritage & History Timeline (1974 - Present) */}
+        {/* 4. Company Heritage & History Timeline (1983 - 2026) */}
         <AboutHistorySection />
+
+        {/* 5. Pan-India Network & Distribution Presence */}
+        <div id="india-presence" className="scroll-mt-20">
+          <IndiaMapSection />
+          <IndiaStatsSection />
+        </div>
       </main>
 
       <FooterNew />

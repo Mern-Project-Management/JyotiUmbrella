@@ -43,7 +43,7 @@ export default function FooterNew() {
   const b2bLinks = [
     { label: "Corporate & Custom Solutions", url: "/corporate-solutions" },
     { label: "Manufacturing Unit", url: "/manufacturing" },
-    { label: "Pan-India Presence", url: "/india-presence" },
+    { label: "Pan-India Presence", url: "/about-us#india-presence" },
     { label: "Our Brands", url: "/brands" },
     { label: "Download Catalogue", url: "/contact-us?subject=Catalogue Download Request" },
   ];

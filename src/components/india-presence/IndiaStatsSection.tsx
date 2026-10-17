@@ -139,8 +139,7 @@ export default function IndiaStatsSection() {
   return (
     <section
       ref={sectionRef}
-      id="india-presence-stats"
-      className="px-[30px]  lg:px-[50px] mb-[30px] lg:mb-[50px]"
+      className="px-4 sm:px-8 lg:px-12 pb-10 sm:pb-14"
     >
       <div className="max-w-7xl mx-auto">
         <div

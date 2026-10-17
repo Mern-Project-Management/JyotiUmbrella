@@ -9,14 +9,25 @@ export interface InquiryFormData {
   companyName: string;
   email: string;
   phone: string;
-  umbrellaModel: string;
+  size?: string;
+  fabric?: string;
+  frame?: string;
+  personalisation?: string;
+  logoOnHandle?: string;
+  handleType?: string;
+  logoSizeOnFabric?: string;
+  colorsInLogo?: string;
   quantity: string;
-  pantoneColor: string;
-  handlePreference: string;
-  logoPanels: string;
-  targetDelivery: string;
-  specialRequirements: string;
-  needArtworkAssistance: boolean;
+  otherRequirements?: string;
+
+  // Backwards compatibility for existing pages & configurator sync
+  umbrellaModel?: string;
+  pantoneColor?: string;
+  handlePreference?: string;
+  logoPanels?: string;
+  targetDelivery?: string;
+  specialRequirements?: string;
+  needArtworkAssistance?: boolean;
 }
 
 export interface CustomInquiryFormSectionProps {
@@ -141,168 +152,221 @@ export default function CustomInquiryFormSection({
                 </div>
               )}
 
-              {/* Group 1: Contact Details */}
-              <div>
-                <h4 className="text-xs font-medium tracking-wider text-zinc-400 mb-3">
-                  Section 1: Contact Information
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder="e.g. Vikram Malhotra"
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Company / Organization *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.companyName}
-                      onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                      placeholder="e.g. TechCorp Solutions Ltd"
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Business Work Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="vikram@company.com"
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Phone / WhatsApp Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 98200 00000"
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
-                    />
-                  </div>
+              {/* All Inquiry Fields (No Section Headers) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {/* 1. Full Name */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    placeholder="e.g. Vikram Malhotra"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
                 </div>
-              </div>
 
-              {/* Group 2: Product Specifications */}
-              <div className="pt-2 border-t border-zinc-100">
-                <h4 className="text-xs font-medium  tracking-wider text-zinc-400 mb-3">
-                  Section 2: Custom Specifications
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Umbrella Type
-                    </label>
-                    <select
-                      value={formData.umbrellaModel}
-                      onChange={(e) => setFormData({ ...formData, umbrellaModel: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
-                    >
-                      <option value="Executive 3-Fold Auto">Executive 3-Fold Auto Open/Close</option>
-                      <option value="Heavy-Duty Windproof">Heavy-Duty Windproof StormDefier</option>
-                      <option value="30 Golf Double-Canopy">30&quot; Double-Canopy Pro Golf</option>
-                      <option value="Classic Walking 27">Classic 27&quot; Walking Umbrella</option>
-                      <option value="Ultra-Lightweight 5-Fold">Ultra-Lightweight 5-Fold Pocket</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Estimated Order Quantity
-                    </label>
-                    <select
-                      value={formData.quantity}
-                      onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
-                    >
-                      <option value="500 - 1,000 Units">500 - 1,000 Units (Standard MOQ)</option>
-                      <option value="1,000 - 2,500 Units">1,000 - 2,500 Units</option>
-                      <option value="2,500 - 5,000 Units">2,500 - 5,000 Units</option>
-                      <option value="5,000+ Units">5,000+ Units (Enterprise Tier)</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Primary Color / Pantone Code
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.pantoneColor}
-                      onChange={(e) => setFormData({ ...formData, pantoneColor: e.target.value })}
-                      placeholder="e.g. Navy Blue or PMS 293C"
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Logo Printing Placement
-                    </label>
-                    <select
-                      value={formData.logoPanels}
-                      onChange={(e) => setFormData({ ...formData, logoPanels: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium"
-                    >
-                      <option value="1 Panel">1 Panel Single Logo</option>
-                      <option value="2 Panels Opposite">2 Panels Opposite (Recommended)</option>
-                      <option value="4 Panels Alternating">4 Panels Alternating</option>
-                      <option value="All 8 Panels">All 8 Panels Full Sublimation</option>
-                    </select>
-                  </div>
+                {/* 2. Company / Organization */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Company / Organization *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.companyName}
+                    onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                    placeholder="e.g. TechCorp Solutions Ltd"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
                 </div>
-              </div>
 
-              {/* Group 3: Requirements & Notes */}
-              <div className="pt-2 border-t border-zinc-100">
-                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 mb-3">
-                  Section 3: Project Notes &amp; Delivery Target
-                </h4>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-zinc-700 mb-1">
-                      Special Requirements or Packaging Notes
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={formData.specialRequirements}
-                      onChange={(e) => setFormData({ ...formData, specialRequirements: e.target.value })}
-                      placeholder="e.g. Need matching gift box with silver foil, specific handle material, or Pantone reference."
-                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none resize-none"
-                    />
-                  </div>
+                {/* 3. Business Work Email */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Business Work Email *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="vikram@company.com"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
 
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      id="artworkHelp"
-                      checked={formData.needArtworkAssistance}
-                      onChange={(e) => setFormData({ ...formData, needArtworkAssistance: e.target.checked })}
-                      className="rounded text-[#ed2690] focus:ring-[#ed2690]"
-                    />
-                    <label htmlFor="artworkHelp" className="text-xs text-zinc-700 font-medium cursor-pointer">
-                      I need complimentary assistance from your in-house graphic design team with logo vectorization and canopy layout.
-                    </label>
-                  </div>
+                {/* 4. Phone / WhatsApp Number */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Phone / WhatsApp Number *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="+91 98200 00000"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 5. Size */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Size
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.size ?? formData.umbrellaModel ?? ""}
+                    onChange={(e) => setFormData({ ...formData, size: e.target.value, umbrellaModel: e.target.value })}
+                    placeholder='e.g. 21" 3-Fold, 24", 27" Walking, 30" Golf'
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 6. Fabric */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Fabric
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.fabric ?? ""}
+                    onChange={(e) => setFormData({ ...formData, fabric: e.target.value })}
+                    placeholder="e.g. 190T Pongee, UV Silver Coated, Polyester"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 7. Frame */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Frame
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.frame ?? ""}
+                    onChange={(e) => setFormData({ ...formData, frame: e.target.value })}
+                    placeholder="e.g. FRP Windproof, Black Coated Steel, Aluminum"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 8. Personalisation */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Personalisation
+                  </label>
+                  <select
+                    value={formData.personalisation ?? "Yes"}
+                    onChange={(e) => setFormData({ ...formData, personalisation: e.target.value })}
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none bg-white font-medium transition-all"
+                  >
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+
+                {/* 9. Logo on Handle */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Logo on Handle
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.logoOnHandle ?? ""}
+                    onChange={(e) => setFormData({ ...formData, logoOnHandle: e.target.value })}
+                    placeholder="e.g. Laser Engraved, Screen Print, None"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 10. Type of Handle */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Type of Handle
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.handleType ?? formData.handlePreference ?? ""}
+                    onChange={(e) => setFormData({ ...formData, handleType: e.target.value, handlePreference: e.target.value })}
+                    placeholder="e.g. Solid Walnut Wood, Rubberized Grip, Plastic, EVA"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 11. Logo Size on fabric */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Logo Size on fabric
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.logoSizeOnFabric ?? ""}
+                    onChange={(e) => setFormData({ ...formData, logoSizeOnFabric: e.target.value })}
+                    placeholder="e.g. 15cm x 10cm, Standard Panel, Full Sublimation"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 12. Colors in logo printing */}
+                <div>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Colors in logo printing
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.colorsInLogo ?? ""}
+                    onChange={(e) => setFormData({ ...formData, colorsInLogo: e.target.value })}
+                    placeholder="e.g. 1 Color, 2 Colors, 4 Colors / Full CMYK"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 13. Quantity */}
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Quantity
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.quantity ?? ""}
+                    onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                    placeholder="e.g. 1,000 - 2,500 Units"
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] focus:border-transparent outline-none transition-all"
+                  />
+                </div>
+
+                {/* 14. Other Requirements (If any) */}
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-medium text-zinc-700 mb-1">
+                    Other Requirements (If any)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={formData.otherRequirements ?? formData.specialRequirements ?? ""}
+                    onChange={(e) => setFormData({ ...formData, otherRequirements: e.target.value, specialRequirements: e.target.value })}
+                    placeholder="e.g. Need matching gift box with silver foil, specific handle material, or Pantone reference."
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-300 text-xs focus:ring-2 focus:ring-[#ed2690] outline-none resize-none transition-all"
+                  />
+                </div>
+
+                {/* Complimentary Artwork Help */}
+                <div className="sm:col-span-2 flex items-center gap-2 pt-1">
+                  <input
+                    type="checkbox"
+                    id="artworkHelp"
+                    checked={formData.needArtworkAssistance || false}
+                    onChange={(e) => setFormData({ ...formData, needArtworkAssistance: e.target.checked })}
+                    className="rounded text-[#ed2690] focus:ring-[#ed2690]"
+                  />
+                  <label htmlFor="artworkHelp" className="text-xs text-zinc-700 font-medium cursor-pointer">
+                    I need complimentary assistance from your in-house graphic design team with logo vectorization and canopy layout.
+                  </label>
                 </div>
               </div>
 

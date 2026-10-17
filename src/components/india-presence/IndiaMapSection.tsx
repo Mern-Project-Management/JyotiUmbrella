@@ -304,7 +304,7 @@ export default function IndiaMapSection() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden p-[30px] lg:p-[50px] mb-[30px] lg:mb-[50px]">
+    <section className="relative w-full overflow-hidden pt-4 sm:pt-6 pb-6 sm:pb-8 px-4 sm:px-8 lg:px-12">
       {/* Background ambient subtle grid and glows */}
       <div className="absolute inset-0 pointer-events-none opacity-40 " />
       {/* <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-100/40 blur-3xl pointer-events-none" /> */}

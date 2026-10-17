@@ -65,7 +65,7 @@ export default function AboutOverviewSection() {
       </svg>
 
       {/* Company Overview Section (Theme-friendly with Umbrella Silhouette & Custom Branding) */}
-      <section className="w-full py-20 sm:py-28">
+      <section className="w-full pt-10 sm:pt-14 pb-10 sm:pb-14">
         <div className="w-full max-w-[1408px] mx-auto  md:px-12">
           <div className="backdrop-blur-xl rounded-3xl px-2 relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
