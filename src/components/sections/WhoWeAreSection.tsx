@@ -55,10 +55,10 @@ export default function WhoWeAreSection() {
   }, []);
 
   const stats = [
-    { value: "15+", label: "Years of Expertise" },
-    { value: "50+", label: "Umbrella Designs" },
+    { value: "43+", label: "Years of Experience" },
+    { value: "500+", label: "Umbrella Designs" },
     { value: "25+", label: "Markets Served" },
-    { value: "1M+", label: "Umbrellas Crafted" },
+    { value: "3.6M", label: "Manufacturing / Year" },
   ];
 
   return (
@@ -104,14 +104,17 @@ export default function WhoWeAreSection() {
               Precision engineered umbrellas designed for durability, generational protection and modern everyday living.
             </p>
 
-            {/* Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-zinc-200 mb-8 max-w-xl">
+            {/* Metrics Responsive Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-zinc-200/90 mb-8 w-full max-w-2xl">
               {stats.map((s, i) => (
-                <div key={i} className="flex flex-col p-3 rounded-xl bg-white border border-zinc-200/80 shadow-xs">
-                  <div className="text-2xl sm:text-3xl font-black text-zinc-900 tracking-tight mb-1">
+                <div
+                  key={i}
+                  className="flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300 min-h-[96px] sm:min-h-[104px]"
+                >
+                  <div className="text-2xl sm:text-3xl lg:text-[32px] font-black text-zinc-950 tracking-tight leading-none whitespace-nowrap mb-1.5">
                     {s.value}
                   </div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 leading-tight">
+                  <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-600 font-semibold leading-tight">
                     {s.label}
                   </div>
                 </div>

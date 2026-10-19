@@ -19,7 +19,7 @@ const BRANDS: Brand[] = [
   {
     id: 1,
     name: "Kidrella",
-    logo: "https://eseriesumbrella.com/wp-content/uploads/2025/03/Kidrella-Logo.png",
+    logo: "/images/brands/kidrella.png",
     tagline: "Where Fun Meets Protection",
     description:
       "Vibrant, playful umbrellas designed specifically for children. Combining safety-first engineering with joyful designs that make rainy days an adventure.",
@@ -28,7 +28,7 @@ const BRANDS: Brand[] = [
   {
     id: 2,
     name: "E·Series",
-    logo: "https://eseriesumbrella.com/wp-content/uploads/2025/03/Brands-Eseries.png",
+    logo: "/images/brands/eseries.png",
     tagline: "Executive Excellence",
     description:
       "Sophisticated umbrellas for the modern professional. Premium materials and refined aesthetics that complement your business attire perfectly.",
@@ -37,7 +37,7 @@ const BRANDS: Brand[] = [
   {
     id: 3,
     name: "Vevey",
-    logo: "https://eseriesumbrella.com/wp-content/uploads/2025/03/Vevey.png",
+    logo: "/images/brands/vevey.png",
     tagline: "Swiss Precision & Elegance",
     description:
       "Inspired by Swiss craftsmanship and alpine clarity. Timeless designs that blend functionality with understated luxury for every occasion.",
@@ -46,7 +46,7 @@ const BRANDS: Brand[] = [
   {
     id: 4,
     name: "Kidrella",
-    logo: "https://eseriesumbrella.com/wp-content/uploads/2025/03/Kidrella-Logo.png",
+    logo: "/images/brands/kidrella.png",
     tagline: "Playful All-Weather Joy",
     description:
       "Engineered with rounded safety tips, lightweight fiberglass frames, and imaginative themes that keep young explorers dry and happy.",
@@ -55,7 +55,7 @@ const BRANDS: Brand[] = [
   {
     id: 5,
     name: "E·Series",
-    logo: "https://eseriesumbrella.com/wp-content/uploads/2025/03/Brands-Eseries.png",
+    logo: "/images/brands/eseries.png",
     tagline: "Architectural Precision",
     description:
       "Aerodynamic storm canopies, auto-deploy kinetic springs, and bespoke genuine leather handles crafted for discerning leaders.",
@@ -64,7 +64,7 @@ const BRANDS: Brand[] = [
   {
     id: 6,
     name: "Vevey",
-    logo: "https://eseriesumbrella.com/wp-content/uploads/2025/03/Vevey.png",
+    logo: "/images/brands/vevey.png",
     tagline: "Minimalist Luxury",
     description:
       "Ultra-dense 210T hydrophobic fabric paired with aerospace aluminum shafts. Subtle sophistication engineered to endure alpine squalls.",
@@ -72,6 +72,10 @@ const BRANDS: Brand[] = [
   },
 ];
 
+// ── Orbit Math ─────────────────────────────────────────────────────────────────
+// Returns pixel offset from center + depth/scale/opacity metadata.
+// Orbit = tilted ellipse. angle=0 → rightmost (front/active), angle=π → leftmost (back).
+// As orbitRotation increases, brands rotate counterclockwise (Brand 1 → front).
 // ── Orbit Math ─────────────────────────────────────────────────────────────────
 // Returns pixel offset from center + depth/scale/opacity metadata.
 // Orbit = tilted ellipse. angle=0 → rightmost (front/active), angle=π → leftmost (back).
@@ -85,8 +89,10 @@ function computeOrbitState(
   const baseAngle = (brandIdx / totalBrands) * Math.PI * 2;
   const angle = baseAngle - orbitRotation; // CCW rotation
 
-  const rx = Math.min(vw * 0.28, 360); // horizontal radius suited for 6 cards
-  const ry = rx * 0.38;                 // vertical radius — compressed for tilted-ellipse 3D look
+  // rx & ry scaled to guarantee all 6 cards stay completely within viewport bounds
+  // Leaves safe clearance on both sides and prevents umbrella handle collision
+  const rx = Math.min(vw * 0.22, 310);
+  const ry = Math.min(rx * 0.52, 160); // generous vertical clearance for top/bottom cards
 
   const x = rx * Math.cos(angle);
   const y = ry * Math.sin(angle);
@@ -95,16 +101,16 @@ function computeOrbitState(
   const depth = ry !== 0 ? y / ry : 0; // -1 (topmost, furthest back) to +1 (bottommost, nearest front)
   const t = (depth + 1) / 2; // 0=back, 1=front
 
-  // Clear, visible, high-contrast at EVERY angle and direction (no washing out)
+  // Front card pops with subtle scale, back cards stay crisp & 100% visible
   const scale = 0.94 + 0.12 * t;
-  const opacity = 1.0; // 100% visible at every degree
+  const opacity = 1.0;
 
   // zIndex layering relative to PersistentUmbrellaCanvas (z-index: 20):
-  // Upper side (y <= 0): BEHIND umbrella canopy (5..15 < 20)
-  // Bottom side (y > 0): FRONT of umbrella shaft & handle (25..35 > 20)
+  // Upper side (y <= 0): BEHIND umbrella canopy (10..18 < 20)
+  // Bottom side (y > 0): FRONT of umbrella shaft & handle (25..32 > 20)
   const zIndex = y > 0
-    ? Math.round(25 + (y / ry) * 10)  // 25..35 -> in front of 3D umbrella handle
-    : Math.round(5 + ((ry + y) / ry) * 10); // 5..15 -> behind 3D umbrella canopy
+    ? Math.round(25 + (y / ry) * 7)
+    : Math.round(10 + ((ry + y) / ry) * 8);
 
   return { x, y, scale, opacity, zIndex, depth, t };
 }
@@ -135,19 +141,18 @@ export default function OurBrandsSection() {
       if (depth > maxDepth) { maxDepth = depth; frontIdx = i; }
     }
 
-    // Update React state only when active brand changes (at most N times total)
+    // Update React state only when active brand changes
     if (frontIdx !== activeBrandIdxRef.current) {
       activeBrandIdxRef.current = frontIdx;
       setActiveBrand(BRANDS[frontIdx]);
-
 
       // Animate progress dots
       activeDotRefs.current.forEach((dot, di) => {
         if (!dot) return;
         gsap.to(dot, {
-          width: di === frontIdx ? 22 : 5,
-          opacity: di === frontIdx ? 0.88 : 0.2,
-          duration: 0.4,
+          width: di === frontIdx ? 24 : 6,
+          opacity: di === frontIdx ? 1 : 0.25,
+          duration: 0.35,
           ease: "power2.out",
         });
       });
@@ -156,17 +161,13 @@ export default function OurBrandsSection() {
     // Update each logo's position - ALL logos 100% visible and clear in all directions/degrees
     brandCardRefs.current.forEach((el, i) => {
       if (!el) return;
-      const { x, y, zIndex, depth } = computeOrbitState(i, N, orbitRotation, vw);
-
-      // Clear, large, crisp scale at every angle with subtle front-facing pop
-      const finalScale = depth > 0.4 ? 1.06 : 0.96;
-      const finalOpacity = 1.0; // 100% visible and clear at every degree
+      const { x, y, zIndex, depth, scale } = computeOrbitState(i, N, orbitRotation, vw);
 
       gsap.set(el, {
         x,
         y,
-        scale: finalScale,
-        opacity: finalOpacity,
+        scale,
+        opacity: 1.0,
         zIndex,
       });
     });
@@ -207,7 +208,7 @@ export default function OurBrandsSection() {
     <section
       ref={sectionRef}
       id="our-brands"
-      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 z-30 lg:z-auto lg:h-[130vh]"
+      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 z-30 lg:z-auto lg:h-[180vh]"
     >
       {/* ── MOBILE SLIDER VIEWPORT (Hidden on desktop) ────────────────────────── */}
       <div className="block lg:hidden w-full relative z-30 bg-[#f8fafc] pt-20 pb-24 overflow-hidden">
@@ -247,9 +248,9 @@ export default function OurBrandsSection() {
             {[1, 2].map((group) => (
               <div key={`row1-${group}`} className="flex animate-slide-left shrink-0 gap-4 pr-4">
                 {BRANDS.map((brand, i) => (
-                  <div key={`${brand.id}-${i}`} className="shrink-0 w-[142px] h-[72px] flex items-center justify-center p-1.5 rounded-xl bg-white border border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                  <div key={`${brand.id}-${i}`} className="shrink-0 w-[150px] h-[68px] flex items-center justify-center px-2 py-1 rounded-2xl bg-white border border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.06)] overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain scale-125" style={{ maxWidth: "136px", maxHeight: "66px" }} loading="lazy" />
+                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain scale-110 select-none" loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -261,9 +262,9 @@ export default function OurBrandsSection() {
             {[1, 2].map((group) => (
               <div key={`row2-${group}`} className="flex animate-slide-right shrink-0 gap-4 pr-4">
                 {[...BRANDS].reverse().map((brand, i) => (
-                  <div key={`${brand.id}-${i}`} className="shrink-0 w-[142px] h-[72px] flex items-center justify-center p-1.5 rounded-xl bg-white border border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                  <div key={`${brand.id}-${i}`} className="shrink-0 w-[150px] h-[68px] flex items-center justify-center px-2 py-1 rounded-2xl bg-white border border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.06)] overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain scale-125" style={{ maxWidth: "136px", maxHeight: "66px" }} loading="lazy" />
+                    <img src={brand.logo} alt={brand.name} className="w-full h-full object-contain scale-110 select-none" loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -279,23 +280,23 @@ export default function OurBrandsSection() {
       >
 
         {/* ── BACKGROUND LAYER ─────────────────────────────────────────────── */}
-        {/* Radial ambient glow — center pull of light */}
+        {/* Radial ambient glow */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 55% 55% at 50% 50%, rgba(237,38,144,0.035) 0%, rgba(248,250,252,0) 70%)",
+              "radial-gradient(ellipse 65% 65% at 55% 50%, rgba(237,38,144,0.04) 0%, rgba(248,250,252,0) 75%)",
           }}
         />
         {/* Left edge soft vignette */}
         <div
-          className="absolute inset-y-0 left-0 w-48 pointer-events-none"
-          style={{ background: "linear-gradient(to right, rgba(248,250,252,0.8), transparent)" }}
+          className="absolute inset-y-0 left-0 w-48 pointer-events-none z-10"
+          style={{ background: "linear-gradient(to right, rgba(248,250,252,0.85), transparent)" }}
         />
         {/* Right edge */}
         <div
-          className="absolute inset-y-0 right-0 w-48 pointer-events-none"
-          style={{ background: "linear-gradient(to left, rgba(248,250,252,0.8), transparent)" }}
+          className="absolute inset-y-0 right-0 w-48 pointer-events-none z-10"
+          style={{ background: "linear-gradient(to left, rgba(248,250,252,0.85), transparent)" }}
         />
         {/* Subtle grid */}
         <div
@@ -307,13 +308,13 @@ export default function OurBrandsSection() {
             backgroundSize: "68px 68px",
           }}
         />
-        {/* Giant watermark - properly positioned */}
+        {/* Giant watermark */}
         <div className="absolute inset-0 flex items-center justify-start pointer-events-none overflow-hidden pl-8">
           <span
             className="font-black select-none whitespace-nowrap"
             style={{
               fontSize: "18vw",
-              color: "rgba(0,0,0,0.03)",
+              color: "rgba(0,0,0,0.025)",
               letterSpacing: "0.2em",
             }}
           >
@@ -322,111 +323,124 @@ export default function OurBrandsSection() {
         </div>
 
         {/* ── SVG ORBITAL RING ─────────────────────────────────────────────── */}
-        {/* Subtle dashed ellipse traces the brand orbit path centered at 65% x, 58% y */}
+        {/* Precision elliptical orbit centered at (58%, 52%) */}
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ zIndex: 3 }}
           viewBox="0 0 200 100"
           preserveAspectRatio="none"
         >
-          {/* Main orbit ellipse centered at 65% (130/200), 58% (58/100) */}
+          {/* Main orbit path centered at 58% (116/200), 52% (52/100) */}
           <ellipse
-            cx="140" cy="65"
-            rx="54" ry="19"
+            cx="116" cy="52"
+            rx="46" ry="24"
             fill="none"
             stroke="rgba(0,0,0,0.09)"
-            strokeWidth="0.22"
-            strokeDasharray="1.2 2.2"
+            strokeWidth="0.2"
+            strokeDasharray="1.2 2"
           />
           {/* Inner accent halo */}
           <ellipse
-            cx="130" cy="65"
-            rx="14" ry="5"
+            cx="116" cy="52"
+            rx="12" ry="5.5"
             fill="none"
-            stroke="rgba(237,38,144,0.15)"
+            stroke="rgba(237,38,144,0.18)"
             strokeWidth="0.12"
           />
-          {/* Radial connector accents */}
-          <line x1="130" y1="58" x2="184" y2="58" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.4 1.5" />
-          <line x1="130" y1="58" x2="103" y2="41" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
-          <line x1="130" y1="58" x2="103" y2="75" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.4 1.5" />
+          {/* Radial guideline accents */}
+          <line x1="116" y1="52" x2="162" y2="52" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.5 1.5" />
+          <line x1="116" y1="52" x2="90" y2="34" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.5 1.5" />
+          <line x1="116" y1="52" x2="90" y2="70" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.5 1.5" />
         </svg>
 
-        {/* ── SECTION HEADER (top) ─────────────────────────────────────────── */}
-        <header className="absolute top-0 left-0 right-0 z-40 py-10 sm:py-16 lg:py-16">
-          <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex items-start justify-between">
-            {/* Left: label + headline */}
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <span
-                  className="w-5 h-px bg-[#ed2690]"
-                />
-                <span
-                  className="text-[9.5px] font-mono tracking-[0.34em] uppercase font-bold text-zinc-500"
-                >
-                  03 — House of Brands
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-8">
-                <AnimatedTextTitle text="One umbrella." textColor="#18181b" />
-                <br />
-                <strong className="font-black text-black">
-                  <AnimatedTextTitle text="Multiple identities." textColor="#09090b" delay={0.35} />
-                </strong>
-              </h2>
-              <p
-                className="mt-2 text-[16px] leading-relaxed max-w-[34ch] hidden lg:block text-zinc-500 font-normal"
-              >
-                Discover the brands, collections and ideas that shape our
-                world of weather protection.
-              </p>
+        {/* ── SECTION HEADER & DYNAMIC BRAND SPOTLIGHT (Left Side) ─────────── */}
+        <header className="absolute inset-y-0 left-0 z-40 w-full max-w-xl flex flex-col justify-between py-14 sm:py-20 px-8 md:px-14 pointer-events-none">
+          {/* Top: Section Title */}
+          <div>
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className="w-5 h-px bg-[#ed2690]" />
+              <span className="text-[10px] font-mono tracking-[0.34em] uppercase font-bold text-zinc-500">
+                03 — House of Brands
+              </span>
             </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-tight text-zinc-950 leading-[1.12]">
+              <AnimatedTextTitle text="One umbrella." textColor="#18181b" />
+              <br />
+              <strong className="font-black text-black">
+                <AnimatedTextTitle text="Multiple identities." textColor="#09090b" delay={0.3} />
+              </strong>
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed max-w-[36ch] text-zinc-500 font-normal">
+              From executive precision to youth safety and Swiss-inspired luxury, discover the specialized collections engineered under the Jyoti umbrella.
+            </p>
+          </div>
+
+          {/* Active Brand Dynamic Spotlight Card */}
+          <div className="pointer-events-auto max-w-[380px] p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all duration-300">
+            <div className="flex items-center justify-between mb-2">
+              <span className="px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-wider font-bold bg-[#ed2690]/10 text-[#ed2690] border border-[#ed2690]/20">
+                {activeBrand.category}
+              </span>
+              <span className="text-[10px] font-mono text-zinc-400 font-bold">
+                0{activeBrand.id} / 06
+              </span>
+            </div>
+            <h3 className="text-lg font-bold text-zinc-950 tracking-tight leading-snug">
+              {activeBrand.name} — <span className="font-medium text-zinc-600">{activeBrand.tagline}</span>
+            </h3>
+            <p className="mt-1 text-xs text-zinc-500 leading-relaxed font-normal">
+              {activeBrand.description}
+            </p>
           </div>
         </header>
 
-        {/* ── BRAND LOGOS ORBIT (Solar System Style - shifted down to 58%) ── */}
+        {/* ── BRAND LOGOS ORBIT (Solar System Style - Centered at 58% X, 52% Y) ── */}
         <div
           id="brand-orbit-center"
-          className="absolute mb-20 pointer-events-none"
-          style={{ top: "65%", left: "65%" }}
+          className="absolute pointer-events-none"
+          style={{ top: "52%", left: "58%" }}
           aria-label="Brand orbit"
         >
-
-          {BRANDS.map((brand, i) => (
-            <div
-              key={brand.id}
-              ref={(el) => {
-                brandCardRefs.current[i] = el;
-              }}
-              className="absolute pb-5"
-              style={{
-                willChange: "transform, opacity",
-                transform: "translate(-50%, -50%)"
-              }}
-            >
+          {BRANDS.map((brand, i) => {
+            const isCurrentActive = brand.id === activeBrand.id;
+            return (
               <div
-                className="flex items-center justify-center p-1 sm:p-1.5 rounded-xl border border-zinc-200/90 hover:border-[#ed2690]/60 transition-all duration-300 overflow-hidden"
+                key={`${brand.id}-${i}`}
+                ref={(el) => {
+                  brandCardRefs.current[i] = el;
+                }}
+                className="absolute"
                 style={{
-                  backgroundColor: "#ffffff",
-                  boxShadow: "0 8px 24px rgba(0,0,0,0.07)",
-                  width: "142px",
-                  height: "72px",
+                  willChange: "transform, opacity",
+                  transform: "translate(-50%, -50%)"
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={brand.logo}
-                  alt={`${brand.name} logo`}
-                  className="w-full h-full object-contain select-none scale-125"
+                <div
+                  className={`flex items-center justify-center px-2 py-1 rounded-2xl border transition-all duration-300 overflow-hidden bg-white ${
+                    isCurrentActive
+                      ? "border-[#ed2690] shadow-[0_12px_28px_rgba(237,38,144,0.18)] ring-1 ring-[#ed2690]/40"
+                      : "border-zinc-200/90 shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:border-zinc-400"
+                  }`}
                   style={{
-                    maxWidth: "136px",
-                    maxHeight: "66px",
+                    width: "156px",
+                    height: "68px",
                   }}
-                  loading="eager"
-                />
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={brand.logo}
+                    alt={`${brand.name} logo`}
+                    className="w-full h-full object-contain select-none scale-105"
+                    style={{
+                      maxWidth: "100%",
+                      maxHeight: "100%",
+                    }}
+                    loading="eager"
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* ── PROGRESS DOTS (bottom-right: 25px from bottom) ───────────────── */}
@@ -438,17 +452,17 @@ export default function OurBrandsSection() {
         >
           {BRANDS.map((brand, i) => (
             <div
-              key={brand.id}
+              key={`${brand.id}-${i}`}
               ref={(el) => { activeDotRefs.current[i] = el; }}
               className="h-1 rounded-full transition-all duration-300"
               style={{
-                width: i === 0 ? 22 : 6,
-                opacity: i === 0 ? 1 : 0.4,
+                width: i === 0 ? 24 : 6,
+                opacity: i === 0 ? 1 : 0.25,
                 backgroundColor: i === 0 ? "#ed2690" : "#cbd5e1",
                 willChange: "width, opacity",
               }}
               role="tab"
-              aria-selected={brand === activeBrand}
+              aria-selected={brand.id === activeBrand.id}
             />
           ))}
         </div>

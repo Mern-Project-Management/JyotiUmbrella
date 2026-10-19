@@ -9,30 +9,39 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const STATS = [
+interface StatItem {
+  target: number;
+  suffix: string;
+  decimals?: number;
+  label: string;
+  icon: any;
+}
+
+const STATS: StatItem[] = [
   {
-    target: 350,
-    suffix: "+",
-    label: "Clients Successfully Served",
-    icon: Building2,
-  },
-  {
-    target: 200,
-    suffix: "+",
-    label: "Employees & Associates",
-    icon: Users,
-  },
-  {
-    target: 25,
+    target: 43,
     suffix: "+",
     label: "Years Of Experience",
     icon: Award,
   },
   {
-    target: 98,
-    suffix: "%",
-    label: "Trusted By Happy Customers!",
+    target: 500,
+    suffix: "+",
+    label: "Umbrella Designs",
     icon: ShieldCheck,
+  },
+  {
+    target: 25,
+    suffix: "+",
+    label: "Markets Served",
+    icon: Building2,
+  },
+  {
+    target: 3.6,
+    decimals: 1,
+    suffix: "M",
+    label: "Manufacturing / Year",
+    icon: Users,
   },
 ];
 
@@ -66,7 +75,9 @@ export default function AboutStatsStripSection() {
             delay: 0.1 + idx * 0.08,
             onUpdate: () => {
               if (numEl) {
-                numEl.innerText = Math.floor(counterObj.val).toString();
+                numEl.innerText = stat.decimals
+                  ? counterObj.val.toFixed(stat.decimals)
+                  : Math.floor(counterObj.val).toString();
               }
             },
           });
@@ -135,20 +146,20 @@ export default function AboutStatsStripSection() {
             </svg>
           </div>
 
-          {/* Counter Items Grid with Hairline Dividers */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 relative z-10">
+          {/* Counter Items Grid with Responsive Layout & Hairline Dividers */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-0 lg:divide-x divide-white/10 relative z-10">
             {STATS.map((stat, idx) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={idx}
-                  className="group flex items-center gap-4 py-4 px-2 sm:px-6 first:pl-0 last:pr-0"
+                  className="group flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 py-3 sm:py-4 px-2 sm:px-6 first:pl-0 last:pr-0"
                 >
-                  <div className="w-13 h-13 rounded-2xl bg-white/5 border border-white/10 ring-1 ring-[#ed2690]/30 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 group-hover:ring-[#ed2690] group-hover:bg-[#ed2690]/10 transition-all duration-300 backdrop-blur-md">
-                    <Icon className="w-6 h-6 text-[#ed2690]" />
+                  <div className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-white/5 border border-white/10 ring-1 ring-[#ed2690]/30 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 group-hover:ring-[#ed2690] group-hover:bg-[#ed2690]/10 transition-all duration-300 backdrop-blur-md">
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#ed2690]" />
                   </div>
                   <div>
-                    <div className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none flex items-baseline">
+                    <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-none flex items-baseline whitespace-nowrap">
                       <span
                         ref={(el) => {
                           counterRefs.current[idx] = el;
@@ -158,7 +169,7 @@ export default function AboutStatsStripSection() {
                       </span>
                       <span className="text-[#ed2690]">{stat.suffix}</span>
                     </div>
-                    <div className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-300 leading-snug mt-1.5 max-w-[130px]">
+                    <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-zinc-300 leading-snug mt-1.5 max-w-[160px]">
                       {stat.label}
                     </div>
                   </div>

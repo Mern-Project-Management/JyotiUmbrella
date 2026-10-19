@@ -21,36 +21,87 @@ export interface FrameCallout {
   endFrame: number;
   badge?: string;
   title: string;
-  description?: string;
+  uspTag?: string;
+  points: string[];
+  specs?: { label: string; value: string }[];
   position?: "left" | "right" | "center";
 }
 
 export const CUSTOM_FRAME_TEXTS: FrameCallout[] = [
   {
-    id: "lineup-feature",
+    id: "heritage-manufacturing",
     startFrame: 0,
-    endFrame: 25,
-    badge: "01 // THE LINEUP",
-    title: "Triple Storm Architecture",
-    description: "From compact pocket carry to full executive storm canopy coverage.",
+    endFrame: 32,
+    badge: "🇮🇳 PROUD INDIAN MANUFACTURER",
+    title: "Made in India Since 1983",
+    uspTag: "ISO 9001:2015 Certified",
+    points: [
+      "43+ years of experience • Mumbai & Umbergaon plants",
+      "High-tech power machinery & skilled craftsmanship",
+      "3 Core Pillars: Style, Comfort & Durability",
+    ],
+    specs: [
+      { label: "Experience", value: "43+ Years" },
+      { label: "Origin", value: "Made In India" },
+      { label: "Catalog", value: "500+ Designs" },
+    ],
     position: "left",
   },
   {
-    id: "spring-feature",
-    startFrame: 55,
-    endFrame: 90,
-    badge: "02 // KINETIC CORE",
-    title: "Precision Spring Coils",
-    description: "High-grade tempered steel absorbs storm gusts and prevents rib inversion.",
-    position: "right",
+    id: "spring-kinetics",
+    startFrame: 38,
+    endFrame: 75,
+    badge: "USP 01 // WINDPROOF FRAME",
+    title: "Anti-Inversion Spring Kinetics",
+    uspTag: "Gale-Force Storm Resilience",
+    points: [
+      "Tempered alloy coils absorb heavy storm gusts",
+      "High-tensile ribs prevent bending & snapping",
+      "Smooth Automatic Open & Close (AOC) deploy",
+    ],
+    specs: [
+      { label: "Rib Core", value: "High-Tensile Steel" },
+      { label: "Storm Proof", value: "Anti-Inversion" },
+      { label: "Action", value: "Smooth AOC" },
+    ],
+    position: "left",
   },
   {
-    id: "rain-feature",
-    startFrame: 105,
-    endFrame: 140,
-    badge: "03 // STORM DEFENSE",
-    title: "Hydrophobic Rain Deflection",
-    description: "210T Teflon™ nano-barrier deflects torrential rainfall with zero moisture absorption.",
+    id: "hydrophobic-weave",
+    startFrame: 80,
+    endFrame: 115,
+    badge: "USP 02 // HYDROPHOBIC TEXTILES",
+    title: "Instant Water-Deflecting Weave",
+    uspTag: "100% Waterproof & UV Sun Shield",
+    points: [
+      "High-density fabric with nano-barrier coating",
+      "Instant water beading — zero dampness or leaks",
+      "Integrated UV sun-blocking shield for all seasons",
+    ],
+    specs: [
+      { label: "Surface", value: "Hydrophobic" },
+      { label: "Waterproof", value: "100% Tested" },
+      { label: "Sun Shield", value: "UV Protected" },
+    ],
+    position: "left",
+  },
+  {
+    id: "qc-assurance",
+    startFrame: 120,
+    endFrame: 149,
+    badge: "USP 03 // QUALITY ASSURANCE",
+    title: "5-Stage QC with Under 1% Rejection",
+    uspTag: "Nationwide After-Sales Support",
+    points: [
+      "Rigorous 5-stage check on every production batch",
+      "Direct factory reliability tested for seasons",
+      "Multiple service centers across India",
+    ],
+    specs: [
+      { label: "QC Stages", value: "Up to 5x" },
+      { label: "Rejection", value: "Under 1%" },
+      { label: "Service", value: "Pan-India Hubs" },
+    ],
     position: "left",
   },
 ];
@@ -337,7 +388,7 @@ export default function VideoScrollHero() {
 
       {/* 
         Custom Frame Intermediate Text Overlays:
-        Adapts responsively to mobile (bottom-[50px]) and desktop (left/right float)
+        Displays authentic manufacturing milestones & USPs across scrub frames
       */}
       {CUSTOM_FRAME_TEXTS.map((callout) => {
         const isVisible =
@@ -346,45 +397,154 @@ export default function VideoScrollHero() {
 
         const posClasses =
           callout.position === "left"
-            ? "left-1/2 -translate-x-1/2 bottom-[50px] sm:bottom-auto sm:left-14 md:left-20 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 text-center sm:text-left items-center sm:items-start"
+            ? "left-1/2 -translate-x-1/2 bottom-[45px] sm:bottom-auto sm:left-12 md:left-16 lg:left-20 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 text-center sm:text-left items-center sm:items-start"
             : callout.position === "right"
-            ? "left-1/2 -translate-x-1/2 bottom-[50px] sm:bottom-auto sm:right-14 md:right-20 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 text-center sm:text-right items-center sm:items-end"
-            : "left-1/2 -translate-x-1/2 bottom-[50px] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 text-center items-center";
+            ? "left-1/2 -translate-x-1/2 bottom-[45px] sm:bottom-auto sm:right-28 md:right-36 lg:right-44 sm:top-1/2 sm:-translate-y-1/2 sm:translate-x-0 text-center sm:text-right items-center sm:items-end"
+            : "left-1/2 -translate-x-1/2 bottom-[45px] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 text-center items-center";
 
         return (
           <div
             key={callout.id}
-            className={`absolute z-20 w-[92%] sm:w-auto max-w-sm pointer-events-none transition-all duration-700 ease-out flex flex-col ${posClasses} ${
+            className={`absolute z-20 w-[92%] sm:w-auto max-w-sm sm:max-w-md pointer-events-none transition-all duration-700 ease-out flex flex-col p-4 sm:p-0 rounded-2xl ${
+              currentBg.isDark
+                ? "bg-black/35 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border border-white/10 sm:border-transparent"
+                : "bg-white/60 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border border-black/5 sm:border-transparent"
+            } ${posClasses} ${
               isVisible
-                ? "opacity-100 translate-y-0 sm:translate-y-0 scale-100 blur-none"
-                : "opacity-0 translate-y-4 sm:translate-y-[-35%] scale-95 blur-xs pointer-events-none"
+                ? "opacity-100 translate-y-0 sm:translate-y-0 scale-100 blur-none pointer-events-auto"
+                : "opacity-0 translate-y-4 sm:translate-y-[-25%] scale-95 blur-xs pointer-events-none"
             }`}
           >
-            {callout.badge && (
-              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-mono tracking-widest uppercase font-semibold mb-2 shadow-sm transition-colors duration-300 ${
-                currentBg.isDark
-                  ? "bg-white/10 text-white border border-white/20 backdrop-blur-md"
-                  : "bg-black/90 text-white"
-              }`}>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
-                {callout.badge}
-              </span>
-            )}
-            <h3 className={`text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight transition-colors duration-300 ${
-              currentBg.isDark ? "text-white" : "text-zinc-950"
-            }`}>
+            {/* Badge & USP Tag */}
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+              {callout.badge && (
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-mono tracking-widest uppercase font-semibold shadow-sm transition-colors duration-300 ${
+                    currentBg.isDark
+                      ? "bg-white/10 text-white border border-white/20 backdrop-blur-md"
+                      : "bg-black/90 text-white"
+                  }`}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
+                  {callout.badge}
+                </span>
+              )}
+              {callout.uspTag && (
+                <span
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold tracking-wide border transition-colors duration-300 ${
+                    currentBg.isDark
+                      ? "bg-[#ed2690]/20 text-[#ff7ebd] border-[#ed2690]/35"
+                      : "bg-[#ed2690]/10 text-[#d41879] border-[#ed2690]/25"
+                  }`}
+                >
+                  <span className="text-[10px]">★</span>
+                  {callout.uspTag}
+                </span>
+              )}
+            </div>
+
+            <h3
+              className={`text-xl sm:text-2xl md:text-3xl lg:text-[30px] font-extrabold tracking-tight leading-tight transition-colors duration-300 ${
+                currentBg.isDark ? "text-white" : "text-zinc-950"
+              }`}
+            >
               {callout.title}
             </h3>
-            {callout.description && (
-              <p className={`mt-1.5 sm:mt-2 text-xs sm:text-sm font-medium leading-relaxed max-w-xs transition-colors duration-300 ${
-                currentBg.isDark ? "text-zinc-300" : "text-zinc-600"
-              }`}>
-                {callout.description}
-              </p>
+
+            {/* Short punchy bullet points */}
+            {callout.points && (
+              <ul className="mt-2.5 space-y-1.5 text-left">
+                {callout.points.map((point, idx) => (
+                  <li
+                    key={idx}
+                    className={`flex items-start gap-2 text-xs sm:text-[13px] font-medium leading-snug transition-colors duration-300 ${
+                      currentBg.isDark ? "text-zinc-200" : "text-zinc-700"
+                    }`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] mt-1.5 shrink-0" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {/* Spec highlights */}
+            {callout.specs && (
+              <div
+                className={`flex items-center justify-center sm:justify-start gap-4 sm:gap-6 mt-3.5 pt-3 border-t transition-colors duration-300 ${
+                  currentBg.isDark ? "border-white/15" : "border-black/10"
+                }`}
+              >
+                {callout.specs.map((spec, i) => (
+                  <div key={i} className="flex flex-col text-center sm:text-left">
+                    <span
+                      className={`text-[11px] sm:text-xs font-mono font-bold transition-colors duration-300 ${
+                        currentBg.isDark ? "text-white" : "text-zinc-900"
+                      }`}
+                    >
+                      {spec.value}
+                    </span>
+                    <span
+                      className={`text-[8px] sm:text-[9px] uppercase tracking-wider font-semibold transition-colors duration-300 ${
+                        currentBg.isDark ? "text-zinc-400" : "text-zinc-500"
+                      }`}
+                    >
+                      {spec.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         );
       })}
+
+      {/* Persistent Bottom Manufacturing Credibility Bar */}
+      <div className="absolute bottom-6 left-6 sm:left-12 md:left-16 lg:left-20 z-20 pointer-events-none hidden md:flex items-center gap-2.5 text-[10px] font-mono tracking-wider transition-all duration-300">
+        <div
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md border shadow-sm ${
+            currentBg.isDark
+              ? "bg-black/30 border-white/10 text-zinc-200"
+              : "bg-white/70 border-black/10 text-zinc-800"
+          }`}
+        >
+          <span>🇮🇳</span>
+          <span className="font-bold">PROUD INDIAN MANUFACTURER</span>
+          <span className="text-zinc-400">• EST. 1983</span>
+        </div>
+
+        <div
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md border shadow-sm ${
+            currentBg.isDark
+              ? "bg-black/30 border-white/10 text-zinc-300"
+              : "bg-white/70 border-black/10 text-zinc-800"
+          }`}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span>ISO 9001:2015</span>
+        </div>
+
+        <div
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md border shadow-sm ${
+            currentBg.isDark
+              ? "bg-black/30 border-white/10 text-zinc-300"
+              : "bg-white/70 border-black/10 text-zinc-800"
+          }`}
+        >
+          <span className="text-[#ed2690] font-bold">5-STAGE QC</span>
+          <span>&lt; 1% REJECTION</span>
+        </div>
+
+        <div
+          className={`hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md border shadow-sm ${
+            currentBg.isDark
+              ? "bg-black/30 border-white/10 text-zinc-300"
+              : "bg-white/70 border-black/10 text-zinc-800"
+          }`}
+        >
+          <span>MUMBAI &amp; UMBERGAON PLANTS</span>
+        </div>
+      </div>
 
 
       {/* 

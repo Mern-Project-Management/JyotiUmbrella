@@ -6,6 +6,7 @@ import VideoScrollHero from "@/components/sections/VideoScrollHero";
 import WhoWeAreSection from "@/components/sections/WhoWeAreSection";
 import ProductCategoriesSection from "@/components/sections/ProductCategoriesSection";
 import OurBrandsSection from "@/components/sections/OurBrandsSection";
+import BrandHighlightsSection from "@/components/sections/BrandHighlightsSection";
 import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
 import WhyChooseUs2 from "@/components/sections/WhyChooseUs2";
 import FeatureProductsSection from "@/components/sections/FeatureProductsSection";
@@ -40,6 +41,9 @@ export default function Home() {
 
       {/* 4. Section 3: Our Brands (White / Light Module · Umbrella Center Orbit) */}
       <OurBrandsSection />
+
+      {/* 4.1 Section: Brand & Manufacturing Key Pillars */}
+      <BrandHighlightsSection />
 
       {/* 5. Section 4: Feature Products (Full-bleed Pinned Showcase) */}
       <FeatureProductsSection />
