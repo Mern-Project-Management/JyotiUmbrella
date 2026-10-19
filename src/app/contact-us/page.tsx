@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 export default function ContactUsPage() {
+  const nameInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,6 +28,16 @@ export default function ContactUsPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#contact-form") {
+      const el = document.getElementById("contact-form");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => nameInputRef.current?.focus(), 400);
+      }
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -180,7 +191,7 @@ export default function ContactUsPage() {
             </div>
 
             {/* Right Column: Contact Form (7 cols) */}
-            <div className="lg:col-span-7">
+            <div id="contact-form" className="lg:col-span-7 scroll-mt-28">
               <div className="bg-white rounded-3xl p-6 sm:p-10 border border-zinc-200/90 shadow-xl relative overflow-hidden">
                 {/* Subtle top accent border with 15% pink center glow */}
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-zinc-900 via-[#ed2690] to-zinc-900" />
@@ -212,6 +223,7 @@ export default function ContactUsPage() {
                         Full Name <span className="text-[#ed2690]">*</span>
                       </label>
                       <input
+                        ref={nameInputRef}
                         type="text"
                         required
                         value={formData.name}

@@ -31,72 +31,72 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     id: "REV-001",
-    name: "Aarav Mehta",
-    role: "Founder & Creative Director, Studio Apex",
-    location: "Mumbai, Maharashtra",
-    productPurchased: "Aether Black • Titanium Series",
-    initials: "AM",
+    name: "Rajeshbhai Shah",
+    role: "Owner, Shah Novelties & Umbrella Mart (Distributor since 2008)",
+    location: "Crawford Market, Mumbai",
+    productPurchased: "Bulk Wholesale & Dealership Fleet",
+    initials: "RS",
     rating: 5,
-    highlight: "Withstood 80 km/h Mumbai Coastal Squalls",
+    highlight: "Zero Return Complaints & Customers Specifically Ask For Jyoti By Name",
     review:
-      "Living along Marine Drive, coastal squalls destroy ordinary umbrellas in weeks. The Aether Black is in a league of its own — the aerodynamic titanium ribs deflect gale-force gusts effortlessly without inverted buckling. It feels like tailored armor in your hand.",
-    badge: "Verified Owner • 120 km/h Tested",
+      "We have been dealing in wholesale umbrellas in Crawford Market for over 25 years. With Jyoti, our customer return rate is practically zero. The rib mechanism, shaft strength, and auto-open springs are so reliable that retail shopkeepers and walk-in buyers specifically ask for Jyoti by name every monsoon season.",
+    badge: "Verified Dealer • 16+ Years Partner",
     unstructured: { bottomX: -32, bottomY: 26, rotate: -4 },
   },
   {
     id: "REV-002",
-    name: "Priya Shah",
-    role: "Senior Landscape Architect",
-    location: "Bengaluru, Karnataka",
-    productPurchased: "Urban Fold • Daily Mobility",
-    initials: "PS",
+    name: "Sneha Kulkarni",
+    role: "Daily Suburban Commuter & Senior Analyst",
+    location: "Dadar, Mumbai",
+    productPurchased: "E·Series 3-Fold Auto Open",
+    initials: "SK",
     rating: 5,
-    highlight: "Whisper-Quiet 0.3s Kinetic Deployment",
+    highlight: "Survived 3 Mumbai Monsoons Without A Single Broken Rib",
     review:
-      "As an architect, I look for precision engineering and pure minimalism. The Urban Fold slips into my everyday leather tote with zero bulk. The kinetic 0.3s automatic push-button opens with whisper-quiet smoothness, and the matte grip is pure ergonomic luxury.",
-    badge: "Verified Owner • Featherweight 210g",
+      "Daily train travel through crowded Dadar station in peak July rains will destroy cheap umbrellas in days. My Jyoti E-Series umbrella has survived three intense monsoons without a single bent rib, loose rivet, or inverted canopy in coastal wind tunnels. One-handed push button makes getting in and out of cabs seamless.",
+    badge: "Verified End User • 3 Monsoons Strong",
     unstructured: { bottomX: -16, bottomY: 31, rotate: 3 },
   },
   {
     id: "REV-003",
-    name: "Dr. Vikramaditya Malhotra",
-    role: "Senior Vascular Surgeon & Collector",
-    location: "New Delhi, NCR",
-    productPurchased: "Executive Shield • Bespoke Heritage",
-    initials: "VM",
+    name: "Mahendra Patel",
+    role: "Proprietor, Gujarat Rainwear & Luggage Hub",
+    location: "Ahmedabad, Gujarat",
+    productPurchased: "Regional Retail & Distribution Fleet",
+    initials: "MP",
     rating: 5,
-    highlight: "Heirloom Craftsmanship & Solid Chestnut Handle",
+    highlight: "Fastest-Moving Inventory On Our Retail Racks",
     review:
-      "The handcrafted solid chestnut crook handle and machined brass ferrules evoke the heritage of classic Savile Row tailoring. It provides commanding presence and broad, dry canopy shelter for long walks in the capital rains. A true heirloom piece.",
-    badge: "Verified Owner • Bespoke Handcrafted",
+      "Every year before the monsoon hits Gujarat, Jyoti is our largest advance stock order. From the Kidrella line for school children to their executive windproof range, the build quality and fabric stitching speak for themselves. The dealer margins are fair, packaging is pristine, and delivery is always on schedule.",
+    badge: "Authorized Dealer • 8,500+ Units Sold",
     unstructured: { bottomX: 0, bottomY: 25, rotate: -2 },
   },
   {
     id: "REV-004",
-    name: "Ananya Deshmukh",
-    role: "Creative Producer & Travel Journalist",
-    location: "Pune, Maharashtra",
-    productPurchased: "Monsoon Pro • Storm Defense",
-    initials: "AD",
+    name: "Meera Nambiar",
+    role: "Parent & High School Educator",
+    location: "Kochi, Kerala",
+    productPurchased: "Kidrella Children's Safety Edition",
+    initials: "MN",
     rating: 5,
-    highlight: "Tested in Cherrapunji Monsoon Torrent",
+    highlight: "Pinch-Free Runner & Rounded Safety Tips For My Daughter",
     review:
-      "I field-tested the Monsoon Pro during the monsoon in Meghalaya. The 210T nano-barrier pongee sheds water like a lotus leaf — one gentle flick and it's dry enough to put inside my bag. The dual-vented canopy never flipped once in torrential downpours.",
-    badge: "Verified Owner • Dual-Vent Anti-Inversion",
+      "I bought two Kidrella umbrellas for my 7-year-old daughter for the heavy Kerala monsoon school season. The pinch-free sliding runner means she never pinches her fingers opening or closing it, and the rounded rib tips provide complete safety in school crowds. Lightweight, vibrant colors, and completely leak-proof.",
+    badge: "Verified Parent • Child-Safe Design",
     unstructured: { bottomX: 16, bottomY: 32, rotate: 4 },
   },
   {
     id: "REV-005",
-    name: "Rohan & Neha Singhania",
-    role: "Managing Directors, Heritage Luxury Estates",
-    location: "Kolkata, West Bengal",
-    productPurchased: "Jyoti Corporate Custom Fleet",
-    initials: "RS",
+    name: "Amitav Sengupta",
+    role: "Head of Corporate Procurement, FinTech Horizons",
+    location: "Pune, Maharashtra",
+    productPurchased: "Custom Corporate Logo Fleet (1,200 Units)",
+    initials: "AS",
     rating: 5,
-    highlight: "Unmatched Feedback from International Guests",
+    highlight: "Crisp Screen Printing & Robust Fiberglass Canopy",
     review:
-      "We commissioned a bespoke fleet of branded Jyoti umbrellas for our heritage boutique estates. Our international guests constantly praise their substantial balance, exquisite detailing, and unwavering reliability. It represents Indian luxury craft at its finest.",
-    badge: "Verified Fleet Client • Bespoke Hospitality",
+      "We procured 1,200 customized umbrellas for our pan-India employee monsoon kits. The Jyoti corporate team matched our exact Pantone branding with razor-sharp silk-screen printing that hasn't peeled or faded. Our employees constantly compliment the solid hand feel, auto-open kinetic deploy, and storm resistance.",
+    badge: "Corporate Client • 1,200 Units Fleet",
     unstructured: { bottomX: 32, bottomY: 27, rotate: -3 },
   },
 ];
@@ -318,13 +318,13 @@ export default function TestimonialSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-4">
-            <AnimatedTextTitle text="Tested by Nature." textColor="#18181b" />{" "}
+            <AnimatedTextTitle text="Trusted by Dealers." textColor="#18181b" />{" "}
             <strong className="font-black text-black">
-              <AnimatedTextTitle text="Loved by Explorers." textColor="#09090b" delay={0.35} />
+              <AnimatedTextTitle text="Proven by End Users." textColor="#09090b" delay={0.35} />
             </strong>
           </h2>
           <p className="mt-1 text-xs sm:text-sm font-mono text-zinc-600 uppercase tracking-widest font-semibold">
-            Real Stories of Storm Defense & Tailored Luxury
+            Real Stories from Retail Dealers, Daily Commuters & Corporate Clients
           </p>
         </header>
 

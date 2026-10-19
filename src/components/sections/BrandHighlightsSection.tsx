@@ -40,15 +40,21 @@ export default function BrandHighlightsSection() {
   return (
     <section
       id="brand-pillars"
-      className="relative w-full py-20 sm:py-28 bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 overflow-hidden"
+      className="relative w-full pt-10 sm:pt-14 pb-16 sm:pb-20 bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 overflow-hidden"
     >
       <div className="w-full max-w-6xl mx-auto px-6 md:px-10 lg:px-12">
-        {/* Header: Title & Subtitle matching the reference image */}
+        {/* Header: Title & Subtitle matching the brand section font family */}
         <div className="mb-10 sm:mb-12 max-w-2xl">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#0a192f] tracking-tight leading-[1.18]">
+          <div className="flex items-center gap-3 mb-2.5">
+            <span className="w-5 h-px bg-[#ed2690]" />
+            <span className="text-[10px] font-mono tracking-[0.34em] uppercase font-bold text-zinc-500">
+              04 — Built Right
+            </span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-zinc-950 tracking-tight leading-[1.15]">
             Built right, start to finish
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+          <p className="mt-3 text-[15px] text-zinc-500 leading-relaxed font-normal">
             From the frame to the fabric, everything is made with care and checked before it reaches you.
           </p>
         </div>
@@ -60,19 +66,19 @@ export default function BrandHighlightsSection() {
             return (
               <div
                 key={pillar.id}
-                className="relative flex items-center gap-5 p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 border-l-4 border-l-[#d97706] shadow-[0_4px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300"
+                className="relative flex items-center gap-5 p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 border-l-4 border-l-[#ed2690] shadow-[0_4px_16px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(237,38,144,0.08)] transition-all duration-300"
               >
-                {/* Circular Warm Icon Badge */}
-                <div className="w-14 h-14 rounded-full bg-[#fef3e9] flex items-center justify-center shrink-0">
-                  <Icon className="w-6 h-6 text-[#d97706] stroke-[1.8]" />
+                {/* Circular Pink Icon Badge */}
+                <div className="w-14 h-14 rounded-full bg-[#ed2690]/10 flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6 text-[#ed2690] stroke-[1.8]" />
                 </div>
 
                 {/* Text Content */}
                 <div className="min-w-0">
-                  <h3 className="text-lg sm:text-[19px] font-bold text-[#0a192f] tracking-tight leading-snug">
+                  <h3 className="text-lg sm:text-[19px] font-bold text-zinc-950 tracking-tight leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="mt-1 text-sm text-zinc-500 leading-relaxed font-normal">
                     {pillar.desc}
                   </p>
                 </div>

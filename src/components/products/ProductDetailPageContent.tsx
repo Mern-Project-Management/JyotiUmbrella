@@ -49,7 +49,7 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || "");
 
   // Detail tab state
-  const [activeTab, setActiveTab] = useState<"features" | "specs" | "branding" | "shipping">("features");
+  const [activeTab, setActiveTab] = useState<"features" | "specs">("features");
 
   // FAQ accordion state
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -341,28 +341,6 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                 >
                   Engineering Specifications
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("branding")}
-                  className={`px-3 py-1.5 rounded-md text-[10px] sm:text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer uppercase tracking-wider ${
-                    activeTab === "branding"
-                      ? "bg-zinc-900 text-white shadow-xs"
-                      : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-                  }`}
-                >
-                  Custom Branding &amp; Printing
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("shipping")}
-                  className={`px-3 py-1.5 rounded-md text-[10px] sm:text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer uppercase tracking-wider ${
-                    activeTab === "shipping"
-                      ? "bg-zinc-900 text-white shadow-xs"
-                      : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-                  }`}
-                >
-                  MOQ &amp; Dispatch
-                </button>
               </div>
 
               {/* Tab 1: Features & Highlights */}
@@ -450,86 +428,9 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                 </div>
               )}
 
-              {/* Tab 3: Custom Branding & Printing */}
-              {activeTab === "branding" && (
-                <div className="space-y-5 animate-in fade-in duration-200">
-                  <div className="max-w-2xl mb-4">
-                    <h3 className="text-lg font-bold text-zinc-900 mb-1">
-                      Corporate Logo &amp; Custom Branding Options
-                    </h3>
-                    <p className="text-[11px] text-zinc-500">
-                      Jyoti Umbrella offers end-to-end custom branding for leading corporations, IT firms, and luxury brands.
-                    </p>
-                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200">
-                      <h4 className="font-bold text-zinc-900 text-[13px] mb-1.5">Precision Silk-Screen Printing</h4>
-                      <p className="text-xs text-zinc-600 leading-relaxed">
-                        Vibrant, fade-resistant ink formulated to adhere cleanly to Teflon™ treated canopy fabric.
-                      </p>
-                    </div>
-                    <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200">
-                      <h4 className="font-bold text-zinc-900 text-[13px] mb-1.5">Laser Engraved Handles</h4>
-                      <p className="text-xs text-zinc-600 leading-relaxed">
-                        Permanent high-precision laser engraving on maple wood, brushed metal, or matte handles.
-                      </p>
-                    </div>
-                    <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200">
-                      <h4 className="font-bold text-zinc-900 text-[13px] mb-1.5">Custom Presentation Packaging</h4>
-                      <p className="text-xs text-zinc-600 leading-relaxed">
-                        Custom branded sleeves, embossed gift boxes, and branded ribbon ties for VIP corporate gifting.
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="pt-2">
-                    <Link
-                      href="/customize-umbrella"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-[#ed2690] transition-colors"
-                    >
-                      <span>Explore 3D Custom Umbrella Designer</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              )}
 
-              {/* Tab 4: Shipping, MOQ & Dispatch */}
-              {activeTab === "shipping" && (
-                <div className="space-y-5 animate-in fade-in duration-200">
-                  <div className="max-w-2xl mb-4">
-                    <h3 className="text-lg font-bold text-zinc-900 mb-1">
-                      Order Quantities &amp; Nationwide Logistics
-                    </h3>
-                    <p className="text-[11px] text-zinc-500">
-                      Direct factory dispatch from our primary manufacturing units across India.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
-                      <span className="text-[10px] font-bold text-[#ed2690] uppercase tracking-wider block mb-1">
-                        Minimum Order Quantity (MOQ)
-                      </span>
-                      <p className="text-xs text-zinc-800 font-semibold mb-1">{product.moq}</p>
-                      <p className="text-[11px] text-zinc-500">
-                        Single unit evaluation samples can be requested for corporate procurement approval.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
-                      <span className="text-[10px] font-bold text-[#ed2690] uppercase tracking-wider block mb-1">
-                        Dispatch &amp; Delivery Timeline
-                      </span>
-                      <p className="text-xs text-zinc-800 font-semibold mb-1">{product.leadTime}</p>
-                      <p className="text-[11px] text-zinc-500">
-                        Custom printed orders dispatched within 7–10 days with pan-India insured freight logistics.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Product-Specific FAQs */}

@@ -208,7 +208,7 @@ export default function OurBrandsSection() {
     <section
       ref={sectionRef}
       id="our-brands"
-      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 z-30 lg:z-auto lg:h-[180vh]"
+      className="relative w-full bg-[#f8fafc] text-zinc-900 border-t border-zinc-200/80 z-30 lg:z-auto lg:h-screen"
     >
       {/* ── MOBILE SLIDER VIEWPORT (Hidden on desktop) ────────────────────────── */}
       <div className="block lg:hidden w-full relative z-30 bg-[#f8fafc] pt-20 pb-24 overflow-hidden">
@@ -273,10 +273,10 @@ export default function OurBrandsSection() {
         </div>
       </div>
 
-      {/* ── DESKTOP PINNED VIEWPORT ──────────────────────────────────────────────────── */}
+      {/* ── DESKTOP VIEWPORT ──────────────────────────────────────────────────────── */}
       <div
         ref={pinRef}
-        className="hidden lg:block sticky top-0 w-full h-screen overflow-hidden bg-[#f8fafc]"
+        className="hidden lg:block relative w-full h-screen overflow-hidden bg-[#f8fafc]"
       >
 
         {/* ── BACKGROUND LAYER ─────────────────────────────────────────────── */}
@@ -285,7 +285,7 @@ export default function OurBrandsSection() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 65% 65% at 55% 50%, rgba(237,38,144,0.04) 0%, rgba(248,250,252,0) 75%)",
+              "radial-gradient(ellipse 65% 65% at 62% 57%, rgba(237,38,144,0.04) 0%, rgba(248,250,252,0) 75%)",
           }}
         />
         {/* Left edge soft vignette */}
@@ -323,16 +323,16 @@ export default function OurBrandsSection() {
         </div>
 
         {/* ── SVG ORBITAL RING ─────────────────────────────────────────────── */}
-        {/* Precision elliptical orbit centered at (58%, 52%) */}
+        {/* Precision elliptical orbit centered at (62%, 57%) */}
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ zIndex: 3 }}
           viewBox="0 0 200 100"
           preserveAspectRatio="none"
         >
-          {/* Main orbit path centered at 58% (116/200), 52% (52/100) */}
+          {/* Main orbit path centered at 62% (124/200), 57% (57/100) */}
           <ellipse
-            cx="116" cy="52"
+            cx="124" cy="57"
             rx="46" ry="24"
             fill="none"
             stroke="rgba(0,0,0,0.09)"
@@ -341,16 +341,16 @@ export default function OurBrandsSection() {
           />
           {/* Inner accent halo */}
           <ellipse
-            cx="116" cy="52"
+            cx="124" cy="57"
             rx="12" ry="5.5"
             fill="none"
             stroke="rgba(237,38,144,0.18)"
             strokeWidth="0.12"
           />
           {/* Radial guideline accents */}
-          <line x1="116" y1="52" x2="162" y2="52" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.5 1.5" />
-          <line x1="116" y1="52" x2="90" y2="34" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.5 1.5" />
-          <line x1="116" y1="52" x2="90" y2="70" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.5 1.5" />
+          <line x1="124" y1="57" x2="170" y2="57" stroke="rgba(0,0,0,0.04)" strokeWidth="0.08" strokeDasharray="0.5 1.5" />
+          <line x1="124" y1="57" x2="98" y2="39" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.5 1.5" />
+          <line x1="124" y1="57" x2="98" y2="75" stroke="rgba(0,0,0,0.03)" strokeWidth="0.06" strokeDasharray="0.5 1.5" />
         </svg>
 
         {/* ── SECTION HEADER & DYNAMIC BRAND SPOTLIGHT (Left Side) ─────────── */}
@@ -395,11 +395,11 @@ export default function OurBrandsSection() {
           </div>
         </header>
 
-        {/* ── BRAND LOGOS ORBIT (Solar System Style - Centered at 58% X, 52% Y) ── */}
+        {/* ── BRAND LOGOS ORBIT (Solar System Style - Centered at 62% X, 57% Y) ── */}
         <div
           id="brand-orbit-center"
           className="absolute pointer-events-none"
-          style={{ top: "52%", left: "58%" }}
+          style={{ top: "57%", left: "62%" }}
           aria-label="Brand orbit"
         >
           {BRANDS.map((brand, i) => {

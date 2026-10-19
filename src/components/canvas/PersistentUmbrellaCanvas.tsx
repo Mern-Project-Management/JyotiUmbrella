@@ -319,8 +319,8 @@ export default function PersistentUmbrellaCanvas() {
       // Compute Our Brands world position once (used by multiple blocks)
       const orbitEl = document.getElementById("brand-orbit-center");
       const orbitPos = getDockWorldPos(orbitEl);
-      const defaultBrandsX = 0.48 * xFactor;
-      const defaultBrandsY = -0.14;
+      const defaultBrandsX = 0.58 * xFactor;
+      const defaultBrandsY = -0.22;
       const brandsWorldX = orbitPos ? orbitPos.x : defaultBrandsX;
       const brandsWorldY = orbitPos ? orbitPos.y : defaultBrandsY;
 
@@ -384,7 +384,8 @@ export default function PersistentUmbrellaCanvas() {
         targetTransformRef.current.rx = 0.15;
         targetTransformRef.current.ry = 1.2;
         targetTransformRef.current.rz = 0.0;
-        targetTransformRef.current.opacity = 1.0;
+        const exitFade = Math.min(1.0, brandsRect.bottom / (windowH * 0.35));
+        targetTransformRef.current.opacity = exitFade;
       }
       // E. Completely outside active sections
       else {
@@ -542,8 +543,8 @@ export default function PersistentUmbrellaCanvas() {
         else if (isInBrands) {
           const orbitEl = document.getElementById("brand-orbit-center");
           const orbitPos = getDockWorldPos(orbitEl);
-          const fixedX = orbitPos ? orbitPos.x : 0.48 * (window.innerWidth < 768 ? 0.0 : 1.0);
-          const fixedY = orbitPos ? orbitPos.y : -0.14;
+          const fixedX = orbitPos ? orbitPos.x : 0.58 * (window.innerWidth < 768 ? 0.0 : 1.0);
+          const fixedY = orbitPos ? orbitPos.y : -0.22;
 
           groupCenter.position.set(fixedX, fixedY, 0.0);
           groupCenter.rotation.set(
