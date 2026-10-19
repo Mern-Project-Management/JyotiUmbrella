@@ -374,6 +374,7 @@ export default function OurBrandsSection() {
               From executive precision to youth safety and Swiss-inspired luxury, discover the specialized collections engineered under the Jyoti umbrella.
             </p>
           </div>
+          
 
           {/* Active Brand Dynamic Spotlight Card */}
           <div className="pointer-events-auto max-w-[380px] p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-zinc-200/90 shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all duration-300">
