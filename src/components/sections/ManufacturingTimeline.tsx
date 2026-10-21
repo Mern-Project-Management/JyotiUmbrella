@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Sparkles } from "lucide-react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -114,225 +113,149 @@ const TOTAL_FRAMES = 160;
 
 export default function ManufacturingTimeline() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
-  const currentFrameRef = useRef<number>(0);
-  const targetFrameRef = useRef<number>(0);
-  const lastActiveFrameRef = useRef<number>(-1);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+
+  const targetProgressRef = useRef<number>(0);
+  const currentProgressRef = useRef<number>(0);
+  const rafRef = useRef<number>(0);
+  const isSeekingRef = useRef<boolean>(false);
+  const pendingTimeRef = useRef<number | null>(null);
+  const lastFrameRef = useRef<number>(-1);
 
   const [activeFrame, setActiveFrame] = useState(0);
-  const [isInitialReady, setIsInitialReady] = useState(false);
 
-  // Responsive full-screen canvas draw with 80% frame scaling and seamless background matching
-  const drawFrame = useCallback((frameIndex: number) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const clampedIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIndex)));
-    let imgToDraw = imagesRef.current[clampedIndex];
-
-    // If frame is still decoding/loading, pick closest loaded frame to avoid flickering or jumping to frame 0
-    if (!imgToDraw || !imgToDraw.complete || imgToDraw.naturalWidth === 0) {
-      for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
-        const prev = clampedIndex - offset;
-        if (prev >= 0 && imagesRef.current[prev]?.complete && (imagesRef.current[prev]?.naturalWidth || 0) > 0) {
-          imgToDraw = imagesRef.current[prev];
-          break;
-        }
-        const next = clampedIndex + offset;
-        if (next < TOTAL_FRAMES && imagesRef.current[next]?.complete && (imagesRef.current[next]?.naturalWidth || 0) > 0) {
-          imgToDraw = imagesRef.current[next];
-          break;
-        }
-      }
-    }
-
-    const cWidth = canvas.width;
-    const cHeight = canvas.height;
-
-    // Studio background gradient matching exact frame lighting and page tone
-    const bgGrad = ctx.createLinearGradient(0, 0, cWidth, 0);
-    bgGrad.addColorStop(0, "#ececee");
-    bgGrad.addColorStop(0.3, "#f1f2f4");
-    bgGrad.addColorStop(0.6, "#f8fafc");
-    bgGrad.addColorStop(1, "#f8fafc");
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, cWidth, cHeight);
-
-    const isMobile = cWidth < 1024 || cHeight > cWidth;
-
-    if (imgToDraw && imgToDraw.complete && imgToDraw.naturalWidth > 0) {
-      const imgWidth = imgToDraw.naturalWidth;
-      const imgHeight = imgToDraw.naturalHeight;
-
-      if (isMobile) {
-        // Upper side for frames with increased height and prominent visual scale
-        const isPortrait = cHeight > cWidth;
-        const upperAreaHeight = isPortrait ? Math.floor(cHeight * 0.52) : Math.floor(cHeight * 0.60);
-
-        // Scale to achieve maximum height while keeping the entire umbrella object visible
-        const targetHeight = Math.min(upperAreaHeight - 15, 440);
-        // The umbrella object span in the 1280 frame is ~760px, so max scale by width allows a much taller frame without clipping
-        const maxScaleByWidth = (cWidth - 16) / 760;
-        const scale = Math.min(targetHeight / imgHeight, maxScaleByWidth);
-
-        const renderW = imgWidth * scale;
-        const renderH = imgHeight * scale;
-
-        // Umbrella focal center in 1280 frame: stages 1-4 centered at ~420px, stage 6 transitions to ~680px
-        const p = clampedIndex / (TOTAL_FRAMES - 1);
-        const focalX = p < 0.70 ? 420 : 420 + ((p - 0.70) / 0.30) * 260;
-
-        // Position umbrella so focal center aligns with screen center
-        let posX = (cWidth / 2) - (focalX * scale);
-        // Clamp posX within [cWidth - renderW, 0] so edges blend seamlessly with canvas studio background
-        const minPosX = cWidth - renderW;
-        const maxPosX = 0;
-        posX = Math.max(minPosX, Math.min(maxPosX, posX));
-
-        const posY = Math.max(10, (upperAreaHeight - renderH) / 2 + 16);
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(imgToDraw, 0, 0, imgWidth, imgHeight, posX, posY, renderW, renderH);
-      } else {
-        // Desktop: Scaled to touch top: 0, bottom: 0, and left: 0 with 15% overlap
-        const scale = cHeight / imgHeight;
-        const renderW = imgWidth * scale;
-        const renderH = cHeight;
-        const posX = 0;
-        const posY = 0;
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(imgToDraw, 0, 0, imgWidth, imgHeight, posX, posY, renderW, renderH);
-
-        // Overlap color just 15% instead of 50%
-        const frameRight = posX + renderW;
-        const blendStartX = Math.max(0, posX + renderW * 0.85);
-        const blendSolidX = frameRight;
-
-        if (blendSolidX > blendStartX) {
-          const rightGrad = ctx.createLinearGradient(blendStartX, 0, blendSolidX, 0);
-          rightGrad.addColorStop(0, "rgba(248, 250, 252, 0)");
-          rightGrad.addColorStop(0.35, "rgba(248, 250, 252, 0.4)");
-          rightGrad.addColorStop(0.75, "rgba(248, 250, 252, 0.85)");
-          rightGrad.addColorStop(1, "#f8fafc");
-          ctx.fillStyle = rightGrad;
-          ctx.fillRect(blendStartX, 0, blendSolidX - blendStartX, cHeight);
-        }
-
-        // Ensure 100% solid background from frameRight to the entire right edge
-        if (cWidth > frameRight) {
-          ctx.fillStyle = "#f8fafc";
-          ctx.fillRect(frameRight - 1, 0, cWidth - frameRight + 2, cHeight);
-        }
-      }
-    }
-  }, []);
-
-  // Preload frames progressively
+  // ── High-Performance Smooth Scrubbing Loop ───────────────────────────────────
   useEffect(() => {
-    let isMounted = true;
-    const images: HTMLImageElement[] = [];
+    const video = videoRef.current;
+    if (!video) return;
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      const img = new Image();
-      const numStr = (i + 1).toString().padStart(3, "0");
-      img.src = `/frames/manufacturing/frame_${numStr}.webp`;
-
-      img.onload = () => {
-        if (!isMounted) return;
-        if (i === 0) {
-          setIsInitialReady(true);
-          drawFrame(0);
+    // Listen to seeked event to process queued seek frames without locking the decoder
+    const handleSeeked = () => {
+      isSeekingRef.current = false;
+      if (pendingTimeRef.current !== null && videoRef.current) {
+        const nextTime = pendingTimeRef.current;
+        pendingTimeRef.current = null;
+        if (Math.abs(videoRef.current.currentTime - nextTime) > 0.015) {
+          isSeekingRef.current = true;
+          videoRef.current.currentTime = nextTime;
         }
-      };
+      }
+    };
 
-      images.push(img);
-    }
+    video.addEventListener("seeked", handleSeeked);
 
-    imagesRef.current = images;
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    const tick = () => {
+      const vid = videoRef.current;
+      if (!vid) {
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
+
+      const duration = vid.duration;
+      if (duration && isFinite(duration)) {
+        const diff = targetProgressRef.current - currentProgressRef.current;
+        if (Math.abs(diff) > 0.0001) {
+          currentProgressRef.current = lerp(
+            currentProgressRef.current,
+            targetProgressRef.current,
+            0.22
+          );
+        } else {
+          currentProgressRef.current = targetProgressRef.current;
+        }
+
+        const clamped = Math.max(0, Math.min(1, currentProgressRef.current));
+        const newTime = clamped * duration;
+
+        // Apply non-blocking currentTime seek
+        if (Math.abs(vid.currentTime - newTime) > 0.015) {
+          if (!isSeekingRef.current) {
+            isSeekingRef.current = true;
+            vid.currentTime = newTime;
+          } else {
+            pendingTimeRef.current = newTime;
+          }
+        }
+
+        // Direct DOM update for progress bar to avoid React re-render overhead
+        if (progressBarRef.current) {
+          progressBarRef.current.style.width = `${clamped * 100}%`;
+        }
+
+        // Only update activeFrame state when frame index actually changes
+        const frameIdx = Math.min(
+          TOTAL_FRAMES - 1,
+          Math.max(0, Math.round(clamped * (TOTAL_FRAMES - 1)))
+        );
+        if (frameIdx !== lastFrameRef.current) {
+          lastFrameRef.current = frameIdx;
+          setActiveFrame(frameIdx);
+        }
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      isMounted = false;
+      cancelAnimationFrame(rafRef.current);
+      video.removeEventListener("seeked", handleSeeked);
     };
-  }, [drawFrame]);
+  }, []);
 
-  // Handle Full-Screen Canvas Resizing (DPR high-DPI support)
-  useEffect(() => {
-    const handleResize = () => {
-      const canvas = canvasRef.current;
-      const container = containerRef.current;
-      if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = container ? container.clientWidth : window.innerWidth;
-      const height = container ? container.clientHeight : window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      drawFrame(currentFrameRef.current);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [drawFrame, isInitialReady]);
-
-  // Render loop with smooth, responsive lerp
-  useEffect(() => {
-    let animId: number;
-
-    const renderLoop = () => {
-      const diff = targetFrameRef.current - currentFrameRef.current;
-      if (Math.abs(diff) > 0.01) {
-        currentFrameRef.current += diff * 0.45;
-      } else {
-        currentFrameRef.current = targetFrameRef.current;
-      }
-
-      const rounded = Math.round(currentFrameRef.current);
-      drawFrame(rounded);
-
-      if (rounded !== lastActiveFrameRef.current) {
-        lastActiveFrameRef.current = rounded;
-        setActiveFrame(rounded);
-      }
-
-      animId = requestAnimationFrame(renderLoop);
-    };
-
-    animId = requestAnimationFrame(renderLoop);
-    return () => cancelAnimationFrame(animId);
-  }, [drawFrame]);
-
-  // GSAP Pin & Scroll Scrubbing: Smoothly manages all 160 frames on scroll
+  // ── GSAP Pin & Scroll Scrubbing with video playback unlock ─────────────────
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    const video = videoRef.current;
+    if (!container || !video) return;
 
     const isMobile = window.innerWidth < 768;
     const trigger = ScrollTrigger.create({
       trigger: container,
       start: "top top",
-      end: isMobile ? "+=2200" : "+=3000",
+      end: isMobile ? "+=2000" : "+=2600",
       pin: true,
       pinSpacing: true,
       anticipatePin: 1,
-      scrub: 0.2,
+      scrub: 0.1,
       onUpdate: (self) => {
-        const p = self.progress;
-        const frameIdx = Math.min(
-          TOTAL_FRAMES - 1,
-          Math.max(0, Math.round(p * (TOTAL_FRAMES - 1)))
-        );
-        targetFrameRef.current = frameIdx;
+        targetProgressRef.current = self.progress;
       },
     });
 
+    // Unlock video seeking across modern mobile & desktop browsers
+    const unlock = () => {
+      video.muted = true;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            video.pause();
+            if (targetProgressRef.current === 0) {
+              video.currentTime = 0;
+            }
+          })
+          .catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    if (video.readyState >= 2) {
+      unlock();
+    } else {
+      video.addEventListener("canplay", unlock, { once: true });
+      video.addEventListener("loadedmetadata", unlock, { once: true });
+    }
+
     return () => {
       trigger.kill();
+      video.removeEventListener("canplay", unlock);
+      video.removeEventListener("loadedmetadata", unlock);
     };
   }, []);
 
@@ -341,37 +264,46 @@ export default function ManufacturingTimeline() {
       ref={containerRef}
       id="precision-timeline-fullscreen"
       style={{
-        background: "linear-gradient(135deg, #ececee 0%, #f1f2f4 30%, #f8fafc 60%, #f8fafc 100%)",
+        background:
+          "linear-gradient(135deg, #ececee 0%, #f1f2f4 30%, #f8fafc 60%, #f8fafc 100%)",
       }}
       className="relative w-full w-screen max-w-full h-screen min-h-screen overflow-hidden select-none touch-pan-y text-zinc-900 z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.14)]"
     >
-      {/* 100% Full-Screen Canvas covering entire viewport */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full block pointer-events-none z-0"
-      />
+      {/* Full video container: upper on mobile, full-height on desktop */}
+      <div className="absolute inset-0 flex items-start lg:items-center justify-center lg:justify-start pointer-events-none z-0">
+        <video
+          ref={videoRef}
+          src="/new_manufacturing.mp4"
+          muted
+          playsInline
+          preload="auto"
+          className="w-full h-[54vh] sm:h-[58vh] lg:h-full object-contain object-center lg:object-left pointer-events-none mt-8 sm:mt-12 lg:mt-0 will-change-transform"
+        />
+      </div>
 
-      {/* Right-to-left background gradient overlay - only on desktop */}
+      {/* Desktop overlay: subtle right-to-left gradient to guarantee pristine text legibility */}
       <div
         className="hidden lg:block absolute inset-0 pointer-events-none z-10"
         style={{
           background:
-            "linear-gradient(to left, #f8fafc 0%, #f8fafc 4%, rgba(248, 250, 252, 0.8) 8%, rgba(248, 250, 252, 0.3) 12%, transparent 15%)",
+            "linear-gradient(to left, #f8fafc 0%, #f8fafc 25%, rgba(248, 250, 252, 0.85) 40%, rgba(248, 250, 252, 0.25) 55%, transparent 70%)",
         }}
         aria-hidden="true"
       />
 
-      {/* Sleek Dynamic Frame Tracker HUD - Positioned below navbar on mobile/tablet to prevent overlap with hamburger menu */}
-      {/* <div className="absolute top-[75px] sm:top-[80px] lg:top-[40px] right-[20px] sm:right-[30px] lg:right-[50px] z-20 flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-zinc-200/90 shadow-xs pointer-events-none text-zinc-700">
-        <span className="w-2 h-2 rounded-full bg-[#ed2690] animate-pulse" />
-        <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-wider uppercase">
-          FRAME {String(activeFrame + 1).padStart(3, "0")} / {TOTAL_FRAMES}
-        </span>
-      </div> */}
+      {/* Mobile overlay: subtle bottom fade to guarantee contrast for the callout cards */}
+      <div
+        className="lg:hidden absolute bottom-0 left-0 right-0 h-[48vh] pointer-events-none z-10"
+        style={{
+          background:
+            "linear-gradient(to bottom, transparent 0%, rgba(248, 250, 252, 0.8) 35%, #f8fafc 65%, #f8fafc 100%)",
+        }}
+        aria-hidden="true"
+      />
 
       {/* 
         Custom Frame Intermediate Text Overlays:
-        On Small & Tablet devices (< lg): Anchored below the frames with 100% transparent background
+        On Small & Tablet devices (< lg): Anchored below the frames with transparent background
         On Desktop (>= lg): Positioned cleanly on the right half, vertically centered
       */}
       {TIMELINE_CALLOUTS.map((callout) => {
@@ -428,6 +360,24 @@ export default function ManufacturingTimeline() {
           </div>
         );
       })}
+
+      {/* Subtle bottom stage progress indicator */}
+      <div className="absolute bottom-0 left-0 right-0 z-30 h-[3px] bg-zinc-200/60 pointer-events-none">
+        <div
+          ref={progressBarRef}
+          className="h-full bg-[#ed2690] transition-none w-0"
+        />
+        {/* Subtle segment step dividers */}
+        {TIMELINE_CALLOUTS.map((callout) => (
+          <div
+            key={callout.id}
+            className="absolute top-0 bottom-0 w-px bg-zinc-400/40"
+            style={{
+              left: `${(callout.startFrame / TOTAL_FRAMES) * 100}%`,
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }
