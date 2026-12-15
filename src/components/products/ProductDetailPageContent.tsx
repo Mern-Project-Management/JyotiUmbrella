@@ -96,7 +96,7 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
                     {/* Top Badges */}
@@ -141,7 +141,7 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                           alt={img.label}
                           fill
                           sizes="150px"
-                          className="object-cover object-center"
+                          className="object-contain object-center"
                         />
                         <div className="absolute inset-0 bg-black/5 hover:bg-transparent" />
                         <span className="absolute bottom-1 left-1 right-1 text-[9px] font-bold text-center bg-white/90 py-0.5 rounded text-zinc-800 truncate">
@@ -151,133 +151,76 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                     ))}
                   </div>
 
-                  {/* Laboratory Quality Guarantees */}
-                  <div className="mt-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 grid grid-cols-3 gap-2 text-center">
-                    <div>
-                      <span className="block text-xs font-bold text-zinc-900">ISO 9001:2015</span>
-                      <span className="text-[10px] text-zinc-500 font-medium">Certified Quality</span>
-                    </div>
-                    <div className="border-x border-zinc-200">
-                      <span className="block text-xs font-bold text-zinc-900">60 km/h Gale</span>
-                      <span className="text-[10px] text-zinc-500 font-medium">Wind Tunnel Tested</span>
-                    </div>
-                    <div>
-                      <span className="block text-xs font-bold text-zinc-900">UPF 50+</span>
-                      <span className="text-[10px] text-zinc-500 font-medium">UV Protection</span>
-                    </div>
-                  </div>
                 </div>
 
-                {/* RIGHT: Product Details & Commercial Action Column */}
+                {/* RIGHT: Product Details Column */}
                 <div className="lg:col-span-6 flex flex-col justify-between">
                   <div>
-                    {/* Brand Pill */}
-                    <div className="flex items-center gap-1.5 mb-2.5">
-                      <span className="inline-block px-2 py-0.5 rounded-[6px] bg-pink-50 text-[#ed2690] border border-pink-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                    {/* Brand & Category Pills */}
+                    <div className="flex items-center gap-2 mb-3 flex-wrap">
+                      <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-pink-50 text-[#ed2690] border border-pink-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
                         {product.brand}
                       </span>
                       <span className="text-zinc-400 text-[10px] font-semibold">•</span>
-                      <Link
-                        href={`/${product.category}`}
-                        className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-[#ed2690] transition-colors"
-                      >
+                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-600">
                         {product.categoryName}
-                      </Link>
+                      </span>
+                      <span className="text-zinc-400 text-[10px] font-semibold">•</span>
+                      <span className="text-[10px] sm:text-[11px] font-mono font-bold text-zinc-400">
+                        SR #{product.srNo}
+                      </span>
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-lg sm:text-xl lg:text-2xl font-black text-zinc-900 tracking-tight mb-1.5 leading-tight">
+                    <h1 className="text-lg sm:text-xl lg:text-2xl font-black text-zinc-900 tracking-tight mb-2 leading-tight">
                       {product.name}
                     </h1>
 
-                    {/* Tagline */}
-                    <p className="text-[12px] sm:text-[13px] text-zinc-600 font-medium leading-relaxed mb-3">
-                      {product.tagline}
+                    {/* Description */}
+                    <p className="text-xs sm:text-sm text-zinc-700 font-semibold leading-relaxed mb-3">
+                      {product.description}
                     </p>
 
-                    {/* Rating & Reviews */}
-                    <div className="flex items-center gap-3 mb-6 pb-6 border-b border-zinc-100 flex-wrap">
-                      <div className="flex items-center gap-1 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-lg">
-                        <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                        <span className="text-xs font-bold text-amber-900">{product.rating}</span>
-                      </div>
-                      <span className="text-xs text-zinc-500">
-                        Based on <strong className="text-zinc-800">{product.reviewsCount}</strong> corporate client orders
-                      </span>
-                      <span className="text-zinc-300">•</span>
-                      <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5" /> Official Manufacturer Direct
-                      </span>
-                    </div>
+                    {/* Details Text */}
+                    <p className="text-xs sm:text-[13px] text-zinc-600 leading-relaxed mb-6 pb-5 border-b border-zinc-100">
+                      {product.longDescription}
+                    </p>
 
-                    {/* Commercial Pricing on Request Badge */}
-                    <div className="mb-5 p-3 sm:p-4 rounded-xl bg-pink-50/60 border border-pink-200/80 flex items-center justify-between">
+                    {/* Excel Sheet Specifications */}
+                    <dl className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 mb-6 text-xs">
                       <div>
-                        <span className="text-xs font-bold text-zinc-900 block">
-                          Wholesale &amp; Corporate Pricing
-                        </span>
-                        <span className="text-[11px] text-zinc-600 block mt-0.5">
-                          Tiered volume rates provided on formal commercial RFQ / Quotation
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#ed2690] bg-white px-2.5 py-1 rounded-md border border-pink-200 shrink-0">
-                        Price On Request
-                      </span>
-                    </div>
-
-                    {/* Color Swatches */}
-                    <div className="mb-5">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-700">
-                          Available Canopy Colors:
-                        </span>
-                        <span className="text-[10px] font-semibold text-zinc-500">{selectedColor}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {product.colors.map((color) => (
-                          <button
-                            key={color.name}
-                            type="button"
-                            onClick={() => setSelectedColor(color.name)}
-                            title={color.name}
-                            className={`w-8 h-8 rounded-full transition-transform flex items-center justify-center relative ${
-                              selectedColor === color.name
-                                ? "ring-2 ring-offset-2 ring-[#ed2690] scale-110 shadow-sm"
-                                : "hover:scale-105"
-                            }`}
-                            style={{ backgroundColor: color.hex }}
-                          >
-                            {selectedColor === color.name && (
-                              <Check className={`w-4 h-4 ${color.hex === "#ffffff" ? "text-black" : "text-white"}`} />
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Quick Specs Matrix */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-lg bg-zinc-100/70 border border-zinc-200/60 mb-5 text-center">
-                      <div>
-                        <span className="text-[9px] text-zinc-500 font-semibold uppercase block tracking-wider">Folded</span>
-                        <span className="text-[11px] font-bold text-zinc-900">{product.specs.foldedLength}</span>
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Fabric</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.fabric}</dd>
                       </div>
                       <div>
-                        <span className="text-[9px] text-zinc-500 font-semibold uppercase block tracking-wider">Weight</span>
-                        <span className="text-[11px] font-bold text-zinc-900">{product.specs.weight}</span>
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">USP</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.usp}</dd>
                       </div>
                       <div>
-                        <span className="text-[9px] text-zinc-500 font-semibold uppercase block tracking-wider">Arc Span</span>
-                        <span className="text-[11px] font-bold text-zinc-900">{product.specs.openDiameter}</span>
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Size</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.size}</dd>
                       </div>
                       <div>
-                        <span className="text-[9px] text-zinc-500 font-semibold uppercase block tracking-wider">Mechanism</span>
-                        <span className="text-[11px] font-bold text-zinc-900 truncate block">{product.form}</span>
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Spec</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.spec}</dd>
                       </div>
-                    </div>
+                      <div>
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Operation</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.operation}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Assortments</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.assortments}</dd>
+                      </div>
+                      <div className="col-span-2">
+                        <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Handles</dt>
+                        <dd className="text-zinc-900 font-semibold mt-0.5">{product.handles}</dd>
+                      </div>
+                    </dl>
                   </div>
 
                   {/* Primary Commercial CTAs */}
-                  <div className="space-y-2.5 pt-3 border-t border-zinc-100">
+                  <div className="pt-3 border-t border-zinc-100">
                     <div className="flex flex-col sm:flex-row gap-3">
                       <InquireButton
                         href={`/contact-us?subject=Commercial Quote for ${encodeURIComponent(product.name)} (${product.id})`}
@@ -294,22 +237,7 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                         variant="dark"
                       />
                     </div>
-
-                    <div className="flex items-center justify-between text-xs text-zinc-500 pt-2 px-1">
-                      <span className="flex items-center gap-1.5">
-                        <Package className="w-3.5 h-3.5 text-zinc-400" />
-                        MOQ: <strong>{product.moq}</strong>
-                      </span>
-                      <a
-                        href="tel:+918080000000"
-                        className="font-bold text-zinc-700 hover:text-[#ed2690] transition-colors flex items-center gap-1"
-                      >
-                        <PhoneCall className="w-3.5 h-3.5 text-[#ed2690]" />
-                        Speak with Specialist
-                      </a>
-                    </div>
                   </div>
-
                 </div>
 
               </div>
@@ -519,7 +447,7 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                             alt={rel.name}
                             fill
                             sizes="300px"
-                            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
                           />
                           <span className="absolute top-2 left-2 bg-zinc-900/90 text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded">
                             {rel.id}

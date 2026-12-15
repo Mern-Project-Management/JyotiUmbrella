@@ -5,97 +5,48 @@ import Image from "next/image";
 import Link from "next/link";
 import { Sparkles, ChevronRight, Menu, X, ChevronDown, Building2, Sliders, ArrowRight, Layers } from "lucide-react";
 import { PRODUCT_CATEGORIES } from "@/data/productCategoriesData";
-import { ALL_PRODUCTS } from "@/data/productsData";
+import { ALL_PRODUCTS, ProductItem } from "@/data/productsData";
 import InquireButton from "@/components/ui/InquireButton";
 import { useCatalogueModal } from "@/context/CatalogueModalContext";
 
-export interface BrandDropdownData {
+interface BrandDropdownData {
   brand: string;
   displayName: string;
   tagline: string;
   badge: string;
   badgeBg: string;
-  categories: {
-    men: string[];
-    women: string[];
-    kids: string[];
-  };
+  gents: ProductItem[];
+  ladies: ProductItem[];
   isComingSoon?: boolean;
 }
 
 const BRAND_PRODUCTS_MENU: BrandDropdownData[] = [
   {
-    brand: "eseries",
+    brand: "ESERIES",
     displayName: "ESERIES",
     tagline: "Executive Precision Umbrellas",
     badge: "Flagship",
     badgeBg: "bg-zinc-900 text-white",
-    categories: {
-      men: [
-        "2 FOLD",
-        "3 FOLD MANUAL",
-        "3 FOLD 10 RIBS",
-        "3 FOLD OVERSIZE",
-        "AOC",
-        "FRP LONG",
-      ],
-      women: [
-        "2 FOLD",
-        "3 FOLD MANUAL",
-        "3 FOLD 10 RIBS",
-        "3 FOLD OVERSIZE",
-        "AOC",
-        "FRP LONG",
-      ],
-      kids: [
-        "LONG",
-      ],
-    },
+    gents: ALL_PRODUCTS.filter((p) => p.brand === "ESERIES" && p.categoryName === "GENTS"),
+    ladies: ALL_PRODUCTS.filter((p) => p.brand === "ESERIES" && p.categoryName === "LADIES"),
   },
   {
-    brand: "vevey",
-    displayName: "VEVEY",
+    brand: "ARYA BY VEVEY",
+    displayName: "ARYA BY VEVEY",
     tagline: "Swiss Precision & Everyday Elegance",
     badge: "Premium",
     badgeBg: "bg-[#ed2690] text-white",
-    categories: {
-      men: [
-        "2 FOLD",
-        "3 FOLD MANUAL",
-        "3 FOLD AUTO",
-        "3 FOLD OVERSIZE",
-        "FRP LONG",
-      ],
-      women: [
-        "2 FOLD",
-        "3 FOLD MANUAL",
-        "3 FOLD AUTO",
-        "3 FOLD OVERSIZE",
-      ],
-      kids: [
-        "LONG",
-        "2 FOLD",
-        "3 FOLD",
-      ],
-    },
+    gents: ALL_PRODUCTS.filter((p) => p.brand === "ARYA BY VEVEY" && p.categoryName === "GENTS"),
+    ladies: ALL_PRODUCTS.filter((p) => p.brand === "ARYA BY VEVEY" && p.categoryName === "LADIES"),
   },
   {
-    brand: "kidrella",
+    brand: "KIDRELLA",
     displayName: "KIDRELLA",
     tagline: "Where Fun Meets Protection",
     badge: "Kids Specialist",
     badgeBg: "bg-amber-500 text-white",
-    categories: {
-      men: [],
-      women: [],
-      kids: [
-        "SAFETY LONG",
-        "2 FOLD COMPACT",
-        "3 FOLD AUTO POP",
-        "MAGIC COLOR PRINT",
-        "REFLECTIVE CANOPY",
-      ],
-    },
+    gents: [],
+    ladies: [],
     isComingSoon: true,
   },
 ];
@@ -279,7 +230,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                 <div className="h-[3px] w-full bg-gradient-to-r from-[#ed2690] via-purple-600 to-blue-600" />
 
                 {/* 3-Brand Grid Layout constrained between About Us and More Info */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-zinc-200/70 p-4 lg:p-5 bg-white">
+                <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_0.95fr_0.8fr] divide-y lg:divide-y-0 lg:divide-x divide-zinc-200/70 p-4 lg:p-6 bg-white">
                   {BRAND_PRODUCTS_MENU.map((brand, idx) => (
                     <div
                       key={brand.brand}
@@ -293,22 +244,22 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                     >
                       <div>
                         {/* Brand Top Header */}
-                        <div className="flex items-center justify-between gap-1.5 pb-2.5 mb-3 border-b border-zinc-100">
-                          <span className="text-base font-black tracking-wider text-zinc-950 font-mono">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-zinc-100">
+                          <span className="text-[14px] font-black tracking-wider text-zinc-950 font-mono whitespace-nowrap">
                             {brand.displayName}
                           </span>
 
                           {brand.isComingSoon ? (
-                            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full shrink-0">
+                            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200/80 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
                               Coming Soon
                             </span>
                           ) : (
                             <Link
                               href={`/products?brand=${brand.brand}`}
                               onClick={() => setProductsDropdownOpen(false)}
-                              className="group/brand inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#ed2690] hover:text-black transition-colors shrink-0"
+                              className="group/brand inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#ed2690] hover:text-black transition-colors shrink-0 whitespace-nowrap"
                             >
-                              <span>All {brand.displayName}</span>
+                              <span>View All</span>
                               <span className="transition-transform duration-200 group-hover/brand:translate-x-0.5">
                                 →
                               </span>
@@ -319,108 +270,66 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                         {/* Brand Categories */}
                         {brand.isComingSoon ? (
                           <div className="flex flex-col justify-between h-[calc(100%-44px)]">
-                            <div>
-                              <div className="flex items-center gap-1.5 mb-2 pb-1 border-b border-zinc-100">
-                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-600">
-                                  KIDS &amp; YOUTH SERIES
-                                </span>
-                              </div>
-                              <ul className="space-y-1.5 mb-3">
-                                {brand.categories.kids.map((item) => (
-                                  <li key={item}>
-                                    <span
-                                      className="text-[11px] font-medium text-zinc-600 flex items-center gap-2 py-0.5"
-                                      title={item}
-                                    >
-                                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                                      <span className="truncate">{item}</span>
-                                    </span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <div className="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-amber-900 mt-2">
-                              <p className="text-[10px] text-amber-900/90 leading-relaxed font-normal">
-                                Kidrella brand &amp; products launching soon. Dedicated children&apos;s collection with safety tips and fun themes.
+                            <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-amber-900 mt-1">
+                              <span className="inline-block px-2 py-0.5 mb-1.5 rounded-full bg-amber-500 text-white text-[9px] font-bold uppercase tracking-wider">
+                                Coming Soon
+                              </span>
+                              <p className="text-[10.5px] text-amber-900/90 leading-relaxed font-normal">
+                                Kidrella brand &amp; products launching soon.
                               </p>
                             </div>
                           </div>
                         ) : (
-                          <div className="grid grid-cols-2 gap-2.5">
-                            {/* Sub-column 1: MEN */}
-                            <div>
-                              <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
-                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
-                                  MEN
-                                </span>
-                              </div>
-                              <ul className="space-y-1">
-                                {brand.categories.men.map((item) => (
-                                  <li key={item}>
-                                    <Link
-                                      href={`/products?brand=${brand.brand}&gender=men&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
-                                      onClick={() => setProductsDropdownOpen(false)}
-                                      className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:translate-x-0.5 transition-all block py-0.5 truncate"
-                                      title={item}
-                                    >
-                                      {item}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            {/* Sub-column 2: WOMEN & KIDS */}
-                            <div className="space-y-2.5">
-                              {/* WOMEN */}
+                          <div className={`grid gap-2.5 ${brand.gents.length > 0 && brand.ladies.length > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
+                            {/* Sub-column 1: GENTS */}
+                            {brand.gents.length > 0 && (
                               <div>
                                 <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
                                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
-                                    WOMEN
+                                    GENTS
                                   </span>
                                 </div>
                                 <ul className="space-y-1">
-                                  {brand.categories.women.map((item) => (
-                                    <li key={item}>
+                                  {brand.gents.slice(0, 5).map((item) => (
+                                    <li key={item.id}>
                                       <Link
-                                        href={`/products?brand=${brand.brand}&gender=women&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
+                                        href={`/products/${item.slug}`}
                                         onClick={() => setProductsDropdownOpen(false)}
-                                        className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:translate-x-0.5 transition-all block py-0.5 truncate"
-                                        title={item}
+                                        className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:bg-pink-50/70 rounded-md px-1.5 -mx-1.5 py-1 leading-snug transition-all block"
+                                        title={item.name}
                                       >
-                                        {item}
+                                        {item.name}
                                       </Link>
                                     </li>
                                   ))}
                                 </ul>
                               </div>
+                            )}
 
-                              {/* KIDS */}
-                              {brand.categories.kids.length > 0 && (
-                                <div>
-                                  <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
-                                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
-                                      KIDS
-                                    </span>
-                                  </div>
-                                  <ul className="space-y-1">
-                                    {brand.categories.kids.map((item) => (
-                                      <li key={item}>
-                                        <Link
-                                          href={`/products?brand=${brand.brand}&gender=kids&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
-                                          onClick={() => setProductsDropdownOpen(false)}
-                                          className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:translate-x-0.5 transition-all block py-0.5 truncate"
-                                          title={item}
-                                        >
-                                          {item}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
+                            {/* Sub-column 2: LADIES */}
+                            {brand.ladies.length > 0 && (
+                              <div>
+                                <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
+                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
+                                    LADIES
+                                  </span>
                                 </div>
-                              )}
-                            </div>
+                                <ul className="space-y-1">
+                                  {brand.ladies.slice(0, 5).map((item) => (
+                                    <li key={item.id}>
+                                      <Link
+                                        href={`/products/${item.slug}`}
+                                        onClick={() => setProductsDropdownOpen(false)}
+                                        className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:bg-pink-50/70 rounded-md px-1.5 -mx-1.5 py-1 leading-snug transition-all block"
+                                        title={item.name}
+                                      >
+                                        {item.name}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -560,79 +469,53 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
 
                     {brand.isComingSoon ? (
                       <div className="pt-1">
-                        <span className="font-bold text-amber-600 text-[10px] uppercase font-mono block mb-1">
-                          KIDS &amp; YOUTH SERIES (COMING SOON)
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-bold uppercase tracking-wider">
+                          Coming Soon
                         </span>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {brand.categories.kids.map((item) => (
-                            <span
-                              key={item}
-                              className="text-zinc-600 text-[11px] truncate py-0.5 flex items-center gap-1.5"
-                            >
-                              <span className="w-1 h-1 rounded-full bg-amber-400 flex-shrink-0" />
-                              {item}
-                            </span>
-                          ))}
-                        </div>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-3 gap-2 text-[11px]">
-                        {/* MEN */}
-                        <div>
-                          <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
-                            MEN
-                          </span>
-                          <div className="space-y-1">
-                            {brand.categories.men.map((item) => (
-                              <Link
-                                key={item}
-                                href={`/products?brand=${brand.brand}&gender=men&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
-                              >
-                                {item}
-                              </Link>
-                            ))}
+                      <div className={`grid gap-2 text-[11px] ${brand.gents.length > 0 && brand.ladies.length > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
+                        {/* GENTS */}
+                        {brand.gents.length > 0 && (
+                          <div>
+                            <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
+                              GENTS
+                            </span>
+                            <div className="space-y-1">
+                              {brand.gents.slice(0, 5).map((item) => (
+                                <Link
+                                  key={item.id}
+                                  href={`/products/${item.slug}`}
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
+                                >
+                                  {item.name}
+                                </Link>
+                              ))}
+                            </div>
                           </div>
-                        </div>
+                        )}
 
-                        {/* WOMEN */}
-                        <div>
-                          <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
-                            WOMEN
-                          </span>
-                          <div className="space-y-1">
-                            {brand.categories.women.map((item) => (
-                              <Link
-                                key={item}
-                                href={`/products?brand=${brand.brand}&gender=women&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
-                              >
-                                {item}
-                              </Link>
-                            ))}
+                        {/* LADIES */}
+                        {brand.ladies.length > 0 && (
+                          <div>
+                            <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
+                              LADIES
+                            </span>
+                            <div className="space-y-1">
+                              {brand.ladies.slice(0, 5).map((item) => (
+                                <Link
+                                  key={item.id}
+                                  href={`/products/${item.slug}`}
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
+                                >
+                                  {item.name}
+                                </Link>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-
-                        {/* KIDS */}
-                        <div>
-                          <span className="font-bold text-[#ed2690] text-[10px] uppercase font-mono block mb-1">
-                            KIDS
-                          </span>
-                          <div className="space-y-1">
-                            {brand.categories.kids.map((item) => (
-                              <Link
-                                key={item}
-                                href={`/products?brand=${brand.brand}&gender=kids&type=${item.toLowerCase().replace(/\s+/g, "-")}`}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
-                              >
-                                {item}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
+                        )}
                       </div>
                     )}
                   </div>
