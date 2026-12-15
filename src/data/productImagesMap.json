@@ -65,9 +65,13 @@
                "/products/PICTURES/21 ELEGANT HEAT EMBOSS/ELEGANT HEAT EMBOSS (9).png"
            ],
     "18":  [
-               "/products/PICTURES/18 Elizabeth auto Magic/elizabeth-auto-magic.jpg"
+               "/products/PICTURES/18 Elizabeth auto Magic/elizabeth-auto-magic.jpg",
+               "/products/PICTURES/18 Elizabeth auto Magic/elizabeth-auto-magic-mockup.jpg"
            ],
     "16":  [
+               "/products/PICTURES/16 Elizabeth AT Art/01-elizabeth-at-art-pedestal-duo.jpg",
+               "/products/PICTURES/16 Elizabeth AT Art/02-elizabeth-at-art-lifestyle.jpg",
+               "/products/PICTURES/16 Elizabeth AT Art/03-elizabeth-at-art-pedestal.jpg",
                "/products/PICTURES/16 Elizabeth AT Art/Untitled design (10).png",
                "/products/PICTURES/16 Elizabeth AT Art/Untitled design (3).png",
                "/products/PICTURES/16 Elizabeth AT Art/Untitled design (4).png",
@@ -112,7 +116,8 @@
               "/products/PICTURES/2 Edwin Auto 10K/Untitled design (9).png"
           ],
     "22":  [
-               "/products/PICTURES/22 Hercules Black Silver/hercules-black-silver.jpg"
+               "/products/PICTURES/22 Hercules Black Silver/hercules-black-silver.jpg",
+               "/products/PICTURES/22 Hercules Black Silver/hercules-black-silver-mockup.jpg"
            ],
     "8":  [
               "/products/PICTURES/8 Elephant auto border and liner/Untitled design (2).png",
@@ -196,7 +201,8 @@
               "/products/PICTURES/9 ERICA AUTO 10K/ERICA AUTO (9).png"
           ],
     "24":  [
-               "/products/PICTURES/24 Hercules Mono Emboss/hercules-mono-emboss.jpg"
+               "/products/PICTURES/24 Hercules Mono Emboss/hercules-mono-emboss.jpg",
+               "/products/PICTURES/24 Hercules Mono Emboss/hercules-mono-emboss-mockup.jpg"
            ],
     "14":  [
                "/products/PICTURES/14 Elizabeth auto PRINT/Untitled design (11).png",
@@ -233,7 +239,8 @@
               "/products/PICTURES/7 Elephant auto heat emboss/Untitled design (9).png"
           ],
     "25":  [
-               "/products/PICTURES/25 Hercules Auto 26 CS/hercules-auto-26-cs.jpg"
+               "/products/PICTURES/25 Hercules Auto 26 CS/hercules-auto-26-cs.jpg",
+               "/products/PICTURES/25 Hercules Auto 26 CS/hercules-auto-26-cs-mockup.jpg"
            ],
     "23":  [
                "/products/PICTURES/23 HERCULES CS/HERCULES CS (1).png",

@@ -255,7 +255,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                             </span>
                           ) : (
                             <Link
-                              href={`/products?brand=${brand.brand}`}
+                              href={`/brands/${brand.brand.toLowerCase().replace(/\s+/g, "-")}`}
                               onClick={() => setProductsDropdownOpen(false)}
                               className="group/brand inline-flex items-center gap-0.5 text-[10.5px] font-bold text-[#ed2690] hover:text-black transition-colors shrink-0 whitespace-nowrap"
                             >
@@ -285,9 +285,13 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                             {brand.gents.length > 0 && (
                               <div>
                                 <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
-                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
+                                  <Link
+                                    href={`/brands/${brand.brand.toLowerCase().replace(/\s+/g, "-")}/gents`}
+                                    onClick={() => setProductsDropdownOpen(false)}
+                                    className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690] hover:underline"
+                                  >
                                     GENTS
-                                  </span>
+                                  </Link>
                                 </div>
                                 <ul className="space-y-1">
                                   {brand.gents.slice(0, 5).map((item) => (
@@ -310,9 +314,13 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                             {brand.ladies.length > 0 && (
                               <div>
                                 <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
-                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690]">
+                                  <Link
+                                    href={`/brands/${brand.brand.toLowerCase().replace(/\s+/g, "-")}/ladies`}
+                                    onClick={() => setProductsDropdownOpen(false)}
+                                    className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690] hover:underline"
+                                  >
                                     LADIES
-                                  </span>
+                                  </Link>
                                 </div>
                                 <ul className="space-y-1">
                                   {brand.ladies.slice(0, 5).map((item) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,6 +19,8 @@ import {
   Mail,
   Sparkles,
   HelpCircle,
+  ChevronLeft,
+  ChevronRight,
   ChevronDown,
   Layers,
   Ruler,
@@ -44,6 +46,15 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
 
   // Active gallery image
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const thumbSliderRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollThumbs = (dir: "left" | "right") => {
+    if (!thumbSliderRef.current) return;
+    thumbSliderRef.current.scrollBy({
+      left: dir === "left" ? -220 : 220,
+      behavior: "smooth",
+    });
+  };
 
   // Active color swatch
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || "");
@@ -123,32 +134,56 @@ export default function ProductDetailPageContent({ product }: ProductDetailPageC
                     </div>
                   </div>
 
-                  {/* Thumbnail Row */}
-                  <div className="grid grid-cols-3 gap-3">
-                    {product.images.map((img, idx) => (
+                  {/* Thumbnail Slider with Left/Right Arrows */}
+                  <div className="relative flex items-center gap-2">
+                    {product.images.length > 4 && (
                       <button
-                        key={idx}
                         type="button"
-                        onClick={() => setSelectedImageIndex(idx)}
-                        className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                          selectedImageIndex === idx
-                            ? "border-[#ed2690] ring-2 ring-[#ed2690]/20 shadow-md scale-[1.02]"
-                            : "border-zinc-200 hover:border-zinc-300 opacity-80 hover:opacity-100"
-                        }`}
+                        onClick={() => scrollThumbs("left")}
+                        aria-label="Scroll thumbnails left"
+                        className="w-8 h-8 shrink-0 rounded-full bg-white border border-zinc-200 shadow-xs flex items-center justify-center text-zinc-700 hover:text-[#ed2690] hover:border-[#ed2690] transition-colors cursor-pointer"
                       >
-                        <Image
-                          src={img.src}
-                          alt={img.label}
-                          fill
-                          sizes="150px"
-                          className="object-contain object-center"
-                        />
-                        <div className="absolute inset-0 bg-black/5 hover:bg-transparent" />
-                        <span className="absolute bottom-1 left-1 right-1 text-[9px] font-bold text-center bg-white/90 py-0.5 rounded text-zinc-800 truncate">
-                          {img.label}
-                        </span>
+                        <ChevronLeft className="w-4 h-4" />
                       </button>
-                    ))}
+                    )}
+
+                    <div
+                      ref={thumbSliderRef}
+                      className="flex items-center gap-2.5 overflow-x-auto scrollbar-none scroll-smooth flex-1 py-1"
+                    >
+                      {product.images.map((img, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setSelectedImageIndex(idx)}
+                          className={`relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl overflow-hidden border-2 bg-zinc-50 transition-all cursor-pointer ${
+                            selectedImageIndex === idx
+                              ? "border-[#ed2690] ring-2 ring-[#ed2690]/20 shadow-sm"
+                              : "border-zinc-200 hover:border-zinc-300 opacity-75 hover:opacity-100"
+                          }`}
+                          title={img.label}
+                        >
+                          <Image
+                            src={img.src}
+                            alt={img.label}
+                            fill
+                            sizes="80px"
+                            className="object-contain object-center p-1"
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    {product.images.length > 4 && (
+                      <button
+                        type="button"
+                        onClick={() => scrollThumbs("right")}
+                        aria-label="Scroll thumbnails right"
+                        className="w-8 h-8 shrink-0 rounded-full bg-white border border-zinc-200 shadow-xs flex items-center justify-center text-zinc-700 hover:text-[#ed2690] hover:border-[#ed2690] transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    )}
                   </div>
 
                 </div>

@@ -184,13 +184,25 @@ export default function ProductsPage() {
                       <rect width="100%" height="100%" fill="url(#umbrella-doodle-pattern)" />
                     </svg>
                     <div className="relative z-10">
-                      <div className="relative w-full h-[350px] bg-gradient-to-b from-zinc-50 to-zinc-100/70 overflow-hidden flex items-center justify-center p-3">
+                      <div className="relative w-full h-[350px] p-[16px] bg-gradient-to-b from-zinc-50 to-zinc-100/70 overflow-hidden">
                         <img
-                          src={product.images[0]?.src}
+                          src={product.images.length > 1 ? product.images[1]?.src : product.images[0]?.src}
                           alt={product.name}
-                          className="w-full h-full p-3  object-contain group-hover:scale-105 transition-transform duration-300"
+                          className={`w-full h-full object-cover transition-all duration-500 ${
+                            product.images.length > 1
+                              ? "group-hover:opacity-0 group-hover:scale-105"
+                              : "group-hover:scale-105"
+                          }`}
                           loading="lazy"
                         />
+                        {product.images.length > 1 && (
+                          <img
+                            src={product.images[0]?.src}
+                            alt={`${product.name} alternate view`}
+                            className="absolute inset-0 w-full h-full p-[3px] object-contain opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                            loading="lazy"
+                          />
+                        )}
                         {/* {product.images.length > 1 && (
                           <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-zinc-900/75 backdrop-blur-xs text-white text-[10px] font-bold">
                             +{product.images.length - 1} photos
