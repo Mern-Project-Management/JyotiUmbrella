@@ -4,7 +4,13 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-export default function PersistentUmbrellaCanvas() {
+export default function PersistentUmbrellaCanvas({
+  whoWeAreColor,
+  whoWeAreModelPath,
+}: {
+  whoWeAreColor?: string;
+  whoWeAreModelPath?: string;
+} = {}) {
   const mountRef = useRef<HTMLDivElement>(null);
 
   // Target and current interpolated transform state for the master/center umbrella
@@ -156,11 +162,28 @@ export default function PersistentUmbrellaCanvas() {
 
     // 6. Load aether-umbrella.glb and initialize 3 umbrella instances
     const loader = new GLTFLoader();
+    const resolvedModelPath =
+      !whoWeAreModelPath || whoWeAreModelPath === "/models/umbrella.glb"
+        ? "/models/aether-umbrella.glb"
+        : whoWeAreModelPath;
     loader.load(
-      "/models/aether-umbrella.glb",
+      resolvedModelPath,
       (gltf) => {
         if (isDisposed) return;
         const model = gltf.scene;
+        if (whoWeAreColor) {
+          model.traverse((child) => {
+            if ((child as THREE.Mesh).isMesh) {
+              const mesh = child as THREE.Mesh;
+              if (mesh.material && "color" in mesh.material) {
+                const mat = mesh.material as THREE.MeshStandardMaterial;
+                mat.color.set(whoWeAreColor);
+                mat.map = null;
+                mat.needsUpdate = true;
+              }
+            }
+          });
+        }
 
         // Center umbrella geometry
         model.position.set(0, -0.54, 0);
@@ -477,7 +500,12 @@ export default function PersistentUmbrellaCanvas() {
             // so texture colors (the fabric color + custom name) are rendered accurately without darkening!
             mat.color.set(0xffffff);
           } else {
-            mat.color.lerp(targetCanopyColorRef.current, 0.08);
+            mat.color.lerp(
+              whoWeAreColor
+                ? new THREE.Color(whoWeAreColor)
+                : targetCanopyColorRef.current,
+              0.08
+            );
           }
           // Exact luxury hydrophobic pongee satin sheen from Feature Products section
           mat.roughness = 0.38;
@@ -724,8 +752,13 @@ export default function PersistentUmbrellaCanvas() {
       activeCanvasTextureRef.current = texture;
 
       targetMats.forEach((mat) => {
-        mat.map = texture;
-        mat.color.set(0xffffff);
+        if (whoWeAreColor) {
+          mat.map = null;
+          mat.color.set(whoWeAreColor);
+        } else {
+          mat.map = texture;
+          mat.color.set(0xffffff);
+        }
         mat.needsUpdate = true;
       });
     };
@@ -747,7 +780,7 @@ export default function PersistentUmbrellaCanvas() {
         }
       }
     };
-  }, []);
+  }, [whoWeAreColor, whoWeAreModelPath]);
 
   return (
     <div

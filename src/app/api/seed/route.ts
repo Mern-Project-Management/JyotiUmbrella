@@ -1,0 +1,36 @@
+import { NextResponse } from "next/server";
+import { getDb } from "@/lib/mongodb";
+import { ALL_PRODUCTS } from "@/data/productsData";
+import defaultHomeContent from "@/data/homeContent.json";
+
+export async function POST() {
+  try {
+    const db = await getDb();
+
+    // Seed products (replace existing with exact website data)
+    await db.collection("products").deleteMany({});
+    if (ALL_PRODUCTS.length > 0) {
+      await db.collection("products").insertMany(
+        ALL_PRODUCTS.map((p) => ({ ...p, seededAt: new Date() }))
+      );
+    }
+
+    // Seed home_content
+    await db.collection("home_content").updateOne(
+      { _id: "main" as unknown as never },
+      { $set: { ...defaultHomeContent, updatedAt: new Date() } },
+      { upsert: true }
+    );
+
+    return NextResponse.json({
+      success: true,
+      seededProducts: ALL_PRODUCTS.length,
+      seededHomeContent: true,
+    });
+  } catch (err) {
+    return NextResponse.json(
+      { error: "Seed failed", details: String(err) },
+      { status: 500 }
+    );
+  }
+}

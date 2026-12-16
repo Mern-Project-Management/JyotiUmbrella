@@ -9,7 +9,18 @@ import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function WhoWeAreSection() {
+interface WhoWeAreSectionProps {
+  content?: {
+    eyebrow?: string;
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    secondarySubtitle?: string;
+    stats?: { value: string; label: string }[];
+  };
+}
+
+export default function WhoWeAreSection({ content }: WhoWeAreSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -82,11 +93,11 @@ export default function WhoWeAreSection() {
           <div ref={contentRef} className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center">
             <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-6 flex items-center gap-3">
               <span className="w-6 h-px bg-[#ed2690]" />
-              <span className="font-bold">01 — WHO WE ARE</span>
+              <span className="font-bold">{content?.eyebrow || "01 — WHO WE ARE"}</span>
             </div>
 
             <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
-              Crafting Shelter. Defining Style.
+              {content?.badge || "Crafting Shelter. Defining Style."}
             </div>
 
             <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
@@ -96,17 +107,23 @@ export default function WhoWeAreSection() {
               </strong>
             </h2>
 
-            <p className="text-base sm:text-sm text-zinc-500 leading-relaxed font-normal mb-4 max-w-lg">
-              We create premium umbrellas that combine thoughtful engineering, refined materials, and contemporary design. From everyday protection to statement pieces, every umbrella is designed to deliver reliable performance with an unmistakable sense of style.
-            </p>
+            <div
+              className="text-base sm:text-sm text-zinc-500 leading-relaxed font-normal mb-4 max-w-lg"
+              dangerouslySetInnerHTML={{
+                __html:
+                  content?.subtitle ||
+                  "We create premium umbrellas that combine thoughtful engineering, refined materials, and contemporary design. From everyday protection to statement pieces, every umbrella is designed to deliver reliable performance with an unmistakable sense of style.",
+              }}
+            />
 
             <p className="text-sm text-zinc-500 leading-relaxed font-normal mb-8 max-w-lg">
-              Precision engineered umbrellas designed for durability, generational protection and modern everyday living.
+              {content?.secondarySubtitle ||
+                "Precision engineered umbrellas designed for durability, generational protection and modern everyday living."}
             </p>
 
             {/* Metrics Responsive Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-zinc-200/90 mb-8 w-full max-w-2xl">
-              {stats.map((s, i) => (
+              {(content?.stats && content.stats.length > 0 ? content.stats : stats).map((s, i) => (
                 <div
                   key={i}
                   className="flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl bg-white border border-zinc-200/90 shadow-xs hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300 min-h-[96px] sm:min-h-[104px]"

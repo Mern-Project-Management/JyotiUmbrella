@@ -1,0 +1,91 @@
+{
+  "hero": {
+    "enabled": true,
+    "badge": "Precision Umbrella Manufacturing",
+    "title": "Crafted for Every Forecast",
+    "subtitle": "India's premier umbrella manufacturer delivering engineered storm protection.",
+    "ctaText": "Explore Products",
+    "ctaLink": "/products"
+  },
+  "whoWeAre": {
+    "enabled": true,
+    "eyebrow": "01 — WHO WE ARE",
+    "badge": "CRAFTING SHELTER. DEFINING STYLE.",
+    "title": "Who We Are.",
+    "subtitle": "We create premium umbrellas that combine thoughtful engineering, refined materials, and contemporary design. From everyday protection to statement pieces, every umbrella is designed to deliver reliable performance with an unmistakable sense of style.",
+    "secondarySubtitle": "Precision engineered umbrellas designed for durability, generational protection and modern everyday living.",
+    "modelPath": "/models/aether-umbrella.glb",
+    "stats": [
+      { "value": "43+", "label": "YEARS OF EXPERIENCE" },
+      { "value": "500+", "label": "UMBRELLA DESIGNS" },
+      { "value": "25+", "label": "MARKETS SERVED" },
+      { "value": "3.6M", "label": "MANUFACTURING / YEAR" }
+    ],
+    "ctaText": "About Us",
+    "ctaLink": "/about-us"
+  },
+  "productCategories": {
+    "enabled": true,
+    "badge": "Product Categories",
+    "title": "Engineered Umbrella Collections",
+    "subtitle": "3-Fold Windproof, 2-Fold Oversize, and Long FRP umbrellas.",
+    "ctaText": "View All Products",
+    "ctaLink": "/products"
+  },
+  "ourBrands": {
+    "enabled": true,
+    "badge": "Our Brands",
+    "title": "ESERIES, ARYA BY VEVEY & KIDRELLA",
+    "subtitle": "Distinctive umbrella lines tailored for gents, ladies, and kids.",
+    "ctaText": "Explore Brands",
+    "ctaLink": "/brands/eseries"
+  },
+  "brandHighlights": {
+    "enabled": true,
+    "badge": "Brand Highlights",
+    "title": "Key Manufacturing Pillars",
+    "subtitle": "Wind-tunnel tested frames, UV-coated canopies, and precision assembly.",
+    "ctaText": "Manufacturing",
+    "ctaLink": "/manufacturing"
+  },
+  "featureProducts": {
+    "enabled": true,
+    "badge": "Featured Products",
+    "title": "Bestselling Models",
+    "subtitle": "Explore our flagship ESERIES and ARYA BY VEVEY umbrellas.",
+    "ctaText": "Browse Catalog",
+    "ctaLink": "/products"
+  },
+  "testimonials": {
+    "enabled": true,
+    "badge": "Testimonials",
+    "title": "Trusted by Leading Brands",
+    "subtitle": "Hear from our wholesale and corporate partners across India.",
+    "ctaText": "Contact Us",
+    "ctaLink": "/contact-us"
+  },
+  "whyChooseUs": {
+    "enabled": true,
+    "badge": "Why Choose Us",
+    "title": "The Jyoti Advantage",
+    "subtitle": "Factory-direct pricing, strict QC, and nationwide distribution.",
+    "ctaText": "India Presence",
+    "ctaLink": "/india-presence"
+  },
+  "cta": {
+    "enabled": true,
+    "badge": "Get In Touch",
+    "title": "Ready for Bulk or Custom Orders?",
+    "subtitle": "Request a commercial quote or custom logo sample today.",
+    "ctaText": "Request Quote",
+    "ctaLink": "/contact-us"
+  },
+  "blogs": {
+    "enabled": true,
+    "badge": "World of Umbrellas",
+    "title": "Latest Insights & Guides",
+    "subtitle": "Industry news, material guides, and care tips.",
+    "ctaText": "Read Blogs",
+    "ctaLink": "/blogs"
+  }
+}

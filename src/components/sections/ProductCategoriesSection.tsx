@@ -6,7 +6,50 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as cloneModel } from "three/examples/jsm/utils/SkeletonUtils.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PRODUCT_CATEGORIES, ProductCategory } from "@/data/productCategoriesData";
+import { ProductCategory } from "@/data/productCategoriesData";
+import { ALL_PRODUCTS } from "@/data/productsData";
+
+const gentsProducts = ALL_PRODUCTS.filter((p) => p.categoryName === "GENTS");
+const ladiesProducts = ALL_PRODUCTS.filter((p) => p.categoryName === "LADIES");
+
+const PRODUCT_CATEGORIES: ProductCategory[] = [
+  {
+    id: "01",
+    name: "GENTS",
+    slug: "gents",
+    headline: "ESERIES & ARYA BY VEVEY",
+    description: `Explore ${gentsProducts.length} gents umbrella models including 3 Fold Windproof, 2 Fold Windproof, and Long Windproof collections.`,
+    productCount: gentsProducts.length,
+    tag: "GENTS",
+    link: "/brands/eseries/gents",
+    images: {
+      duo: gentsProducts[0]?.images[1]?.src || gentsProducts[0]?.images[0]?.src || "",
+      open: gentsProducts[0]?.images[0]?.src || "",
+      closed: gentsProducts[1]?.images[0]?.src || "",
+    },
+    gallery: [],
+    specs: ["3 Fold Windproof", "2 Fold Windproof", "Long Windproof"],
+    theme: { color: "#18181b", scale: 0.85, metalness: 0.25, roughness: 0.38 },
+  },
+  {
+    id: "02",
+    name: "LADIES",
+    slug: "ladies",
+    headline: "ESERIES LADIES COLLECTION",
+    description: `Explore ${ladiesProducts.length} ladies umbrella models featuring 10 Ribs, Oversize prints, and UV-coated canopies.`,
+    productCount: ladiesProducts.length,
+    tag: "LADIES",
+    link: "/brands/eseries/ladies",
+    images: {
+      duo: ladiesProducts[0]?.images[1]?.src || ladiesProducts[0]?.images[0]?.src || "",
+      open: ladiesProducts[0]?.images[0]?.src || "",
+      closed: ladiesProducts[1]?.images[0]?.src || "",
+    },
+    gallery: [],
+    specs: ["10 Ribs", "Oversize", "Automatic Open"],
+    theme: { color: "#ed2690", scale: 0.85, metalness: 0.2, roughness: 0.35 },
+  },
+];
 import InquireButton from "@/components/ui/InquireButton";
 import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 

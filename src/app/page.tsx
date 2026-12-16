@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import defaultHomeContent from "@/data/homeContent.json";
 import Navbar from "@/components/Navbar";
 import VideoScrollHero from "@/components/sections/VideoScrollHero";
 import WhoWeAreSection from "@/components/sections/WhoWeAreSection";
@@ -22,43 +24,59 @@ const PersistentUmbrellaCanvas = dynamic(
 );
 
 export default function Home() {
+  const [sections, setSections] = useState(defaultHomeContent);
+
+  useEffect(() => {
+    fetch("/api/home-content")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) setSections(data);
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <main className="relative min-h-screen bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white overflow-x-hidden">
       {/* Fixed Persistent 3D Umbrella Canvas (Smoothly active across sections 1-9) */}
-      <PersistentUmbrellaCanvas />
+      <PersistentUmbrellaCanvas
+        whoWeAreColor={(sections.whoWeAre as { modelColor?: string })?.modelColor}
+        whoWeAreModelPath={(sections.whoWeAre as { modelPath?: string })?.modelPath}
+      />
 
       {/* Global Navigation */}
       <Navbar />
 
       {/* 1. Hero Section: 100% Untouched Video Scroll Scrub */}
-      <VideoScrollHero />
+      {sections.hero?.enabled !== false && <VideoScrollHero />}
 
       {/* 2. Section 1: Who We Are (White / Light Module · Umbrella Right) */}
-      <WhoWeAreSection />
+      {sections.whoWeAre?.enabled !== false && (
+        <WhoWeAreSection content={sections.whoWeAre} />
+      )}
 
       {/* 3. Section 2: Product Categories (Light Architectural Module · Conveyor Carousel) */}
-      <ProductCategoriesSection />
+      {sections.productCategories?.enabled !== false && <ProductCategoriesSection />}
 
       {/* 4. Section 3: Our Brands (White / Light Module · Umbrella Center Orbit) */}
-      <OurBrandsSection />
+      {sections.ourBrands?.enabled !== false && <OurBrandsSection />}
 
       {/* 4.1 Section: Brand & Manufacturing Key Pillars */}
-      <BrandHighlightsSection />
+      {sections.brandHighlights?.enabled !== false && <BrandHighlightsSection />}
 
       {/* 5. Section 4: Feature Products (Full-bleed Pinned Showcase) */}
-      <FeatureProductsSection />
+      {sections.featureProducts?.enabled !== false && <FeatureProductsSection />}
 
       {/* 6. Section 5: Testimonials (Full-screen 3D Stage) */}
-      <TestimonialSection />
+      {sections.testimonials?.enabled !== false && <TestimonialSection />}
 
       {/* 7. Section 6: Why Choose Us (Marquee Cards) */}
-      <WhyChooseUs2 />
+      {sections.whyChooseUs?.enabled !== false && <WhyChooseUs2 />}
 
       {/* 8. Section 7: CTA (Inquiry Form) */}
-      <CtaNewSection />
+      {sections.cta?.enabled !== false && <CtaNewSection />}
 
       {/* 9. Section 8: Blogs (World of Umbrellas) */}
-      <BlogsSection />
+      {sections.blogs?.enabled !== false && <BlogsSection />}
 
       {/* 10. Section 9: Footer */}
       <FooterNew />
