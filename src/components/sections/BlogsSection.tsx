@@ -23,12 +23,37 @@ interface BlogItem {
   readTime?: string;
 }
 
-export default function BlogsSection() {
+interface BlogPostItem {
+  id: number;
+  slug: string;
+  title: string;
+  category: string;
+  readTime: string;
+  excerpt: string;
+  date: string;
+  image: string;
+  content?: string;
+}
+
+interface BlogsSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    ctaText?: string;
+    ctaLink?: string;
+    posts?: BlogPostItem[];
+  };
+}
+
+export default function BlogsSection({ content }: BlogsSectionProps = {}) {
+  const activeBlogs =
+    content?.posts && content.posts.length > 0 ? content.posts : blogsData;
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
-  const blogs: BlogItem[] = (blogsData as BlogItem[]).slice(0, 3);
+  const blogs: BlogItem[] = (activeBlogs as BlogItem[]).slice(0, 3);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -95,7 +120,7 @@ export default function BlogsSection() {
           <div className="max-w-2xl flex flex-col">
             <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-4 flex items-center gap-3">
               <span className="w-6 h-px bg-[#ed2690]" />
-              <span className="font-bold">08 — FROM THE WORLD OF UMBRELLAS</span>
+              <span className="font-bold">{content?.badge || "08 — WORLD OF UMBRELLAS"}</span>
             </div>
 
             <div className="text-xs font-mono uppercase tracking-widest text-[#ed2690] font-bold mb-3">
@@ -103,20 +128,20 @@ export default function BlogsSection() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-zinc-950 leading-tight mb-3">
-              <AnimatedTextTitle text="From the World of" textColor="#18181b" />{" "} <br/>
               <strong className="font-black text-black">
-                <AnimatedTextTitle text="Umbrellas." textColor="#09090b" delay={0.35} />
+                <AnimatedTextTitle text={content?.title || "From the World of Umbrellas."} textColor="#09090b" />
               </strong>
             </h2>
 
             <p className="text-[18px] text-zinc-600 font-normal leading-relaxed">
-              Discover useful guides, umbrella care tips, design stories and insights into the world of weather protection.
+              {content?.subtitle ||
+                "Discover useful guides, umbrella care tips, design stories and insights into the world of weather protection."}
             </p>
           </div>
 
           <InquireButton
-            href="/blogs"
-            text="View All Articles"
+            href={content?.ctaLink || "/blogs"}
+            text={content?.ctaText || "View All Articles"}
             size="md"
             variant="dark"
             className="self-start md:self-end"

@@ -26,19 +26,67 @@
   },
   "productCategories": {
     "enabled": true,
-    "badge": "Product Categories",
-    "title": "Engineered Umbrella Collections",
-    "subtitle": "3-Fold Windproof, 2-Fold Oversize, and Long FRP umbrellas.",
-    "ctaText": "View All Products",
-    "ctaLink": "/products"
+    "badge": "02 — PRODUCT CATEGORIES",
+    "title": "Made for every forecast.",
+    "subtitle": "PRECISION ENGINEERED ARCHITECTURE",
+    "ctaText": "Explore Collection",
+    "ctaLink": "/products",
+    "categories": [
+      {
+        "id": "01",
+        "name": "GENTS",
+        "headline": "ESERIES & ARYA BY VEVEY",
+        "description": "Explore 15 gents umbrella models including 3 Fold Windproof, 2 Fold Windproof, and Long Windproof collections.",
+        "tag": "GENTS",
+        "link": "/brands/eseries/gents",
+        "modelPath": "/models/aether-umbrella.glb",
+        "modelColor": "#18181b"
+      },
+      {
+        "id": "02",
+        "name": "LADIES",
+        "headline": "ESERIES LADIES COLLECTION",
+        "description": "Explore 10 ladies umbrella models featuring 10 Ribs, Oversize prints, and UV-coated canopies.",
+        "tag": "LADIES",
+        "link": "/brands/eseries/ladies",
+        "modelPath": "/models/aether-umbrella.glb",
+        "modelColor": "#ed2690"
+      }
+    ]
   },
   "ourBrands": {
     "enabled": true,
-    "badge": "Our Brands",
-    "title": "ESERIES, ARYA BY VEVEY & KIDRELLA",
-    "subtitle": "Distinctive umbrella lines tailored for gents, ladies, and kids.",
+    "badge": "03 — HOUSE OF BRANDS",
+    "title": "One umbrella. Multiple identities.",
+    "subtitle": "From executive precision to youth safety and Swiss-inspired luxury, discover the specialized collections engineered under the Jyoti umbrella.",
     "ctaText": "Explore Brands",
-    "ctaLink": "/brands/eseries"
+    "ctaLink": "/brands/eseries",
+    "brands": [
+      {
+        "id": 1,
+        "name": "Kidrella",
+        "logo": "/images/brands/kidrella.png",
+        "tagline": "Where Fun Meets Protection",
+        "description": "Vibrant, playful umbrellas designed specifically for children. Combining safety-first engineering with joyful designs that make rainy days an adventure.",
+        "category": "Kids · Youth Collection"
+      },
+      {
+        "id": 2,
+        "name": "E·Series",
+        "logo": "/images/brands/eseries.png",
+        "tagline": "Executive Excellence",
+        "description": "Sophisticated umbrellas for the modern professional. Premium materials and refined aesthetics that complement your business attire perfectly.",
+        "category": "Executive · Corporate"
+      },
+      {
+        "id": 3,
+        "name": "Vevey",
+        "logo": "/images/brands/vevey.png",
+        "tagline": "Swiss Precision & Elegance",
+        "description": "Inspired by Swiss craftsmanship and alpine clarity. Timeless designs that blend functionality with understated luxury for every occasion.",
+        "category": "Premium · Lifestyle"
+      }
+    ]
   },
   "brandHighlights": {
     "enabled": true,
@@ -58,34 +106,218 @@
   },
   "testimonials": {
     "enabled": true,
-    "badge": "Testimonials",
+    "badge": "05 — TESTIMONIALS",
     "title": "Trusted by Leading Brands",
     "subtitle": "Hear from our wholesale and corporate partners across India.",
     "ctaText": "Contact Us",
-    "ctaLink": "/contact-us"
+    "ctaLink": "/contact-us",
+    "items": [
+      {
+        "id": "REV-001",
+        "name": "Rajeshbhai Shah",
+        "role": "Owner, Shah Novelties & Umbrella Mart (Distributor since 2008)",
+        "location": "Crawford Market, Mumbai",
+        "productPurchased": "Bulk Wholesale & Dealership Fleet",
+        "rating": 5,
+        "highlight": "Zero Return Complaints & Customers Specifically Ask For Jyoti By Name",
+        "review": "We have been dealing in wholesale umbrellas in Crawford Market for over 25 years. With Jyoti, our customer return rate is practically zero. The rib mechanism, shaft strength, and auto-open springs are so reliable that retail shopkeepers and walk-in buyers specifically ask for Jyoti by name every monsoon season.",
+        "badge": "Verified Dealer • 16+ Years Partner"
+      },
+      {
+        "id": "REV-002",
+        "name": "Sneha Kulkarni",
+        "role": "Daily Suburban Commuter & Senior Analyst",
+        "location": "Dadar, Mumbai",
+        "productPurchased": "E·Series 3-Fold Auto Open",
+        "rating": 5,
+        "highlight": "Survived 3 Mumbai Monsoons Without A Single Broken Rib",
+        "review": "Daily train travel through crowded Dadar station in peak July rains will destroy cheap umbrellas in days. My Jyoti E-Series umbrella has survived three intense monsoons without a single bent rib, loose rivet, or inverted canopy in coastal wind tunnels. One-handed push button makes getting in and out of cabs seamless.",
+        "badge": "Verified End User • 3 Monsoons Strong"
+      },
+      {
+        "id": "REV-003",
+        "name": "Vikram Mehta",
+        "role": "Corporate Procurement Head, FinEdge India",
+        "location": "BKC, Mumbai",
+        "productPurchased": "Custom Branded Corporate Fleet",
+        "rating": 5,
+        "highlight": "2,500 Custom Logo Umbrellas Delivered On Time With Crisp Printing",
+        "review": "We ordered 2,500 custom-branded umbrellas for our annual client gifting. The multi-panel silk-screen logo finish was razor sharp, and every piece passed our internal quality check without a single defect.",
+        "badge": "Verified Corporate Client"
+      },
+      {
+        "id": "REV-004",
+        "name": "Ananya Deshmukh",
+        "role": "Retail Boutique Owner",
+        "location": "FC Road, Pune",
+        "productPurchased": "E·Series Ladies 10-Ribs & Prints",
+        "rating": 5,
+        "highlight": "Best-Selling Ladies Collection With Vibrant UV-Coated Prints",
+        "review": "Our customers love the Elizabeth and Erica 10-rib ladies prints. The black and silver UV coatings sell out every season, and the matching handles give them a premium boutique feel.",
+        "badge": "Verified Retail Partner"
+      },
+      {
+        "id": "REV-005",
+        "name": "Rohan Patel",
+        "role": "Wholesale Distributor",
+        "location": "Relief Road, Ahmedabad",
+        "productPurchased": "Arya by Vevey Hercules Series",
+        "rating": 5,
+        "highlight": "Heavy-Duty 2-Fold & 3-Fold Oversize Frames Built For Stormy Winds",
+        "review": "The Hercules oversize series from Arya by Vevey is unbeatable for gents buyers looking for wide coverage and sturdy windproof frames. Consistent factory dispatch and great assortment.",
+        "badge": "Verified Wholesale Partner"
+      }
+    ]
   },
   "whyChooseUs": {
     "enabled": true,
-    "badge": "Why Choose Us",
+    "badge": "06 — WHY CHOOSE US",
     "title": "The Jyoti Advantage",
     "subtitle": "Factory-direct pricing, strict QC, and nationwide distribution.",
     "ctaText": "India Presence",
-    "ctaLink": "/india-presence"
+    "ctaLink": "/india-presence",
+    "stats": [
+      { "value": "6+", "label": "Key Advantages" },
+      { "value": "100%", "label": "Quality Tested" }
+    ],
+    "cards": [
+      {
+        "tag": "01",
+        "iconName": "ShieldCheck",
+        "title": "Reliable Protection",
+        "description": "Engineered to provide dependable protection against heavy rain, squalls, and changing weather conditions."
+      },
+      {
+        "tag": "02",
+        "iconName": "Gem",
+        "title": "Premium Materials",
+        "description": "Carefully selected high-density pongee, fiberglass ribs, and solid wood or ergonomic grips for lasting durability."
+      },
+      {
+        "tag": "03",
+        "iconName": "Sparkles",
+        "title": "Modern Design",
+        "description": "Contemporary silhouettes, clean contours, and refined metallic finishes that complement modern lifestyles."
+      },
+      {
+        "tag": "04",
+        "iconName": "Settings",
+        "title": "Precision Engineering",
+        "description": "Thoughtful construction, wind-tunnel certification, and quality-focused manufacturing across every component."
+      },
+      {
+        "tag": "05",
+        "iconName": "Leaf",
+        "title": "Responsible Approach",
+        "description": "We continuously explore recycled RPET fabrics, cleaner coatings, and eco-conscious packaging for a sustainable future."
+      },
+      {
+        "tag": "06",
+        "iconName": "Headphones",
+        "title": "Customer Support",
+        "description": "Dedicated corporate and retail advisory team to help you select or customize the perfect umbrella models."
+      }
+    ]
   },
   "cta": {
     "enabled": true,
-    "badge": "Get In Touch",
-    "title": "Ready for Bulk or Custom Orders?",
-    "subtitle": "Request a commercial quote or custom logo sample today.",
-    "ctaText": "Request Quote",
-    "ctaLink": "/contact-us"
+    "badge": "07 — THE INVITATION",
+    "title": "Ready for Your Next Season?",
+    "subtitle": "Request custom wholesale catalog pricing and tailored quotations for corporate gifting, bulk supply, or bespoke brand manufacturing.",
+    "ctaText": "Send An Inquiry",
+    "ctaLink": "/contact-us#contact-form",
+    "trustItems": [
+      { "iconName": "Clock", "text": "Avg. response < 2 hrs" },
+      { "iconName": "ShieldCheck", "text": "Direct Factory Supply" },
+      { "iconName": "Building2", "text": "Pan-India B2B & Corporate Delivery" }
+    ]
   },
   "blogs": {
     "enabled": true,
-    "badge": "World of Umbrellas",
+    "badge": "08 — WORLD OF UMBRELLAS",
     "title": "Latest Insights & Guides",
     "subtitle": "Industry news, material guides, and care tips.",
     "ctaText": "Read Blogs",
-    "ctaLink": "/blogs"
+    "ctaLink": "/blogs",
+    "posts": [
+      {
+        "id": 1,
+        "slug": "cleaning-tips-for-home",
+        "title": "Cleaning Tips for Home",
+        "category": "Maintenance",
+        "readTime": "5 min read",
+        "excerpt": "Discover effective maintenance rituals and cleaning tips to preserve canopy water-repellency and extend the life of your umbrellas.",
+        "date": "2026-09-01",
+        "image": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?q=80&w=1200&auto=format&fit=crop",
+        "content": "<p>Proper umbrella care extends the lifespan of both the canopy and the windproof frame. Always allow your umbrella to dry completely in an open position before folding it away to prevent mildew and frame rust.</p><p>For 190T/210T nylon and pongee canopies, gently wipe with a damp microfiber cloth and mild soap—never machine wash or iron, as high heat can damage UV and water-repellent coatings.</p>",
+        "faqs": [
+          {
+            "question": "Should I fold my umbrella while it is still wet?",
+            "answer": "No. Always leave your umbrella partially or fully open to air-dry indoors before rolling and fastening the strap."
+          },
+          {
+            "question": "How do I clean stains off a printed or UV-coated canopy?",
+            "answer": "Use lukewarm water with a drop of mild detergent and a soft cloth, then rinse gently and air dry."
+          }
+        ],
+        "metaTitle": "Cleaning Tips for Home | Jyoti Umbrella",
+        "metaDescription": "Discover effective maintenance rituals and cleaning tips to preserve canopy water-repellency.",
+        "metaKeywords": "umbrella care, cleaning tips, jyoti umbrella",
+        "canonicalUrl": "https://jyotiumbrella.com/blogs/cleaning-tips-for-home",
+        "schemaMarkup": ""
+      },
+      {
+        "id": 2,
+        "slug": "how-to-choose-the-right-umbrella",
+        "title": "How to Choose the Right Umbrella",
+        "category": "Buying Guide",
+        "readTime": "6 min read",
+        "excerpt": "From wind tunnel ratings to canopy diameter and frame mechanics, here is how to pick the ideal weather protection companion.",
+        "date": "2026-08-20",
+        "image": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop",
+        "content": "<p>From wind tunnel ratings to canopy diameter and frame mechanics, here is how to pick the ideal weather protection companion.</p><p>Choosing the right umbrella depends on your daily commute, wind exposure, and coverage needs. For compact travel and handbag carry, a 3-fold automatic 23.5x10 (10-rib) or 27x8 oversize model offers rapid one-hand deployment and sturdy wind resistance.</p><p>For maximum coverage during heavy monsoons, long FRP windproof umbrellas (27x8 or 30x8) provide superior canopy span and ergonomic crook or golf handles.</p><blockquote><p>“True weather protection is not an expense—it is an investment in human comfort, craftsmanship, and enduring everyday peace of mind.”</p><footer>— Jyoti Master Craftsmen &amp; Engineering Team</footer></blockquote>",
+        "faqs": [
+          {
+            "question": "What is the difference between 2-fold and 3-fold umbrellas?",
+            "answer": "3-fold umbrellas pack down smaller for bags and daily commutes, while 2-fold umbrellas offer a slightly sturdier shaft with a classic profile."
+          },
+          {
+            "question": "Why choose a 10-rib windproof frame?",
+            "answer": "A 10-rib frame distributes wind pressure more evenly across the canopy, reducing inversion in strong coastal gusts."
+          }
+        ],
+        "metaTitle": "How to Choose the Right Umbrella | Jyoti Umbrella",
+        "metaDescription": "From wind tunnel ratings to canopy diameter and frame mechanics, pick the ideal umbrella.",
+        "metaKeywords": "buying guide, windproof umbrella, jyoti umbrella",
+        "canonicalUrl": "https://jyotiumbrella.com/blogs/how-to-choose-the-right-umbrella",
+        "schemaMarkup": ""
+      },
+      {
+        "id": 3,
+        "slug": "umbrella-fashion-trends",
+        "title": "Umbrella Fashion Trends",
+        "category": "Style & Design",
+        "readTime": "4 min read",
+        "excerpt": "Explore contemporary aesthetics, vibrant color palettes, and runway-inspired silhouettes that redefine modern rainwear styling.",
+        "date": "2026-08-10",
+        "image": "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=1200&auto=format&fit=crop",
+        "content": "<p>Modern umbrellas have evolved from simple rain shields into expressive style accessories. This season highlights matte black and rose-gold UV inner coatings, minimalist monochrome heat-embossed canopies, and vibrant bird or world-city prints.</p><p>Corporate and retail buyers are also opting for matching handles, custom-woven bands, and color-changing magic prints that react to raindrops.</p>",
+        "faqs": [
+          {
+            "question": "What are color-changing magic print umbrellas?",
+            "answer": "Magic print umbrellas feature special pongee fabric where hidden patterns or vibrant colors reveal themselves when wet."
+          },
+          {
+            "question": "Do dark UV-coated canopies keep you cooler?",
+            "answer": "Yes. Black, silver, and gold inner coatings block harsh UV rays and reduce heat transmission under bright sun."
+          }
+        ],
+        "metaTitle": "Umbrella Fashion Trends | Jyoti Umbrella",
+        "metaDescription": "Explore contemporary aesthetics and vibrant color palettes in modern rainwear styling.",
+        "metaKeywords": "umbrella fashion, style, jyoti umbrella",
+        "canonicalUrl": "https://jyotiumbrella.com/blogs/umbrella-fashion-trends",
+        "schemaMarkup": ""
+      }
+    ]
   }
 }

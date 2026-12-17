@@ -11,7 +11,31 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function AboutOverviewSection() {
+interface AboutOverviewSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    description?: string;
+    images?: string[];
+    bullets?: string[];
+  };
+}
+
+export default function AboutOverviewSection({ content }: AboutOverviewSectionProps = {}) {
+  const mainImg = content?.images?.[0] || "/images/about/craftsman-portrait.jpg";
+  const sideImg1 = content?.images?.[1] || "/images/about/craft-canopy.jpg";
+  const sideImg2 = content?.images?.[2] || "/images/about/craft-handle.jpg";
+  const bulletList =
+    content?.bullets && content.bullets.length > 0
+      ? content.bullets
+      : [
+          "Build trust through reliability",
+          "Top-quality storm umbrellas",
+          "Use eco-friendly canopy fabrics",
+          "Create storm-resilient spaces",
+          "Ensure customer satisfaction",
+          "Certified wind & deluge defense",
+        ];
   const imagesContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,7 +102,7 @@ export default function AboutOverviewSection() {
                   <div className="col-span-4 flex flex-col gap-3 sm:gap-4">
                     <div className="fade-in-image relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg shadow-pink-300/40 border border-pink-200/80 group hover:shadow-xl hover:shadow-pink-400/40 transition-all duration-300">
                       <Image
-                        src="/images/about/craft-canopy.jpg"
+                        src={sideImg1}
                         alt="Umbrella Canopy Precision Stitching"
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -87,7 +111,7 @@ export default function AboutOverviewSection() {
                     </div>
                     <div className="fade-in-image relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg shadow-pink-300/60 border border-pink-200/80 group hover:shadow-xl hover:shadow-pink-400/40 transition-all duration-300">
                       <Image
-                        src="/images/about/craft-handle.jpg"
+                        src={sideImg2}
                         alt="Handcrafted Umbrella Handle Inspection"
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -117,7 +141,7 @@ export default function AboutOverviewSection() {
                         }}
                       >
                         <Image
-                          src="/images/about/craftsman-portrait.jpg"
+                          src={mainImg}
                           alt="Jyoti Umbrella Master Craftsman & Production Lead"
                           fill
                           priority
@@ -189,30 +213,22 @@ export default function AboutOverviewSection() {
                 {/* Top Badge */}
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-[#ed2690] text-[12px] font-bold uppercase tracking-wider mb-6 sm:mb-8 w-fit">
                   <Sparkles className="w-3.5 h-3.5 fill-[#ed2690]" />
-                  <span>About Us</span>
+                  <span>{content?.badge || "About Us"}</span>
                 </div>
 
                 {/* Main Title */}
                 <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium tracking-tight leading-[1.2] mb-3">
                   <AnimatedTextTitle
-                    text="We Are Committed To Delivering"
+                    text={content?.title || "We Are Committed To Delivering High Quality Weather Defense"}
                     textColor="#18181b"
                     className="text-zinc-900"
-                  />{" "}
-                  {/* <br className="hidden sm:inline" /> */}
-                  <AnimatedTextTitle
-                    text="High Quality Weather Defense"
-                    textColor="#ed2690"
-                    delay={0.4}
-                    className="text-[#ed2690]"
                   />
                 </h2>
 
                 {/* Lead Description */}
                 <p className="text-zinc-600 text-sm sm:text-md leading-relaxed mb-6 font-normal">
-                  Driven by purpose and engineering excellence, we craft storm-resilient umbrellas,
-                  stay rooted in innovation, and uphold five decades of master craftsmanship that
-                  define our journey forward.
+                  {content?.description ||
+                    "Driven by purpose and engineering excellence, we craft storm-resilient umbrellas, stay rooted in innovation, and uphold five decades of master craftsmanship that define our journey forward."}
                 </p>
 
                

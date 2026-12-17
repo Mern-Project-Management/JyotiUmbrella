@@ -27,7 +27,7 @@ export default function Home() {
   const [sections, setSections] = useState(defaultHomeContent);
 
   useEffect(() => {
-    fetch("/api/home-content")
+    fetch("/api/home-content", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data) setSections(data);
@@ -55,28 +55,37 @@ export default function Home() {
       )}
 
       {/* 3. Section 2: Product Categories (Light Architectural Module · Conveyor Carousel) */}
-      {sections.productCategories?.enabled !== false && <ProductCategoriesSection />}
+      {sections.productCategories?.enabled !== false && (
+        <ProductCategoriesSection content={sections.productCategories} />
+      )}
 
       {/* 4. Section 3: Our Brands (White / Light Module · Umbrella Center Orbit) */}
-      {sections.ourBrands?.enabled !== false && <OurBrandsSection />}
-
-      {/* 4.1 Section: Brand & Manufacturing Key Pillars */}
-      {sections.brandHighlights?.enabled !== false && <BrandHighlightsSection />}
+      {sections.ourBrands?.enabled !== false && (
+        <OurBrandsSection content={sections.ourBrands} />
+      )}
 
       {/* 5. Section 4: Feature Products (Full-bleed Pinned Showcase) */}
       {sections.featureProducts?.enabled !== false && <FeatureProductsSection />}
 
       {/* 6. Section 5: Testimonials (Full-screen 3D Stage) */}
-      {sections.testimonials?.enabled !== false && <TestimonialSection />}
+      {sections.testimonials?.enabled !== false && (
+        <TestimonialSection content={sections.testimonials} />
+      )}
 
       {/* 7. Section 6: Why Choose Us (Marquee Cards) */}
-      {sections.whyChooseUs?.enabled !== false && <WhyChooseUs2 />}
+      {sections.whyChooseUs?.enabled !== false && (
+        <WhyChooseUs2 content={sections.whyChooseUs} />
+      )}
 
       {/* 8. Section 7: CTA (Inquiry Form) */}
-      {sections.cta?.enabled !== false && <CtaNewSection />}
+      {sections.cta?.enabled !== false && (
+        <CtaNewSection content={sections.cta} />
+      )}
 
       {/* 9. Section 8: Blogs (World of Umbrellas) */}
-      {sections.blogs?.enabled !== false && <BlogsSection />}
+      {sections.blogs?.enabled !== false && (
+        <BlogsSection content={sections.blogs} />
+      )}
 
       {/* 10. Section 9: Footer */}
       <FooterNew />

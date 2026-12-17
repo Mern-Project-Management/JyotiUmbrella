@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { ALL_PRODUCTS } from "@/data/productsData";
 import defaultHomeContent from "@/data/homeContent.json";
+import defaultAboutContent from "@/data/aboutContent.json";
 
 export async function POST() {
   try {
@@ -19,6 +20,13 @@ export async function POST() {
     await db.collection("home_content").updateOne(
       { _id: "main" as unknown as never },
       { $set: { ...defaultHomeContent, updatedAt: new Date() } },
+      { upsert: true }
+    );
+
+    // Seed about_content
+    await db.collection("about_content").updateOne(
+      { _id: "main" as unknown as never },
+      { $set: { ...defaultAboutContent, updatedAt: new Date() } },
       { upsert: true }
     );
 

@@ -1,0 +1,63 @@
+{
+  "banner": {
+    "title": "About Jyoti Umbrella",
+    "subtitle": "Our Story",
+    "description": "Leading the umbrella manufacturing industry with innovation, quality, and craftsmanship. Our commitment to excellence has made us a trusted name across India and beyond.",
+    "backgroundImage": "/banner1.png"
+  },
+  "overview": {
+    "badge": "ABOUT US",
+    "title": "We Are Committed To Delivering High Quality Weather Defense",
+    "description": "Driven by purpose and engineering excellence, we craft storm-resilient umbrellas, stay rooted in innovation, and uphold five decades of master craftsmanship that define our journey forward.",
+    "image": "/images/about/craftsman-portrait.jpg",
+    "images": [
+      "/images/about/craftsman-portrait.jpg",
+      "/images/about/craft-canopy.jpg",
+      "/images/about/craft-handle.jpg"
+    ],
+    "bullets": [
+      "Build trust through reliability",
+      "Top-quality storm umbrellas",
+      "Use eco-friendly canopy fabrics",
+      "Create storm-resilient spaces",
+      "Ensure customer satisfaction",
+      "Certified wind & deluge defense"
+    ]
+  },
+  "counter": {
+    "items": [
+      { "value": "43+", "label": "Years of Experience", "iconName": "Award" },
+      { "value": "500+", "label": "Umbrella Designs", "iconName": "Umbrella" },
+      { "value": "25+", "label": "Markets Served", "iconName": "Globe" },
+      { "value": "3.6M", "label": "Manufacturing / Year", "iconName": "Factory" }
+    ]
+  },
+  "purposePillars": {
+    "badge": "OUR PURPOSE & PILLARS",
+    "title": "Driven by Purpose, Guided by Vision, Anchored in Core Values",
+    "subtitle": "At Jyoti Umbrella, our commitment extends beyond traditional manufacturing. We build sustainable weather defense ecosystems that protect health, enhance corporate value, and foster manufacturing excellence.",
+    "pillars": [
+      { "title": "OUR MISSION", "description": "Delivering top-tier umbrella engineering, eco-friendly hydrophobic canopy materials, and precision kinetic frames to protect lives in all weather.", "iconName": "Target" },
+      { "title": "OUR VISION", "description": "To become India's premier precision weather-defense & umbrella manufacturing enterprise, setting global benchmarks in kinetic design and durability.", "iconName": "Eye" },
+      { "title": "CORE VALUES", "description": "Uncompromising integrity, environmental responsibility, technical precision, and absolute dedication to customer safety and satisfaction.", "iconName": "ShieldCheck" }
+    ]
+  },
+  "historyHeader": {
+    "badge": "OUR JOURNEY",
+    "title": "Decades of Innovation",
+    "subtitle": "From a modest workshop to a 3.6M+ annual manufacturing powerhouse."
+  },
+  "historyYears": {
+    "items": [
+      { "year": "1983", "title": "The Foundation", "description": "Started umbrella manufacturing with a focus on sturdy frames.", "image": "/banner1.png" },
+      { "year": "2005", "title": "ESERIES Launch", "description": "Introduced executive 3-fold automatic windproof umbrellas.", "image": "/banner2.png" },
+      { "year": "2020", "title": "Modern Automation", "description": "Expanded capacity to 3.6M+ umbrellas per year.", "image": "/banner4.png" }
+    ]
+  },
+  "network": {
+    "badge": "OUR NETWORK",
+    "title": "Discover Our Offices & Depots Across India & Visit Us",
+    "subtitle": "Jyoti Umbrella operates across key commercial & industrial hubs: Vapi, Valsad, Umbergaon, Sarigam, Silvassa, Mumbai, Nashik, Goa, Kerala, Rajasthan & MP.",
+    "image": "/banner3.png"
+  }
+}

@@ -8,7 +8,7 @@ import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ── 5 Authentic Luxury Customer Testimonials ────────────────────────────────
+// â”€â”€ 5 Authentic Luxury Customer Testimonials â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 interface Testimonial {
   id: string;
   name: string;
@@ -40,7 +40,7 @@ const TESTIMONIALS: Testimonial[] = [
     highlight: "Zero Return Complaints & Customers Specifically Ask For Jyoti By Name",
     review:
       "We have been dealing in wholesale umbrellas in Crawford Market for over 25 years. With Jyoti, our customer return rate is practically zero. The rib mechanism, shaft strength, and auto-open springs are so reliable that retail shopkeepers and walk-in buyers specifically ask for Jyoti by name every monsoon season.",
-    badge: "Verified Dealer • 16+ Years Partner",
+    badge: "Verified Dealer â€¢ 16+ Years Partner",
     unstructured: { bottomX: -32, bottomY: 26, rotate: -4 },
   },
   {
@@ -48,13 +48,13 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Sneha Kulkarni",
     role: "Daily Suburban Commuter & Senior Analyst",
     location: "Dadar, Mumbai",
-    productPurchased: "E·Series 3-Fold Auto Open",
+    productPurchased: "EÂ·Series 3-Fold Auto Open",
     initials: "SK",
     rating: 5,
     highlight: "Survived 3 Mumbai Monsoons Without A Single Broken Rib",
     review:
       "Daily train travel through crowded Dadar station in peak July rains will destroy cheap umbrellas in days. My Jyoti E-Series umbrella has survived three intense monsoons without a single bent rib, loose rivet, or inverted canopy in coastal wind tunnels. One-handed push button makes getting in and out of cabs seamless.",
-    badge: "Verified End User • 3 Monsoons Strong",
+    badge: "Verified End User â€¢ 3 Monsoons Strong",
     unstructured: { bottomX: -16, bottomY: 31, rotate: 3 },
   },
   {
@@ -68,7 +68,7 @@ const TESTIMONIALS: Testimonial[] = [
     highlight: "Fastest-Moving Inventory On Our Retail Racks",
     review:
       "Every year before the monsoon hits Gujarat, Jyoti is our largest advance stock order. From the Kidrella line for school children to their executive windproof range, the build quality and fabric stitching speak for themselves. The dealer margins are fair, packaging is pristine, and delivery is always on schedule.",
-    badge: "Authorized Dealer • 8,500+ Units Sold",
+    badge: "Authorized Dealer â€¢ 8,500+ Units Sold",
     unstructured: { bottomX: 0, bottomY: 25, rotate: -2 },
   },
   {
@@ -82,7 +82,7 @@ const TESTIMONIALS: Testimonial[] = [
     highlight: "Pinch-Free Runner & Rounded Safety Tips For My Daughter",
     review:
       "I bought two Kidrella umbrellas for my 7-year-old daughter for the heavy Kerala monsoon school season. The pinch-free sliding runner means she never pinches her fingers opening or closing it, and the rounded rib tips provide complete safety in school crowds. Lightweight, vibrant colors, and completely leak-proof.",
-    badge: "Verified Parent • Child-Safe Design",
+    badge: "Verified Parent â€¢ Child-Safe Design",
     unstructured: { bottomX: 16, bottomY: 32, rotate: 4 },
   },
   {
@@ -96,12 +96,43 @@ const TESTIMONIALS: Testimonial[] = [
     highlight: "Crisp Screen Printing & Robust Fiberglass Canopy",
     review:
       "We procured 1,200 customized umbrellas for our pan-India employee monsoon kits. The Jyoti corporate team matched our exact Pantone branding with razor-sharp silk-screen printing that hasn't peeled or faded. Our employees constantly compliment the solid hand feel, auto-open kinetic deploy, and storm resistance.",
-    badge: "Corporate Client • 1,200 Units Fleet",
+    badge: "Corporate Client â€¢ 1,200 Units Fleet",
     unstructured: { bottomX: 32, bottomY: 27, rotate: -3 },
   },
 ];
 
-export default function TestimonialSection() {
+interface TestimonialSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    items?: Partial<Testimonial>[];
+  };
+}
+
+export default function TestimonialSection({ content }: TestimonialSectionProps = {}) {
+  const activeItems: Testimonial[] =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => {
+          const fallback = TESTIMONIALS[idx % TESTIMONIALS.length];
+          return {
+            ...fallback,
+            ...item,
+            id: item.id || fallback.id,
+            initials:
+              item.initials ||
+              (item.name
+                ? item.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .slice(0, 2)
+                    .toUpperCase()
+                : fallback.initials),
+            unstructured: item.unstructured || fallback.unstructured,
+          };
+        })
+      : TESTIMONIALS;
   const sectionRef = useRef<HTMLElement>(null);
   const pinViewportRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -117,14 +148,14 @@ export default function TestimonialSection() {
     const section = sectionRef.current;
     const pinViewport = pinViewportRef.current;
     const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
-    if (!section || !pinViewport || cards.length !== TESTIMONIALS.length) return;
+    if (!section || !pinViewport || cards.length !== activeItems.length) return;
 
     const isMobile = window.innerWidth < 1024;
 
     const ctx = gsap.context(() => {
-      // ── 1. Initial Setup: All cards placed on the bottom floor, 100% visible & crisp ──
+      // â”€â”€ 1. Initial Setup: All cards placed on the bottom floor, 100% visible & crisp â”€â”€
       cards.forEach((card, i) => {
-        const u = TESTIMONIALS[i].unstructured;
+        const u = activeItems[i].unstructured;
         const xPos = isMobile ? `${u.bottomX * 0.7}vw` : `${u.bottomX}vw`;
         const yPos = isMobile ? `${u.bottomY * 0.85}vh` : `${u.bottomY}vh`;
         const compactWidth = isMobile ? 290 : 330;
@@ -153,22 +184,22 @@ export default function TestimonialSection() {
         }
       });
 
-      // ── 2. Entrance Animation: Replays smoothly every time user enters the section ──
+      // â”€â”€ 2. Entrance Animation: Replays smoothly every time user enters the section â”€â”€
       const playEntrance = () => {
         gsap.fromTo(
           cards,
           {
             y: "-110vh",
             opacity: 0,
-            rotation: (i) => TESTIMONIALS[i].unstructured.rotate + (i % 2 === 0 ? -10 : 10),
+            rotation: (i) => activeItems[i].unstructured.rotate + (i % 2 === 0 ? -10 : 10),
           },
           {
             y: (i) => {
-              const u = TESTIMONIALS[i].unstructured;
+              const u = activeItems[i].unstructured;
               return isMobile ? `${u.bottomY * 0.85}vh` : `${u.bottomY}vh`;
             },
             opacity: 1,
-            rotation: (i) => TESTIMONIALS[i].unstructured.rotate,
+            rotation: (i) => activeItems[i].unstructured.rotate,
             duration: 1.25,
             stagger: 0.08,
             ease: "power3.out",
@@ -188,11 +219,11 @@ export default function TestimonialSection() {
         },
       });
 
-      // ── 3. Pinned Scroll Scrub Timeline: One by one rises to center, expands, then sweeps left ──
+      // â”€â”€ 3. Pinned Scroll Scrub Timeline: One by one rises to center, expands, then sweeps left â”€â”€
       // Total 5 cards. Total timeline duration: 5.0 units (1.0 unit per card).
       const scrubTl = gsap.timeline({
         scrollTrigger: {
-          id: "testimonials-pin",
+          id: "activeItems-pin",
           trigger: section,
           start: "top top",
           end: "+=420%",
@@ -202,8 +233,8 @@ export default function TestimonialSection() {
           onUpdate: (self) => {
             const p = self.progress; // 0.0 to 1.0
             const currentIdx = Math.min(
-              TESTIMONIALS.length - 1,
-              Math.floor(p * TESTIMONIALS.length)
+              activeItems.length - 1,
+              Math.floor(p * activeItems.length)
             );
             if (currentIdx !== activeStoryIdxRef.current) {
               setActiveStoryIdx(currentIdx);
@@ -226,7 +257,7 @@ export default function TestimonialSection() {
         );
       }
 
-      TESTIMONIALS.forEach((_, i) => {
+      activeItems.forEach((_, i) => {
         const card = cards[i];
         const cardStartTime = i * 1.0;
         const expandedWidth = isMobile ? "92vw" : "600px";
@@ -291,11 +322,11 @@ export default function TestimonialSection() {
     <div className="bg-[#f8fafc] border-y border-zinc-100">
       <section
         ref={sectionRef}
-        id="testimonials"
+        id="activeItems"
         className="relative w-full"
         style={{ height: "460vh" }}
       >
-      {/* ── PINNED 100VH FULL-SCREEN 3D TESTIMONIALS STAGE ── */}
+      {/* â”€â”€ PINNED 100VH FULL-SCREEN 3D activeItems STAGE â”€â”€ */}
       <div
         ref={pinViewportRef}
         className="relative w-full h-screen min-h-screen overflow-hidden flex flex-col items-center justify-center select-none bg-[#f8fafc] text-zinc-900 transition-colors duration-300"
@@ -309,11 +340,11 @@ export default function TestimonialSection() {
           }}
         />
 
-        {/* ── TOP HEADER (Centered Tagline, Headline, & Subtitle) ── */}
+        {/* â”€â”€ TOP HEADER (Centered Tagline, Headline, & Subtitle) â”€â”€ */}
         <header ref={headerRef} className="absolute top-0 left-0 right-0 z-40 w-full max-w-5xl mx-auto px-6 pt-20 sm:pt-28 pb-12 text-center pointer-events-none">
           <div className="text-[10px] sm:text-[11px] font-mono tracking-[0.3em] uppercase text-zinc-600 font-bold mb-4 inline-flex items-center justify-center gap-3">
             <span className="w-6 h-px bg-[#ed2690]" />
-            <span>06 — VERIFIED EXPERIENCES</span>
+            <span>06 â€” VERIFIED EXPERIENCES</span>
             <span className="w-6 h-px bg-[#ed2690]" />
           </div>
 
@@ -331,18 +362,18 @@ export default function TestimonialSection() {
         {/* Faint Architectural Background Watermark */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4">
           <span className="text-[10vw] font-black text-zinc-900/[0.035] tracking-[0.08em] sm:tracking-[0.12em] uppercase whitespace-nowrap select-none text-center">
-            TESTIMONIALS
+            activeItems
           </span>
         </div>
 
-        {/* ── MAIN 3D CARDS FLOATING ARENA ── */}
+        {/* â”€â”€ MAIN 3D CARDS FLOATING ARENA â”€â”€ */}
         <div
           ref={stageRef}
           className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden"
         >
 
           {/* 5 TESTIMONIAL BLOCKS (Solid white, razor-sharp typography, zero blur) */}
-          {TESTIMONIALS.map((t, i) => {
+          {activeItems.map((t, i) => {
             const isActive = i === activeStoryIdx;
             return (
               <div
@@ -350,7 +381,7 @@ export default function TestimonialSection() {
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                className={`absolute p-4 sm:p-5 rounded-2xl bg-white border transition-shadow duration-300 will-change-transform select-none ${
+                className={`absolute p-4 sm:p-5 rounded-2xl bg-white border transition-shadow duration-300 will-change-transform select-none ${isActive ? "mt-[10vh]" : ""} ${
                   isActive
                     ? "border-[#ed2690]/50 shadow-[0_25px_60px_-15px_rgba(237,38,144,0.18),0_0_0_1px_rgba(237,38,144,0.3)] ring-1 ring-[#ed2690]/40"
                     : "border-zinc-200 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.02)] hover:border-zinc-300"
@@ -361,7 +392,7 @@ export default function TestimonialSection() {
                   textRendering: "optimizeLegibility",
                 }}
               >
-                {/* ── 1. ALWAYS-VISIBLE PROFILE HEADER (Crisp, High-Contrast & Razor-Sharp) ── */}
+                {/* â”€â”€ 1. ALWAYS-VISIBLE PROFILE HEADER (Crisp, High-Contrast & Razor-Sharp) â”€â”€ */}
                 <div className="flex items-center gap-3.5">
                   {/* Avatar Circle with Initials */}
                   <div className="w-11 h-11 rounded-full bg-zinc-950 text-white flex items-center justify-center font-mono font-bold text-xs tracking-wider shrink-0 shadow-sm border border-zinc-300">
@@ -394,7 +425,7 @@ export default function TestimonialSection() {
                   </div>
                 </div>
 
-                {/* ── 2. EXPANDABLE REVIEW CONTENT (Smoothly expands when arriving in center) ── */}
+                {/* â”€â”€ 2. EXPANDABLE REVIEW CONTENT (Smoothly expands when arriving in center) â”€â”€ */}
                 <div className="review-expandable overflow-hidden">
                   {/* Top Bar: Stars Rating & Verified Badge */}
                   <div className="flex items-center justify-between gap-2 pt-3.5 border-t border-zinc-100">
@@ -406,13 +437,8 @@ export default function TestimonialSection() {
                         />
                       ))}
                       <span className="ml-1 text-[11px] font-mono font-bold text-zinc-900">
-                        5.0
+                        {(t.rating || 5).toFixed(1)}
                       </span>
-                    </div>
-
-                    <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 text-[9px] sm:text-[10px] font-mono tracking-wider uppercase font-bold">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                      <span>{t.badge}</span>
                     </div>
                   </div>
 

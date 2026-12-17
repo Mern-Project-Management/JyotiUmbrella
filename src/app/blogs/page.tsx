@@ -125,7 +125,7 @@ export default function BlogsPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-zinc-200/80">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#e83193] mb-3">
-                  <span className="text-sm">❖</span>
+                  <span className="text-sm">â–</span>
                   <span>OUR INSIGHTS &amp; ARTICLES</span>
                 </div>
                 <h2 className="text-[#0f172a] text-2xl sm:text-3xl font-medium mb-4">
@@ -138,94 +138,6 @@ export default function BlogsPage() {
 
               {/* Search Container with Animated Umbrella Movement SVG above */}
               <div className="relative w-full max-w-sm shrink-0 flex flex-col items-end">
-                {/* Movement Umbrella SVG with ~28° angle matching the reference image */}
-                <div className="relative mb-2 select-none pointer-events-none self-end pr-2 opacity-35 transition-opacity hover:opacity-100">
-                  <svg
-                    width="216"
-                    height="172"
-                    viewBox="0 0 160 128"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-44 sm:w-48 md:w-56 h-auto overflow-visible drop-shadow-sm"
-                  >
-                    <defs>
-                      <linearGradient id="searchUmbrellaGrad" x1="18" y1="20" x2="142" y2="70" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#ed2690" stopOpacity="0.32" />
-                        <stop offset="50%" stopColor="#ed2690" stopOpacity="0.10" />
-                        <stop offset="100%" stopColor="#7faa8a" stopOpacity="0.25" />
-                      </linearGradient>
-                      <linearGradient id="searchUmbrellaStroke" x1="18" y1="20" x2="142" y2="70" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#ed2690" />
-                        <stop offset="100%" stopColor="#0f172a" stopOpacity="0.5" />
-                      </linearGradient>
-                    </defs>
-
-                    {/* Tilted Umbrella at ~28° Angle matching the reference image (Tip up-right, Handle down-left) */}
-                    <g transform="rotate(28 80 64)">
-                      {/* Rain Stream Movement */}
-                      <g className="anim-umbrella-rain">
-                        <line x1="38" y1="2" x2="32" y2="16" stroke="#ed2690" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 3" opacity="0.65" />
-                        <line x1="68" y1="-4" x2="62" y2="12" stroke="#7faa8a" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
-                        <line x1="98" y1="0" x2="92" y2="15" stroke="#ed2690" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-                        <line x1="128" y1="3" x2="122" y2="18" stroke="#7faa8a" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="2 3" opacity="0.6" />
-                        {/* Splash dots */}
-                        <circle cx="34" cy="20" r="1.5" fill="#ed2690" opacity="0.65" />
-                        <circle cx="94" cy="19" r="1.5" fill="#7faa8a" opacity="0.75" />
-                        <circle cx="123" cy="22" r="1.2" fill="#ed2690" opacity="0.55" />
-                      </g>
-
-                      {/* Floating Umbrella with Gentle Movement */}
-                      <g className="anim-umbrella-float">
-                        {/* Ferrule / Top Tip */}
-                        <line x1="80" y1="13" x2="80" y2="20" stroke="#ed2690" strokeWidth="2.4" strokeLinecap="round" />
-                        <circle cx="80" cy="13" r="2.5" fill="#ed2690" />
-
-                        {/* Main Canopy Dome with Scalloped Edge */}
-                        <path
-                          d="M 18 64 
-                             C 25 32, 54 19, 80 19 
-                             C 106 19, 135 32, 142 64 
-                             Q 126 60, 111 64 
-                             Q 96 60, 80 64 
-                             Q 64 60, 49 64 
-                             Q 33 60, 18 64 Z"
-                          fill="url(#searchUmbrellaGrad)"
-                          stroke="url(#searchUmbrellaStroke)"
-                          strokeWidth="1.8"
-                          strokeLinejoin="round"
-                        />
-
-                        {/* Canopy Interior Rib Arcs */}
-                        <path d="M 80 19 Q 64 41, 49 64" stroke="#ed2690" strokeWidth="1" strokeOpacity="0.4" strokeDasharray="3 2" />
-                        <path d="M 80 19 Q 96 41, 111 64" stroke="#ed2690" strokeWidth="1" strokeOpacity="0.4" strokeDasharray="3 2" />
-                        <line x1="80" y1="19" x2="80" y2="64" stroke="#0f172a" strokeWidth="1.2" strokeOpacity="0.3" />
-
-                        {/* Center Shaft */}
-                        <line x1="80" y1="64" x2="80" y2="108" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" opacity="0.45" />
-                        {/* Runner Ring */}
-                        <rect x="77.5" y="74" width="5" height="3" rx="1.5" fill="#ed2690" opacity="0.6" />
-
-                        {/* Classic Crook J-Hook Handle */}
-                        <path
-                          d="M 80 108 C 80 122, 67 122, 67 111 C 67 104, 71 102, 73 102"
-                          stroke="#ed2690"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          fill="none"
-                          opacity="0.7"
-                        />
-
-                        {/* Sparkle Accent */}
-                        <path
-                          d="M 134 16 C 134 18, 132 19, 130 19 C 132 19, 134 20, 134 22 C 134 20, 136 19, 138 19 C 136 19, 134 18, 134 16 Z"
-                          fill="#ed2690"
-                          opacity="0.65"
-                        />
-                      </g>
-                    </g>
-                  </svg>
-                </div>
-
                 {/* Search input */}
                 <div className="relative w-full">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />

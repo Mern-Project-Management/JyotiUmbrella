@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import blogsData from "@/data/blogs.json";
@@ -30,15 +30,49 @@ export default function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
-  const blog = blogsData.find((b) => b.slug === slug);
+  const [dynamicPosts, setDynamicPosts] = useState<typeof blogsData | null>(null);
+  const [contactWidget, setContactWidget] = useState<{
+    enabled?: boolean;
+    title?: string;
+    subtitle?: string;
+    buttonText?: string;
+    successMessage?: string;
+  }>({
+    enabled: true,
+    title: "Contact Us",
+    subtitle:
+      "Have questions about our custom umbrellas or bulk corporate orders? Send us a quick message.",
+    buttonText: "Submit Inquiry",
+    successMessage:
+      "Thank you! Your message has been received. Our specialists will contact you shortly.",
+  });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/home-content", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.blogs?.posts && data.blogs.posts.length > 0) {
+          setDynamicPosts(data.blogs.posts);
+        }
+        if (data?.blogs?.contactWidget) {
+          setContactWidget((prev) => ({ ...prev, ...data.blogs.contactWidget }));
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, []);
+
+  const allBlogs = dynamicPosts || blogsData;
+  const blog = allBlogs.find((b) => b.slug === slug);
 
   if (!blog) {
     notFound();
   }
 
   // Related blogs (excluding current)
-  const relatedBlogs = blogsData.filter((b) => b.id !== blog.id).slice(0, 3);
-  const recentBlogs = blogsData.filter((b) => b.id !== blog.id).slice(0, 4);
+  const relatedBlogs = allBlogs.filter((b) => b.id !== blog.id).slice(0, 3);
+  const recentBlogs = allBlogs.filter((b) => b.id !== blog.id).slice(0, 4);
 
   // FAQ state
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -51,38 +85,69 @@ export default function BlogDetailPage({
     message: "",
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSubmitting, setFormSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
-  const handleInquirySubmit = (e: React.FormEvent) => {
+  const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
+    setFormSubmitting(true);
+    setFormError(null);
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: inquiryForm.name,
+          email: inquiryForm.email,
+          phone: inquiryForm.phone,
+          message: inquiryForm.message,
+          source: "Blog Detail Quick Inquiry",
+          blogTitle: blog.title,
+          blogSlug: blog.slug,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || "Failed to submit inquiry.");
+      }
+      setFormSubmitted(true);
       setInquiryForm({ name: "", email: "", phone: "", message: "" });
-      setFormSubmitted(false);
-    }, 4000);
+      setTimeout(() => {
+        setFormSubmitted(false);
+      }, 5000);
+    } catch (err: any) {
+      setFormError(err.message || "Failed to submit inquiry. Please try again.");
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
-  const articleFaqs = [
-    {
-      question: "What is the critical difference between standard polyester and 210T pongee fabric?",
-      answer:
-        "Standard polyester is a coarse synthetic weave that relies heavily on surface wax coatings which wear off after repeated rains. 210T pongee is an ultra-dense microfiber with an inherent lotus-leaf hydrophobic effect where water instantly forms spherical beads and rolls off with a simple shake.",
-    },
-    {
-      question: "How does the inverted wind-flex frame prevent canopy inversion during storms?",
-      answer:
-        "Our frames utilize aerospace-grade fiberglass ribs paired with reinforced tension hinges. When hit by high-velocity gale-force winds up to 120 km/h, the ribs flex aerodynamically rather than buckling or snapping, popping back into perfect tension instantly.",
-    },
-    {
-      question: "Can umbrellas be custom branded for corporate gifting or bulk hospitality?",
-      answer:
-        "Yes, we provide end-to-end bespoke umbrella manufacturing including all-over digital canopy printing, pantone color matching, laser-engraved wooden or metal handles, and personalized branded protective sleeves.",
-    },
-    {
-      question: "What is the recommended drying routine to prevent frame rust and fabric degradation?",
-      answer:
-        "Always leave your umbrella fully open in a shaded, well-ventilated area until 100% dry before folding and sliding it back into its sleeve. Storing an umbrella while damp traps moisture, degrading the water-repellent coating and causing mildew.",
-    },
-  ];
+  if (loading) {
+    return (
+      <>
+        <Navbar />
+        <main className="min-h-screen bg-[#f8fafc] pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 animate-pulse">
+            <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-zinc-200/80 space-y-6">
+              <div className="aspect-[16/9] w-full rounded-2xl bg-zinc-200" />
+              <div className="h-8 w-3/4 rounded-lg bg-zinc-200" />
+              <div className="h-20 w-full rounded-2xl bg-zinc-100" />
+              <div className="space-y-3">
+                <div className="h-4 w-full rounded bg-zinc-200" />
+                <div className="h-4 w-5/6 rounded bg-zinc-200" />
+                <div className="h-4 w-4/6 rounded bg-zinc-200" />
+              </div>
+            </div>
+            <div className="lg:col-span-4 space-y-6">
+              <div className="h-64 rounded-3xl bg-white border border-zinc-200/80" />
+              <div className="h-64 rounded-3xl bg-white border border-zinc-200/80" />
+            </div>
+          </div>
+        </main>
+        <FooterNew />
+      </>
+    );
+  }
 
   return (
     <>
@@ -194,7 +259,13 @@ export default function BlogDetailPage({
                 </div>
 
                 {/* Rich Article Body Content */}
-                <div className="text-zinc-700 leading-relaxed text-[13px] sm:text-sm space-y-6">
+                {blog.content ? (
+                  <div
+                    className="text-zinc-700 leading-relaxed text-[13px] sm:text-sm space-y-4 prose prose-zinc max-w-none [&_blockquote]:p-8 [&_blockquote]:sm:p-10 [&_blockquote]:my-10 [&_blockquote]:rounded-3xl [&_blockquote]:text-white [&_blockquote]:bg-gradient-to-r [&_blockquote]:from-zinc-950 [&_blockquote]:via-zinc-900 [&_blockquote]:to-zinc-900 [&_blockquote]:border [&_blockquote]:border-zinc-800 [&_blockquote]:shadow-xl [&_blockquote_p]:text-base [&_blockquote_p]:sm:text-lg [&_blockquote_p]:font-semibold [&_blockquote_p]:text-white [&_blockquote_footer]:text-[11px] [&_blockquote_footer]:font-mono [&_blockquote_footer]:uppercase [&_blockquote_footer]:tracking-widest [&_blockquote_footer]:text-zinc-400 [&_blockquote_footer]:mt-4"
+                    dangerouslySetInnerHTML={{ __html: blog.content }}
+                  />
+                ) : (
+                  <div className="text-zinc-700 leading-relaxed text-[13px] sm:text-sm space-y-6">
                   <p>
                     Weather protection is more than just staying shielded from rain; it is about dependability,
                     craftsmanship, and everyday comfort. Whether you are commuting through a stormy morning or
@@ -258,20 +329,10 @@ export default function BlogDetailPage({
                   </p>
                 </div>
 
-                {/* Highlight Quote Banner with Dark Gradient & Brand Pink Accent */}
-                <div className="p-8 sm:p-10 my-10 rounded-3xl text-white relative overflow-hidden shadow-xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-900 border border-zinc-800">
-                  <div className="absolute -top-10 -right-10 w-48 h-48 bg-[#e83193]/15 rounded-full blur-3xl pointer-events-none" />
-                  <Quote className="w-12 h-12 text-[#e83193]/40 mb-4" />
-                  <p className="text-base sm:text-lg font-semibold leading-relaxed mb-4">
-                    &ldquo;True weather protection is not an expense—it is an investment in human comfort,
-                    craftsmanship, and enduring everyday peace of mind.&rdquo;
-                  </p>
-                  <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-zinc-400">
-                    — Jyoti Master Craftsmen &amp; Engineering Team
-                  </span>
-                </div>
+                )}
 
                 {/* Article FAQ Section with Q1, Q2, Q3 Badges */}
+
                 <div className="mt-12 pt-8 border-t border-zinc-200">
                   <div className="mb-6">
                     <div className="inline-flex items-center gap-2 mb-2">
@@ -287,7 +348,7 @@ export default function BlogDetailPage({
                   </div>
 
                   <div className="space-y-4">
-                    {articleFaqs.map((faq, index) => {
+                    {((blog as { faqs?: { question: string; answer: string }[] }).faqs || []).map((faq, index) => {
                       const isOpen = openFaq === index;
                       const qNumber = `Q${index + 1}`;
 
@@ -378,24 +439,34 @@ export default function BlogDetailPage({
                 </form>
               </div>
 
-              {/* Widget 2: Contact Us / Quick Inquiry (Matching hyginelab) */}
+              {/* Widget 2: Contact Us / Quick Inquiry (Dynamic from Blogs CMS) */}
+              {contactWidget.enabled !== false && (
               <div className="bg-white p-6 sm:p-7 rounded-3xl border border-zinc-200/90 shadow-sm">
                 <div className="mb-4">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-1.5 h-5 bg-[#e83193] rounded-full" />
-                    <h3 className="text-base font-bold text-zinc-900">Contact Us</h3>
+                    <h3 className="text-base font-bold text-zinc-900">
+                      {contactWidget.title || "Contact Us"}
+                    </h3>
                   </div>
                   <p className="text-[11px] text-zinc-500 font-normal">
-                    Have questions about our custom umbrellas or bulk corporate orders? Send us a quick message.
+                    {contactWidget.subtitle ||
+                      "Have questions about our custom umbrellas or bulk corporate orders? Send us a quick message."}
                   </p>
                 </div>
 
                 {formSubmitted ? (
                   <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center text-sm font-semibold">
-                    Thank you! Your message has been received. Our specialists will contact you shortly.
+                    {contactWidget.successMessage ||
+                      "Thank you! Your message has been received. Our specialists will contact you shortly."}
                   </div>
                 ) : (
                   <form onSubmit={handleInquirySubmit} className="space-y-3.5">
+                    {formError && (
+                      <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
+                        {formError}
+                      </div>
+                    )}
                     <div>
                       <input
                         type="text"
@@ -447,6 +518,7 @@ export default function BlogDetailPage({
                   </form>
                 )}
               </div>
+              )}
 
               {/* Widget 3: Recent Posts */}
               <div className="bg-white p-6 sm:p-7 rounded-3xl border border-zinc-200/90 shadow-sm">
