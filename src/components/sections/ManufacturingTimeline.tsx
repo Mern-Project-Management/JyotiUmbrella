@@ -111,7 +111,41 @@ export const TIMELINE_CALLOUTS: TimelineCallout[] = [
 
 const TOTAL_FRAMES = 160;
 
-export default function ManufacturingTimeline() {
+interface ManufacturingTimelineProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    videoUrl?: string;
+    items?: {
+      step?: string;
+      badge?: string;
+      title?: string;
+      subtitle?: string;
+      description?: string;
+      spec?: string;
+      metric?: string;
+    }[];
+  };
+}
+
+export default function ManufacturingTimeline({ content }: ManufacturingTimelineProps = {}) {
+  const callouts: TimelineCallout[] =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => {
+          const fallback = TIMELINE_CALLOUTS[idx % TIMELINE_CALLOUTS.length];
+          return {
+            ...fallback,
+            step: item.step || fallback.step,
+            badge: item.badge || fallback.badge,
+            title: item.title || fallback.title,
+            subtitle: item.subtitle || fallback.subtitle,
+            description: item.description || fallback.description,
+            spec: item.spec || fallback.spec,
+            metric: item.metric || fallback.metric,
+          };
+        })
+      : TIMELINE_CALLOUTS;
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -273,7 +307,7 @@ export default function ManufacturingTimeline() {
       <div className="absolute inset-0 flex items-start lg:items-center justify-center lg:justify-start pointer-events-none z-0">
         <video
           ref={videoRef}
-          src="/new_manufacturing.mp4"
+          src={content?.videoUrl || "/new_manufacturing.mp4"}
           muted
           playsInline
           preload="auto"
@@ -306,7 +340,7 @@ export default function ManufacturingTimeline() {
         On Small & Tablet devices (< lg): Anchored below the frames with transparent background
         On Desktop (>= lg): Positioned cleanly on the right half, vertically centered
       */}
-      {TIMELINE_CALLOUTS.map((callout) => {
+      {callouts.map((callout) => {
         const isVisible =
           activeFrame >= callout.startFrame && activeFrame <= callout.endFrame;
 
@@ -368,7 +402,7 @@ export default function ManufacturingTimeline() {
           className="h-full bg-[#ed2690] transition-none w-0"
         />
         {/* Subtle segment step dividers */}
-        {TIMELINE_CALLOUTS.map((callout) => (
+        {callouts.map((callout) => (
           <div
             key={callout.id}
             className="absolute top-0 bottom-0 w-px bg-zinc-400/40"

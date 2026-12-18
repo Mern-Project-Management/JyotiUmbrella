@@ -57,15 +57,18 @@ export default function AboutUsPage() {
         <AboutStatsStripSection />
 
         {/* 3. Purpose & Pillars (Mission, Vision, Core Values) Section */}
-        <AboutPurposePillarsSection />
+        <AboutPurposePillarsSection content={aboutData.purposePillars} />
 
         {/* 4. Company Heritage & History Timeline (1983 - 2026) */}
-        <AboutHistorySection />
+        <AboutHistorySection
+          headerContent={aboutData.historyHeader}
+          yearsContent={aboutData.historyYears}
+        />
 
         {/* 5. Pan-India Network & Distribution Presence */}
         <div id="india-presence" className="scroll-mt-20">
-          <IndiaMapSection />
-          <IndiaStatsSection />
+          <IndiaMapSection content={aboutData.network} />
+          <IndiaStatsSection statsContent={aboutData.network?.stats} />
         </div>
       </main>
 

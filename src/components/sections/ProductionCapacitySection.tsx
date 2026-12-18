@@ -43,7 +43,39 @@ const METRICS: CounterMetric[] = [
   },
 ];
 
-export default function ProductionCapacitySection() {
+interface ProductionCapacitySectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    items?: {
+      value?: string;
+      label?: string;
+      description?: string;
+    }[];
+  };
+}
+
+export default function ProductionCapacitySection({
+  content,
+}: ProductionCapacitySectionProps = {}) {
+  const activeMetrics =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => {
+          const fallback = METRICS[idx % METRICS.length];
+          const valStr = String(item.value || "");
+          const match = valStr.match(/^([\d.]+)(.*)$/);
+          const hasDecimal = match && match[1].includes(".");
+          return {
+            ...fallback,
+            target: match ? Number(match[1]) : fallback.target,
+            suffix: match ? match[2] : fallback.suffix,
+            decimals: hasDecimal ? 1 : 0,
+            label: item.label || fallback.label,
+            sublabel: item.description || fallback.sublabel,
+          };
+        })
+      : METRICS;
   const sectionRef = useRef<HTMLElement>(null);
   const cardBoxRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +94,7 @@ export default function ProductionCapacitySection() {
         counterTweens.forEach((t) => t.kill());
         counterTweens = [];
 
-        METRICS.forEach((metric, index) => {
+        activeMetrics.forEach((metric, index) => {
           const el = counterRefs.current[index];
           if (!el) return;
 
@@ -118,7 +150,7 @@ export default function ProductionCapacitySection() {
         },
         onLeave: () => {
           // Reset numbers to 0 when scrolled past so it replays fresh on return
-          METRICS.forEach((metric, index) => {
+          activeMetrics.forEach((metric, index) => {
             const el = counterRefs.current[index];
             if (el) {
               const initial = metric.decimals ? "0.0" : "0";
@@ -128,7 +160,7 @@ export default function ProductionCapacitySection() {
         },
         onLeaveBack: () => {
           // Reset numbers to 0 when scrolled back up
-          METRICS.forEach((metric, index) => {
+          activeMetrics.forEach((metric, index) => {
             const el = counterRefs.current[index];
             if (el) {
               const initial = metric.decimals ? "0.0" : "0";
@@ -140,7 +172,7 @@ export default function ProductionCapacitySection() {
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [content]);
 
   return (
     
@@ -169,24 +201,32 @@ export default function ProductionCapacitySection() {
             {/* Pill Badge */}
             <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-zinc-500 mb-5 inline-flex items-center gap-3">
               <span className="w-6 h-px bg-[#ed2690]" />
-              <span className="font-bold text-zinc-700">03 — PRODUCTION SCALE</span>
+              <span className="font-bold text-zinc-700">
+                {content?.badge || "03 — PRODUCTION SCALE"}
+              </span>
               <span className="w-6 h-px bg-[#ed2690]" />
             </div>
 
             {/* Heading in Signature Clean Light Typography */}
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-zinc-950 mb-4 leading-[1.1]">
-              Global <strong className="font-extrabold text-black">Production Capacity</strong>
+              {content?.title ? (
+                <span className="font-extrabold text-black">{content.title}</span>
+              ) : (
+                <>
+                  Global <strong className="font-extrabold text-black">Production Capacity</strong>
+                </>
+              )}
             </h2>
 
             {/* Description */}
             <p className="text-[13px] sm:text-sm text-zinc-600 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-normal">
-              Our advanced facilities produce over 1 million umbrellas annually with
-              automated multi-axis precision, continuous stress audits, and guaranteed on-time global distribution.
+              {content?.subtitle ||
+                "Our advanced facilities produce over 1 million umbrellas annually with automated multi-axis precision, continuous stress audits, and guaranteed on-time global distribution."}
             </p>
 
             {/* 3 Metric Cards with Animated Counters */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-[30px] lg:gap-[50px] max-w-3xl mx-auto pt-[30px] lg:pt-[50px] border-t border-zinc-200/80">
-              {METRICS.map((metric, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-[30px] lg:gap-[50px] max-w-4xl mx-auto pt-[30px] lg:pt-[50px] border-t border-zinc-200/80">
+              {activeMetrics.map((metric, idx) => (
                 <div
                   key={idx}
                   className="bg-zinc-50/80 rounded-2xl p-5 sm:p-6 border border-zinc-200/80 hover:border-[#ed2690]/40 hover:bg-white hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center group"
@@ -202,7 +242,7 @@ export default function ProductionCapacitySection() {
                     ref={(el) => {
                       counterRefs.current[idx] = el;
                     }}
-                    className="text-3xl sm:text-4xl font-black text-zinc-950 tracking-tight mb-1.5 group-hover:text-[#ed2690] transition-colors duration-300 font-medium"
+                    className="text-2xl sm:text-3xl font-black text-zinc-950 tracking-tight mb-1.5 group-hover:text-[#ed2690] transition-colors duration-300 font-medium whitespace-nowrap"
                   >
                     0{metric.suffix}
                   </div>
@@ -215,11 +255,6 @@ export default function ProductionCapacitySection() {
               ))}
             </div>
 
-            {/* Bottom Certification Badge */}
-            <div className="mt-[30px] lg:mt-[50px] pt-[20px] lg:pt-[30px] border-t border-zinc-100 flex items-center justify-center gap-2 text-[10px] sm:text-[11px] font-mono text-zinc-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
-              <span>Certified ISO 9001:2015 &amp; FSC Audited Manufacturing Facility</span>
-            </div>
           </div>
         </div>
       </div>

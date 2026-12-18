@@ -51,7 +51,7 @@ export default function PageBanner({
             </div>
 
             {/* Title - Managed via root .main-title typography */}
-            <h1 className="main-title text-white max-w-sm sm:max-w-md mb-3 sm:mb-6 drop-shadow-2xl">
+            <h1 className="main-title !text-3xl sm:!text-4xl lg:!text-[42px] text-white max-w-md sm:max-w-xl lg:max-w-2xl mb-3 sm:mb-6 drop-shadow-2xl">
               {highlightText && trimmed.includes(highlightText) ? (
                 <>
                   <span className="font-light">

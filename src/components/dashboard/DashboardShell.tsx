@@ -12,6 +12,8 @@ import {
   FileText,
   Inbox,
   Info,
+  Factory,
+  Building2,
 } from "lucide-react";
 
 export const ABOUT_SECTIONS: { key: string; slug: string; label: string }[] = [
@@ -22,6 +24,24 @@ export const ABOUT_SECTIONS: { key: string; slug: string; label: string }[] = [
   { key: "historyHeader", slug: "history-header", label: "History Header" },
   { key: "historyYears", slug: "history-years", label: "History Years" },
   { key: "network", slug: "network", label: "Our Network" },
+  { key: "locations", slug: "locations", label: "Map Locations" },
+];
+
+export const MANUFACTURING_SECTIONS: { key: string; slug: string; label: string }[] = [
+  { key: "banner", slug: "banner", label: "Banner" },
+  { key: "facilityCapabilities", slug: "facility-capabilities", label: "Facility Capabilities" },
+  { key: "materialSelection", slug: "material-selection", label: "Material Selection" },
+  { key: "manufacturingTimeline", slug: "manufacturing-timeline", label: "Manufacturing Timeline" },
+  { key: "qualityControl", slug: "quality-control", label: "Quality Control" },
+  { key: "productionCapacity", slug: "production-capacity", label: "Production Capacity" },
+];
+
+export const CORPORATE_SECTIONS: { key: string; slug: string; label: string }[] = [
+  { key: "banner", slug: "banner", label: "Banner" },
+  { key: "portfolio", slug: "portfolio", label: "Portfolio Showcase" },
+  { key: "inquiryForm", slug: "inquiry-form", label: "Inquiry Form" },
+  { key: "testimonials", slug: "testimonials", label: "Testimonials" },
+  { key: "faqs", slug: "faqs", label: "FAQs" },
 ];
 
 export const HOME_SECTIONS: { key: string; slug: string; label: string }[] = [
@@ -55,6 +75,12 @@ export default function DashboardShell({
   );
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(
     pathname.startsWith("/dashboard/about")
+  );
+  const [mfgDropdownOpen, setMfgDropdownOpen] = useState(
+    pathname.startsWith("/dashboard/manufacturing")
+  );
+  const [corpDropdownOpen, setCorpDropdownOpen] = useState(
+    pathname.startsWith("/dashboard/corporate")
   );
 
   const handleLogout = async () => {
@@ -206,6 +232,96 @@ export default function DashboardShell({
                   <div className="mt-1 ml-3 pl-3 border-l border-zinc-200 space-y-0.5">
                     {ABOUT_SECTIONS.map((sec) => {
                       const href = `/dashboard/about/${sec.slug}`;
+                      const isSelected = pathname === href;
+                      return (
+                        <Link
+                          key={sec.key}
+                          href={href}
+                          className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] transition-all ${
+                            isSelected
+                              ? "bg-pink-50 text-[#ed2690] font-bold"
+                              : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 font-medium"
+                          }`}
+                        >
+                          <span className="truncate">{sec.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Manufacturing Dropdown */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMfgDropdownOpen(!mfgDropdownOpen)}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
+                    pathname.startsWith("/dashboard/manufacturing")
+                      ? "bg-pink-50/70 text-[#ed2690]"
+                      : "text-zinc-700 hover:bg-zinc-100"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Factory className="w-4 h-4 text-[#ed2690]" />
+                    Manufacturing
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${
+                      mfgDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {mfgDropdownOpen && (
+                  <div className="mt-1 ml-3 pl-3 border-l border-zinc-200 space-y-0.5">
+                    {MANUFACTURING_SECTIONS.map((sec) => {
+                      const href = `/dashboard/manufacturing/${sec.slug}`;
+                      const isSelected = pathname === href;
+                      return (
+                        <Link
+                          key={sec.key}
+                          href={href}
+                          className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] transition-all ${
+                            isSelected
+                              ? "bg-pink-50 text-[#ed2690] font-bold"
+                              : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 font-medium"
+                          }`}
+                        >
+                          <span className="truncate">{sec.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Corporate Solutions Dropdown */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setCorpDropdownOpen(!corpDropdownOpen)}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
+                    pathname.startsWith("/dashboard/corporate")
+                      ? "bg-pink-50/70 text-[#ed2690]"
+                      : "text-zinc-700 hover:bg-zinc-100"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Building2 className="w-4 h-4 text-[#ed2690]" />
+                    Corporate Solutions
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${
+                      corpDropdownOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {corpDropdownOpen && (
+                  <div className="mt-1 ml-3 pl-3 border-l border-zinc-200 space-y-0.5">
+                    {CORPORATE_SECTIONS.map((sec) => {
+                      const href = `/dashboard/corporate/${sec.slug}`;
                       const isSelected = pathname === href;
                       return (
                         <Link

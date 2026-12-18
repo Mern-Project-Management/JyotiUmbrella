@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Trash2, MessageSquare } from "lucide-react";
 import DashboardShell from "@/components/dashboard/DashboardShell";
+import DeleteConfirmModal from "@/components/dashboard/DeleteConfirmModal";
 
 interface InquiryItem {
   _id: string;
@@ -48,12 +49,22 @@ export default function DashboardInquiriesPage() {
     init();
   }, [router]);
 
-  const handleDelete = async (id: string) => {
-    const res = await fetch(`/api/inquiries?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-    if (res.ok) {
-      setInquiries((prev) => prev.filter((item) => item._id !== id));
+  const [deleteTarget, setDeleteTarget] = useState<InquiryItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/inquiries?id=${encodeURIComponent(deleteTarget._id)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setInquiries((prev) => prev.filter((item) => item._id !== deleteTarget._id));
+        setDeleteTarget(null);
+      }
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -114,7 +125,7 @@ export default function DashboardInquiriesPage() {
                     <td className="py-3 px-4 text-right">
                       <button
                         type="button"
-                        onClick={() => handleDelete(item._id)}
+                        onClick={() => setDeleteTarget(item)}
                         title="Delete inquiry"
                         className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                       >
@@ -128,6 +139,16 @@ export default function DashboardInquiriesPage() {
           </table>
         </div>
       </div>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTarget)}
+        title="Delete Inquiry"
+        itemName={deleteTarget ? `${deleteTarget.name} (${deleteTarget.email})` : undefined}
+        description="Are you sure you want to delete this inquiry? This action cannot be undone."
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </DashboardShell>
   );
 }

@@ -49,7 +49,25 @@ const STATS_DATA: StatMetric[] = [
   },
 ];
 
-export default function IndiaStatsSection() {
+interface IndiaStatsSectionProps {
+  statsContent?: { value: string; label: string; description?: string }[];
+}
+
+export default function IndiaStatsSection({ statsContent }: IndiaStatsSectionProps = {}) {
+  const activeStats: StatMetric[] =
+    statsContent && statsContent.length > 0
+      ? statsContent.map((s, idx) => {
+          const fallback = STATS_DATA[idx % STATS_DATA.length];
+          const match = String(s.value || "").match(/^([\d.]+)(.*)$/);
+          return {
+            ...fallback,
+            target: match ? Number(match[1]) : fallback.target,
+            suffix: match ? match[2] : fallback.suffix,
+            label: s.label || fallback.label,
+            sublabel: s.description || fallback.sublabel,
+          };
+        })
+      : STATS_DATA;
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const counterRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -67,7 +85,7 @@ export default function IndiaStatsSection() {
         counterTweens.forEach((t) => t.kill());
         counterTweens = [];
 
-        STATS_DATA.forEach((metric, index) => {
+        activeStats.forEach((metric, index) => {
           const el = counterRefs.current[index];
           if (!el) return;
 
@@ -122,7 +140,7 @@ export default function IndiaStatsSection() {
         },
         onLeaveBack: () => {
           // Reset numbers to initial 0 state when scrolled back up
-          STATS_DATA.forEach((metric, index) => {
+          activeStats.forEach((metric, index) => {
             const el = counterRefs.current[index];
             if (el) {
               const initial = metric.decimals ? "0.0" : "0";
@@ -134,7 +152,7 @@ export default function IndiaStatsSection() {
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [statsContent]);
 
   return (
     <section

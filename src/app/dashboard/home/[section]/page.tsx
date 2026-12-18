@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import DashboardShell, { HOME_SECTIONS } from "@/components/dashboard/DashboardShell";
+import DeleteConfirmModal from "@/components/dashboard/DeleteConfirmModal";
 
 const JoditEditor = dynamic(() => import("jodit-react"), { ssr: false });
 const UmbrellaPreview3D = dynamic(
@@ -130,6 +131,7 @@ export default function DashboardHomeSectionPage() {
   const [userEmail, setUserEmail] = useState("");
   const [content, setContent] = useState<Record<string, SectionConfig> | null>(null);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<{ label: string; onConfirm: () => void } | null>(null);
   const [uploading, setUploading] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
   const [editingCatIdx, setEditingCatIdx] = useState<number | null>(null);
@@ -774,7 +776,12 @@ export default function DashboardHomeSectionPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => removeCategory(idx)}
+                            onClick={() =>
+                              setPendingDelete({
+                                label: cat.name || `Category #${idx + 1}`,
+                                onConfirm: () => removeCategory(idx),
+                              })
+                            }
                             title="Delete category"
                             className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                           >
@@ -1160,7 +1167,12 @@ export default function DashboardHomeSectionPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => removeBrand(idx)}
+                            onClick={() =>
+                              setPendingDelete({
+                                label: `Brand #${idx + 1}`,
+                                onConfirm: () => removeBrand(idx),
+                              })
+                            }
                             title="Delete brand"
                             className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                           >
@@ -1477,7 +1489,12 @@ export default function DashboardHomeSectionPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => removeTestimonial(idx)}
+                            onClick={() =>
+                              setPendingDelete({
+                                label: `Testimonial #${idx + 1}`,
+                                onConfirm: () => removeTestimonial(idx),
+                              })
+                            }
                             title="Delete testimonial"
                             className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                           >
@@ -1766,7 +1783,12 @@ export default function DashboardHomeSectionPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => removeWhyCard(idx)}
+                            onClick={() =>
+                              setPendingDelete({
+                                label: `Card #${idx + 1}`,
+                                onConfirm: () => removeWhyCard(idx),
+                              })
+                            }
                             title="Delete card"
                             className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                           >
@@ -2102,7 +2124,12 @@ export default function DashboardHomeSectionPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => removeBlogPost(idx)}
+                            onClick={() =>
+                              setPendingDelete({
+                                label: `Blog #${idx + 1}`,
+                                onConfirm: () => removeBlogPost(idx),
+                              })
+                            }
                             title="Delete blog"
                             className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
                           >
@@ -2520,6 +2547,18 @@ export default function DashboardHomeSectionPage() {
           </button>
         </div>
       </div>
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Confirm Deletion"
+        itemName={pendingDelete?.label}
+        description="Are you sure you want to delete this item? This action cannot be undone."
+        onConfirm={() => {
+          pendingDelete?.onConfirm();
+          setPendingDelete(null);
+        }}
+        onCancel={() => setPendingDelete(null)}
+      />
     </DashboardShell>
   );
 }

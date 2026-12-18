@@ -129,86 +129,220 @@ const CORE_MATERIALS: CoreMaterial[] = [
   },
 ];
 
-export default function MaterialSelectionSection() {
+interface MaterialSelectionSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    items?: {
+      step?: string;
+      category?: string;
+      name?: string;
+      grade?: string;
+      tagline?: string;
+      description?: string;
+      imageSrc?: string;
+      imageTitle?: string;
+      imageAlt?: string;
+    }[];
+  };
+}
+
+export default function MaterialSelectionSection({ content }: MaterialSelectionSectionProps = {}) {
+  const materials: CoreMaterial[] =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => {
+          const fallback = CORE_MATERIALS[idx % CORE_MATERIALS.length];
+          return {
+            ...fallback,
+            step: item.step || fallback.step,
+            category: item.category || fallback.category,
+            name: item.name || fallback.name,
+            grade: item.grade || fallback.grade,
+            tagline: item.tagline || fallback.tagline,
+            description: item.description || fallback.description,
+            imageSrc: item.imageSrc || fallback.imageSrc,
+            imageAlt: item.imageAlt || fallback.imageAlt,
+          };
+        })
+      : CORE_MATERIALS;
+
   const sectionRef = useRef<HTMLElement>(null);
   const cardStageRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [activeStep, setActiveStep] = useState<number>(0);
+  const activeMat = materials[activeStep] || materials[0];
+
+  const scrollToStep = (idx: number) => {
+    setActiveStep(idx);
+    cardsRef.current[idx]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const cardStage = cardStageRef.current;
-    const container = containerRef.current;
-    if (!section || !cardStage || !container) return;
-
-    const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-    if (cards.length === 0) return;
-
-    const ctx = gsap.context(() => {
-      // Elegant fade-up animation for each card as it enters the viewport
-      cards.forEach((card, index) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 80, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 1.2,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 85%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
+    const handleScroll = () => {
+      const viewportCenter = window.innerHeight / 2;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+      cardsRef.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const elCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(elCenter - viewportCenter);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
       });
-    }, sectionRef);
+      setActiveStep(closestIdx);
+    };
 
-    return () => ctx.revert();
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true, capture: true });
+    const timer = setInterval(handleScroll, 120);
+    return () => {
+      window.removeEventListener("scroll", handleScroll, { capture: true });
+      clearInterval(timer);
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-zinc-50 border-t border-zinc-200/60 text-zinc-900 overflow-hidden"
+      className="relative w-full bg-zinc-50 border-t border-zinc-200/60 text-zinc-900 overflow-x-clip"
     >
       {/* Subtle architectural dot grid texture */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />
 
       {/* Top Header - Natural flow on all screens */}
-      <div className="relative max-w-6xl mx-auto w-full pt-16 sm:pt-24 pb-8 lg:pb-12 px-[30px] lg:px-[50px] z-20">
+      <div className="relative max-w-6xl mx-auto w-full pt-16 sm:pt-24 pb-8 lg:pb-1 px-[30px] lg:px-[50px] z-20">
         <div className="border-b border-zinc-200/80 pb-6 lg:pb-8">
           <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-zinc-200 bg-white text-[10px] sm:text-[11px] font-mono tracking-widest uppercase text-zinc-600 mb-2 shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
-            <span>RAW MATERIAL METALLURGY & TEXTILES</span>
-            <span className="text-zinc-300">•</span>
-            <span>SPECIFICATION DECK</span>
+            <span>{content?.badge || "RAW MATERIAL METALLURGY & TEXTILES • SPECIFICATION DECK"}</span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-zinc-950 leading-tight">
-            Material Engineering & <span className="font-extrabold text-zinc-900">Selection</span>
+            {content?.title ? (
+              <span className="font-extrabold text-zinc-900">{content.title}</span>
+            ) : (
+              <>
+                Material Engineering & <span className="font-extrabold text-zinc-900">Selection</span>
+              </>
+            )}
           </h2>
         </div>
       </div>
 
-      {/* Card Showcase Stage - Standard vertical flow */}
-      <div
-        ref={cardStageRef}
-        className="relative w-full flex flex-col items-center justify-center px-[30px] lg:px-[50px] pb-16 lg:pb-24 z-10"
-      >
-        <div
-          ref={containerRef}
-          className="relative max-w-6xl w-full flex flex-col gap-8 lg:gap-12"
-        >
-          {CORE_MATERIALS.map((mat, idx) => (
+      {/* Desktop: Sticky Left Content + Scrollable Right Images */}
+      <div className="hidden lg:flex max-w-6xl mx-auto px-[50px] gap-12 items-start relative z-10">
+        {/* ───── LEFT: Sticky Content ───── */}
+        <div className="w-[48%] sticky top-0 h-screen flex flex-col justify-center pt-24 pb-8 shrink-0">
+          <div className="space-y-3 transition-all duration-300">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#ed2690]/30 bg-[#ed2690]/10 text-[10px] font-mono font-bold uppercase tracking-widest text-[#ed2690]">
+                <Sparkles className="w-3 h-3" />
+                 {activeMat.step} • {activeMat.category}
+              </span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+                {activeMat.grade}
+              </span>
+            </div>
+
+            <div>
+              <h3 className="text-lg xl:text-xl font-normal tracking-tight text-zinc-950 leading-snug mb-1">
+                {activeMat.name}
+              </h3>
+              <p className="text-xs text-zinc-500 font-medium leading-relaxed">
+                {activeMat.tagline}
+              </p>
+            </div>
+
+            <p className="text-xs text-zinc-700 leading-relaxed bg-white p-2.5 rounded-xl border border-zinc-200/80 shadow-2xs">
+              {activeMat.description}
+            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              {activeMat.specs.map((sp, sIdx) => (
+                <div
+                  key={sIdx}
+                  className="p-2.5 rounded-lg bg-white border border-zinc-200/90 space-y-0.5"
+                >
+                  <div className="text-[9px] font-mono text-zinc-500 uppercase truncate">
+                    {sp.label}
+                  </div>
+                  <div className="text-xs font-bold text-zinc-950">
+                    {sp.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Dot navigator */}
+            <div className="pt-2 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                {materials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => scrollToStep(i)}
+                    className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                    style={{
+                      width: i === activeStep ? 28 : 8,
+                      backgroundColor: i === activeStep ? "#ed2690" : "#d4d4d8",
+                    }}
+                    aria-label={`Go to material ${i + 1}`}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] font-mono font-bold text-zinc-400">
+                0{activeStep + 1} / 0{materials.length}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* ───── RIGHT: Scrollable Images ───── */}
+        <div ref={containerRef} className="flex-1 py-24 space-y-24">
+          {materials.map((mat, idx) => (
             <div
               key={mat.id}
               ref={(el) => {
                 cardsRef.current[idx] = el;
               }}
+              className={`group relative w-full rounded-3xl overflow-hidden border border-zinc-200/90 bg-zinc-100 shadow-xl transition-opacity duration-300 ${
+                idx === activeStep ? "opacity-100" : "opacity-60 hover:opacity-90"
+              }`}
+              style={{ aspectRatio: "4/3" }}
+            >
+              <Image
+                src={mat.imageSrc}
+                alt={mat.imageAlt}
+                fill
+                sizes="(max-width: 1280px) 46vw, 560px"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                priority={idx === 0}
+              />
+              <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                <span className="px-3 py-1 rounded-full bg-zinc-950/85 backdrop-blur-md border border-zinc-700 text-[10px] font-mono uppercase font-bold text-white tracking-wider shadow-sm">
+                  PHASE {mat.step} • {mat.category}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-zinc-300 text-[10px] font-mono uppercase font-bold text-zinc-900 shadow-sm">
+                  {mat.grade}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Mobile: Standard vertical flow */}
+      <div
+        ref={cardStageRef}
+        className="lg:hidden relative w-full flex flex-col items-center justify-center px-[30px] pb-16 z-10"
+      >
+        <div className="relative max-w-6xl w-full flex flex-col gap-8">
+          {materials.map((mat, idx) => (
+            <div
+              key={mat.id}
               className="relative w-full h-auto rounded-2xl sm:rounded-3xl bg-white border border-zinc-200/90 shadow-xl overflow-hidden p-5 sm:p-6 lg:p-7"
             >
               {/* Inner 2-Column Responsive Layout */}

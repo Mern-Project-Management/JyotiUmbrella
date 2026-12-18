@@ -55,19 +55,34 @@ export const PORTFOLIO_IMAGES = [
 
 interface DarkPortfolioCarouselProps {
   onSelectModel?: (modelTitle: string, specsHint?: string) => void;
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    items?: { src?: string; alt?: string }[];
+  };
 }
 
-export default function DarkPortfolioCarousel({}: DarkPortfolioCarouselProps) {
+export default function DarkPortfolioCarousel({ content }: DarkPortfolioCarouselProps) {
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
+  const activeImages =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => ({
+          id: `pf-${idx + 1}`,
+          src: item.src || PORTFOLIO_IMAGES[idx % PORTFOLIO_IMAGES.length].src,
+          alt: item.alt || PORTFOLIO_IMAGES[idx % PORTFOLIO_IMAGES.length].alt,
+        }))
+      : PORTFOLIO_IMAGES;
+
   // Repeat items 4 times to ensure seamless infinite looping marquee
   const loopImages = [
-    ...PORTFOLIO_IMAGES,
-    ...PORTFOLIO_IMAGES,
-    ...PORTFOLIO_IMAGES,
-    ...PORTFOLIO_IMAGES,
+    ...activeImages,
+    ...activeImages,
+    ...activeImages,
+    ...activeImages,
   ];
 
   const handleStepScroll = (dir: "left" | "right") => {
@@ -96,23 +111,19 @@ export default function DarkPortfolioCarousel({}: DarkPortfolioCarouselProps) {
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ed2690]/15 border border-[#ed2690]/30 text-[#ed2690] text-xs font-mono font-bold uppercase tracking-wider mb-5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Past Projects &amp; Custom Portfolio</span>
+              <span>{content?.badge || "Past Projects & Custom Portfolio"}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium tracking-tight text-white leading-tight">
               <AnimatedTextTitle
-                text="Production Showcase"
+                text={content?.title || "Production Showcase"}
                 textColor="#ffffff"
                 className="text-white"
               />{" "}
-              <AnimatedTextTitle
-                text="Archive"
-                textColor="#ed2690"
-                delay={0.35}
-                className="text-[#ed2690] font-bold"
-              />
+            
             </h2>
             <p className="text-zinc-400 text-[11px] sm:text-xs mt-5 max-w-xl leading-relaxed">
-              Authentic batch deliveries manufactured in our Mumbai industrial plant. Hover over any umbrella to preview the smooth multi-layer depth cascade.
+              {content?.subtitle ||
+                "Authentic batch deliveries manufactured in our Mumbai industrial plant. Hover over any umbrella to preview the smooth multi-layer depth cascade."}
             </p>
           </div>
 

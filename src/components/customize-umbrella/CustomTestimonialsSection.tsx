@@ -4,7 +4,44 @@ import { Star } from "lucide-react";
 import { CUSTOM_TESTIMONIALS } from "@/data/customizationData";
 import AnimatedTextTitle from "@/components/about/AnimatedTextTitle";
 
-export default function CustomTestimonialsSection() {
+interface CustomTestimonialsSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    items?: {
+      name?: string;
+      role?: string;
+      company?: string;
+      location?: string;
+      volume?: string;
+      rating?: number;
+      review?: string;
+    }[];
+  };
+}
+
+export default function CustomTestimonialsSection({
+  content,
+}: CustomTestimonialsSectionProps = {}) {
+  const activeTestimonials =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => {
+          const fallback = CUSTOM_TESTIMONIALS[idx % CUSTOM_TESTIMONIALS.length];
+          return {
+            ...fallback,
+            id: `ct-${idx + 1}`,
+            name: item.name || fallback.name,
+            role: item.role || fallback.role,
+            company: item.company || fallback.company,
+            location: item.location || fallback.location,
+            volume: item.volume || fallback.volume,
+            rating: Number(item.rating) || fallback.rating,
+            review: item.review || fallback.review,
+          };
+        })
+      : CUSTOM_TESTIMONIALS;
+
   return (
     <section className="py-16 bg-[#1a204c] text-white relative overflow-hidden">
       {/* Subtle Ambient Glow */}
@@ -15,29 +52,36 @@ export default function CustomTestimonialsSection() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-mono font-semibold uppercase tracking-widest mb-5">
             <Star className="w-3.5 h-3.5 text-[#ed2690] fill-[#ed2690]" />
-            <span>Verified Client Experiences</span>
+            <span>{content?.badge || "Verified Client Experiences"}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium text-white tracking-tight leading-tight">
-            <AnimatedTextTitle
-              text="Trusted by Industry"
-              textColor="#ffffff"
-              className="text-white"
-            />{" "}
-            <AnimatedTextTitle
-              text="Leaders"
-              textColor="#ed2690"
-              delay={0.35}
-              className="text-[#ed2690] font-bold"
-            />
+            {content?.title ? (
+              <span className="font-bold text-white">{content.title}</span>
+            ) : (
+              <>
+                <AnimatedTextTitle
+                  text="Trusted by Industry"
+                  textColor="#ffffff"
+                  className="text-white"
+                />{" "}
+                <AnimatedTextTitle
+                  text="Leaders"
+                  textColor="#ed2690"
+                  delay={0.35}
+                  className="text-[#ed2690] font-bold"
+                />
+              </>
+            )}
           </h2>
           <p className="text-zinc-300 text-[11px] sm:text-xs w-4/5 m-auto mt-5 leading-relaxed">
-            Discover why premier corporations, palace hotels, and retail conglomerates choose Jyoti Umbrella for custom manufacturing.
+            {content?.subtitle ||
+              "Discover why premier corporations, palace hotels, and retail conglomerates choose Jyoti Umbrella for custom manufacturing."}
           </p>
         </div>
 
         {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {CUSTOM_TESTIMONIALS.map((testimonial) => (
+          {activeTestimonials.map((testimonial) => (
             <div
               key={testimonial.id}
               className="bg-white/10 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/15 flex flex-col justify-between hover:bg-white/15 transition-all duration-300"

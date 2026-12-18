@@ -1,4 +1,5 @@
 "use client";
+import { History } from "lucide-react";
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -69,7 +70,30 @@ const MILESTONES: Milestone[] = [
   },
 ];
 
-export default function AboutHistorySection() {
+interface AboutHistorySectionProps {
+  headerContent?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+  };
+  yearsContent?: {
+    items?: { year: string; step?: string; title: string; description?: string; image?: string }[];
+  };
+}
+
+export default function AboutHistorySection({
+  headerContent,
+  yearsContent,
+}: AboutHistorySectionProps = {}) {
+  const activeMilestones =
+    yearsContent?.items && yearsContent.items.length > 0
+      ? yearsContent.items.map((m, i) => ({
+          year: m.year,
+          step: (m as { step?: string }).step || `${String(i + 1).padStart(2, "0")} / ${m.year}`,
+          title: m.title,
+          description: m.description,
+        }))
+      : MILESTONES;
   const containerRef = useRef<HTMLDivElement>(null);
   const pinSectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -127,8 +151,8 @@ export default function AboutHistorySection() {
             onUpdate: (self) => {
               const progress = self.progress;
               const newIndex = Math.min(
-                MILESTONES.length - 1,
-                Math.floor(progress * MILESTONES.length)
+                activeMilestones.length - 1,
+                Math.floor(progress * activeMilestones.length)
               );
               setActiveIndex(newIndex);
             },
@@ -145,47 +169,47 @@ export default function AboutHistorySection() {
 
   return (
     <div ref={containerRef} className="w-full relative bg-transparent">
-      {/* ── 1. Static Introduction Header ── */}
+      {/* â”€â”€ 1. Static Introduction Header â”€â”€ */}
       <section className="w-full pt-4 sm:pt-6 pb-4 sm:pb-5 px-6 sm:px-10 lg:px-16 max-w-[1408px] mx-auto bg-transparent">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#dfd5cb]/50 pb-6">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-50/80 border border-pink-200/80 text-[#ed2690] text-xs font-mono tracking-widest uppercase font-bold mb-3">
-              <Sparkles className="w-3.5 h-3.5 fill-[#ed2690]" />
-              <span>02 // OUR HERITAGE JOURNEY</span>
+              <History className="w-3.5 h-3.5 text-[#ed2690]" />
+              <span>{headerContent?.badge || "02 // OUR HERITAGE JOURNEY"}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[52px] font-normal text-zinc-900 tracking-tight leading-tight">
-              Over 40 years of{" "}
               <span className="font-bold text-[#ed2690]">
-                craft, scale & innovation.
+                {headerContent?.title || "Over 40 years of craft, scale & innovation."}
               </span>
             </h2>
 
             <p className="text-zinc-600 text-sm sm:text-base leading-relaxed font-normal mt-3 max-w-2xl">
-              From crafting classic straight umbrellas in 1983 to scaling past 10,000 units daily with specialized framing and rib facilities in 2026.
+              {headerContent?.subtitle ||
+                "From crafting classic straight umbrellas in 1983 to scaling past 10,000 units daily with specialized framing and rib facilities in 2026."}
             </p>
           </div>
 
         </div>
       </section>
 
-      {/* ── 2. Pinned Fullscreen Stage (Centered with generous top & bottom breathing room) ── */}
+      {/* â”€â”€ 2. Pinned Fullscreen Stage (Centered with generous top & bottom breathing room) â”€â”€ */}
       <section
         ref={pinSectionRef}
         id="about-history-section"
         className="relative w-full h-screen overflow-hidden text-zinc-900 select-none flex flex-col justify-center items-start bg-transparent selection:bg-[#ed2690] selection:text-white pt-16 sm:pt-20"
       >
-        {/* ── Center Stage Container with Navbar Clearance & Balanced Spacing ── */}
+        {/* â”€â”€ Center Stage Container with Navbar Clearance & Balanced Spacing â”€â”€ */}
         <div className="relative w-full h-[62vh] min-h-[460px] max-h-[560px] flex items-center justify-start">
-          {/* ── Horizontal Baseline Line (Centered in stage) ── */}
+          {/* â”€â”€ Horizontal Baseline Line (Centered in stage) â”€â”€ */}
           <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#ed2690] via-[#ed2690]/50 to-[#ed2690]/20 z-10 pointer-events-none" />
 
-          {/* ── Moving Horizontal Track with Upper (Year) & Lower (Info) Balanced Structure ── */}
+          {/* â”€â”€ Moving Horizontal Track with Upper (Year) & Lower (Info) Balanced Structure â”€â”€ */}
           <div
             ref={trackRef}
             className="relative z-20 flex flex-nowrap items-center justify-start pl-8 sm:pl-16 lg:pl-24 pr-[15vw] sm:pr-[25vw] will-change-transform h-full shrink-0"
           >
-            {MILESTONES.map((item, idx) => {
+            {activeMilestones.map((item, idx) => {
               const isActive = activeIndex === idx;
 
               return (
@@ -193,7 +217,7 @@ export default function AboutHistorySection() {
                   key={item.year}
                   className="timeline-card relative flex-shrink-0 w-[320px] sm:w-[420px] lg:w-[500px] mr-16 sm:mr-24 lg:mr-32 group select-none flex flex-col items-start justify-center h-full"
                 >
-                  {/* ── UPPER SIDE (Above Baseline): Large Year ── */}
+                  {/* â”€â”€ UPPER SIDE (Above Baseline): Large Year â”€â”€ */}
                   <div className="w-full flex flex-col justify-end items-start pb-4 sm:pb-6 flex-1">
                     {/* Giant Clean Watermark Year */}
                     <div
@@ -211,7 +235,7 @@ export default function AboutHistorySection() {
                     </div>
                   </div>
 
-                  {/* ── LOWER SIDE (Below Center Line): Title & Description ── */}
+                  {/* â”€â”€ LOWER SIDE (Below Center Line): Title & Description â”€â”€ */}
                   <div className="w-full flex flex-col justify-start items-start pt-5 sm:pt-7 flex-1">
                     {/* Step */}
                     <span className="text-xs sm:text-[12.5px] font-mono font-bold tracking-wider text-[#ed2690] uppercase mb-2">

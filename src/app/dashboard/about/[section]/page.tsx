@@ -181,6 +181,7 @@ export default function DashboardAboutSectionPage() {
         )}
 
         {!Array.isArray(sec.images) && ("backgroundImage" in sec || "image" in sec) && (() => {
+          if (sectionSlug === "network") return null;
           const imgKey = "backgroundImage" in sec ? "backgroundImage" : "image";
           const imgVal = String(sec[imgKey] || "");
           return (
@@ -305,6 +306,158 @@ export default function DashboardAboutSectionPage() {
           </div>
         )}
 
+        {Array.isArray(sec.stats) && (
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+                Network Counter Stats ({(sec.stats as Record<string, string>[]).length})
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  updateField("stats", [
+                    ...(sec.stats as Record<string, string>[]),
+                    { value: "10+", label: "New Stat", description: "Description" },
+                  ])
+                }
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-[#ed2690] text-white text-[11px] font-bold cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Stat
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {(sec.stats as Record<string, string>[]).map((st, idx) => (
+                <div key={idx} className="p-3 rounded-xl border border-zinc-200 bg-zinc-50/50 space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs font-bold text-zinc-700">#{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = [...(sec.stats as Record<string, string>[])];
+                        next.splice(idx, 1);
+                        updateField("stats", next);
+                      }}
+                      className="text-red-500 hover:text-red-700 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    value={st.value || ""}
+                    onChange={(e) => {
+                      const next = [...(sec.stats as Record<string, string>[])];
+                      next[idx] = { ...next[idx], value: e.target.value };
+                      updateField("stats", next);
+                    }}
+                    placeholder="Value (e.g. 28+)"
+                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-bold"
+                  />
+                  <input
+                    type="text"
+                    value={st.label || ""}
+                    onChange={(e) => {
+                      const next = [...(sec.stats as Record<string, string>[])];
+                      next[idx] = { ...next[idx], label: e.target.value };
+                      updateField("stats", next);
+                    }}
+                    placeholder="Label (e.g. States Covered)"
+                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs"
+                  />
+                  <textarea
+                    rows={2}
+                    value={st.description || ""}
+                    onChange={(e) => {
+                      const next = [...(sec.stats as Record<string, string>[])];
+                      next[idx] = { ...next[idx], description: e.target.value };
+                      updateField("stats", next);
+                    }}
+                    placeholder="Sublabel / Description"
+                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs resize-y"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {Array.isArray(sec.locations) && (
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+                Depot &amp; Office Locations ({(sec.locations as Record<string, string>[]).length})
+              </label>
+              <button
+                type="button"
+                onClick={() =>
+                  updateField("locations", [
+                    ...(sec.locations as Record<string, string>[]),
+                    { name: "New Depot", address: "Address", type: "REGIONAL DEPOT" },
+                  ])
+                }
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-[#ed2690] text-white text-[11px] font-bold cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Location
+              </button>
+            </div>
+            <div className="space-y-2.5">
+              {(sec.locations as Record<string, string>[]).map((loc, idx) => (
+                <div key={idx} className="p-3 rounded-xl border border-zinc-200 bg-zinc-50/50 space-y-2">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs font-bold text-zinc-700">#{idx + 1} — {loc.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = [...(sec.locations as Record<string, string>[])];
+                        next.splice(idx, 1);
+                        updateField("locations", next);
+                      }}
+                      className="text-red-500 hover:text-red-700 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={loc.name || ""}
+                      onChange={(e) => {
+                        const next = [...(sec.locations as Record<string, string>[])];
+                        next[idx] = { ...next[idx], name: e.target.value };
+                        updateField("locations", next);
+                      }}
+                      placeholder="Office / Depot Name"
+                      className="px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-semibold"
+                    />
+                    <input
+                      type="text"
+                      value={loc.type || ""}
+                      onChange={(e) => {
+                        const next = [...(sec.locations as Record<string, string>[])];
+                        next[idx] = { ...next[idx], type: e.target.value };
+                        updateField("locations", next);
+                      }}
+                      placeholder="Type (e.g. COMMERCIAL OFFICE)"
+                      className="px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={loc.address || ""}
+                    onChange={(e) => {
+                      const next = [...(sec.locations as Record<string, string>[])];
+                      next[idx] = { ...next[idx], address: e.target.value };
+                      updateField("locations", next);
+                    }}
+                    placeholder="Full Address"
+                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {Array.isArray(sec.items) && (
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
@@ -393,8 +546,8 @@ export default function DashboardAboutSectionPage() {
                 type="button"
                 onClick={() =>
                   updateField("pillars", [
-                    ...(sec.pillars as Record<string, string>[]),
-                    { title: "New Pillar", description: "", iconName: "ShieldCheck" },
+                    ...(sec.pillars as { title: string; description: string; points?: string[] }[]),
+                    { title: "NEW PILLAR", description: "", points: ["Point 1"] },
                   ])
                 }
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-[#ed2690] text-white text-[11px] font-bold cursor-pointer"
@@ -402,14 +555,14 @@ export default function DashboardAboutSectionPage() {
                 <Plus className="w-3.5 h-3.5" /> Add Pillar
               </button>
             </div>
-            {(sec.pillars as Record<string, string>[]).map((p, idx) => (
-              <div key={idx} className="p-3 rounded-xl border border-zinc-200 bg-zinc-50/50 space-y-2">
+            {(sec.pillars as { title: string; description: string; points?: string[] }[]).map((p, idx) => (
+              <div key={idx} className="p-4 rounded-xl border border-zinc-200 bg-zinc-50/50 space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-zinc-700">#{idx + 1}</span>
+                  <span className="text-xs font-bold text-zinc-700">#{idx + 1} — {p.title}</span>
                   <button
                     type="button"
                     onClick={() => {
-                      const next = [...(sec.pillars as Record<string, string>[])];
+                      const next = [...(sec.pillars as { title: string; description: string; points?: string[] }[])];
                       next.splice(idx, 1);
                       updateField("pillars", next);
                     }}
@@ -418,40 +571,74 @@ export default function DashboardAboutSectionPage() {
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="space-y-2">
                   <input
                     type="text"
                     value={p.title || ""}
                     onChange={(e) => {
-                      const next = [...(sec.pillars as Record<string, string>[])];
+                      const next = [...(sec.pillars as { title: string; description: string; points?: string[] }[])];
                       next[idx] = { ...next[idx], title: e.target.value };
                       updateField("pillars", next);
                     }}
-                    placeholder="Title"
-                    className="px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs"
+                    placeholder="Title (e.g. OUR MISSION)"
+                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-semibold"
                   />
-                  <input
-                    type="text"
-                    value={p.iconName || ""}
-                    onChange={(e) => {
-                      const next = [...(sec.pillars as Record<string, string>[])];
-                      next[idx] = { ...next[idx], iconName: e.target.value };
-                      updateField("pillars", next);
-                    }}
-                    placeholder="Lucide Icon"
-                    className="px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-mono"
-                  />
-                  <input
-                    type="text"
+                  <textarea
+                    rows={2}
                     value={p.description || ""}
                     onChange={(e) => {
-                      const next = [...(sec.pillars as Record<string, string>[])];
+                      const next = [...(sec.pillars as { title: string; description: string; points?: string[] }[])];
                       next[idx] = { ...next[idx], description: e.target.value };
                       updateField("pillars", next);
                     }}
                     placeholder="Description"
-                    className="px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs"
+                    className="w-full px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs"
                   />
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase text-zinc-500">Checklist Points</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = [...(sec.pillars as { title: string; description: string; points?: string[] }[])];
+                          next[idx] = { ...next[idx], points: [...(next[idx].points || []), "New point"] };
+                          updateField("pillars", next);
+                        }}
+                        className="text-[10px] font-bold text-[#ed2690] hover:underline cursor-pointer"
+                      >
+                        + Add Point
+                      </button>
+                    </div>
+                    {(p.points || []).map((pt, pIdx) => (
+                      <div key={pIdx} className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={pt}
+                          onChange={(e) => {
+                            const next = [...(sec.pillars as { title: string; description: string; points?: string[] }[])];
+                            const pts = [...(next[idx].points || [])];
+                            pts[pIdx] = e.target.value;
+                            next[idx] = { ...next[idx], points: pts };
+                            updateField("pillars", next);
+                          }}
+                          className="flex-1 px-2.5 py-1 rounded-lg border border-zinc-200 bg-white text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = [...(sec.pillars as { title: string; description: string; points?: string[] }[])];
+                            const pts = [...(next[idx].points || [])];
+                            pts.splice(pIdx, 1);
+                            next[idx] = { ...next[idx], points: pts };
+                            updateField("pillars", next);
+                          }}
+                          className="text-red-500 hover:text-red-700 cursor-pointer"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}

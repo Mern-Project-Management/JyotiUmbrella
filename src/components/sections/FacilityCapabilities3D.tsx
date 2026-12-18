@@ -136,7 +136,34 @@ function CapabilityCardContent({ card }: { card: CapabilityCard }) {
   );
 }
 
-export default function FacilityCapabilities3D() {
+interface FacilityCapabilities3DProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    items?: {
+      title?: string;
+      subtitle?: string;
+      description?: string;
+      metric?: string;
+    }[];
+  };
+}
+
+export default function FacilityCapabilities3D({ content }: FacilityCapabilities3DProps = {}) {
+  const activeCards: CapabilityCard[] =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => {
+          const fallback = CAPABILITY_CARDS[idx % CAPABILITY_CARDS.length];
+          return {
+            ...fallback,
+            title: item.title || fallback.title,
+            subtitle: item.subtitle || fallback.subtitle,
+            description: item.description || fallback.description,
+            tag: item.metric || fallback.tag,
+          };
+        })
+      : CAPABILITY_CARDS;
   const containerRef = useRef<HTMLDivElement>(null);
   const desktopCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const mobileCardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -318,22 +345,31 @@ export default function FacilityCapabilities3D() {
       <div className="relative z-20 text-center  max-w-2xl mx-auto  mb-6 sm:mb-8 md:mb-10 px-[30px] lg:px-[50px]">
         <div className="text-[10px] sm:text-[11px] font-mono  tracking-[0.25em] uppercase text-zinc-500 mb-2 sm:mb-2.5 inline-flex items-center gap-2.5">
           <span className="w-5 h-px bg-[#ed2690]" />
-          <span className="font-bold text-zinc-700">01 — FACILITY CAPABILITIES</span>
+          <span className="font-bold text-zinc-700">
+            {content?.badge || "01 — FACILITY CAPABILITIES"}
+          </span>
           <span className="w-5 h-px bg-[#ed2690]" />
         </div>
 
         <h2 className="text-2xl sm:text-3xl md:text-3xl font-light text-zinc-950 tracking-tight leading-tight mb-2">
-          Advanced <strong className="font-extrabold text-black">Manufacturing Standards</strong>
+          {content?.title ? (
+            <span className="font-extrabold text-black">{content.title}</span>
+          ) : (
+            <>
+              Advanced <strong className="font-extrabold text-black">Manufacturing Standards</strong>
+            </>
+          )}
         </h2>
 
         <p className="text-xs sm:text-sm text-zinc-600 max-w-lg mx-auto font-normal leading-relaxed">
-          Explore our automated assembly lines, stress chambers, and certified benchmarks.
+          {content?.subtitle ||
+            "Explore our automated assembly lines, stress chambers, and certified benchmarks."}
         </p>
       </div>
 
       {/* 1. Mobile & Tablet Single Column Layout (Screen < 1024px) */}
       <div className="lg:hidden w-full max-w-lg mx-auto flex flex-col gap-[30px] z-20 overflow-hidden py-1">
-        {CAPABILITY_CARDS.map((card, idx) => (
+        {activeCards.map((card, idx) => (
           <div
             key={`mobile-${card.id}`}
             ref={(el) => {
@@ -355,7 +391,7 @@ export default function FacilityCapabilities3D() {
       {/* 2. Desktop 3D Perspective 3-Column Assembly (Screen >= 1024px) */}
       <div className="hidden lg:flex relative z-10 w-full max-w-[1408px] mx-auto h-[400px] items-center justify-center [perspective:1400px]">
         <div className="relative w-[310px] xl:w-[340px] h-[320px] flex items-center justify-center [transform-style:preserve-3d]">
-          {CAPABILITY_CARDS.map((card, idx) => (
+          {activeCards.map((card, idx) => (
             <div
               key={`desktop-${card.id}`}
               ref={(el) => {

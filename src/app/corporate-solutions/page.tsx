@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import PageBanner from "@/components/PageBanner";
 import FooterNew from "@/components/FooterNew";
@@ -15,6 +15,24 @@ import CustomInquiryFormSection, {
 import CustomFaqSection from "@/components/customize-umbrella/CustomFaqSection";
 
 export default function CorporateSolutionsPage() {
+  const [corpData, setCorpData] = useState<Record<string, Record<string, unknown>>>({});
+
+  useEffect(() => {
+    fetch("/api/corporate-content", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && typeof data === "object") setCorpData(data);
+      })
+      .catch(() => {});
+  }, []);
+
+  const bannerData = (corpData.banner || {}) as {
+    enabled?: boolean;
+    title?: string;
+    subtitle?: string;
+    description?: string;
+    backgroundImage?: string;
+  };
   // ── 1. Selected Model & Color State ──────────────────────────────
   const [selectedModel, setSelectedModel] = useState<string>("Executive 3-Fold Auto");
 
@@ -60,47 +78,88 @@ export default function CorporateSolutionsPage() {
 
       <main className="min-h-screen bg-[#f8f9fa] text-zinc-900 overflow-x-hidden">
         {/* ── 1. Page Hero Banner ─────────────────────────────────────── */}
-        <PageBanner
-          title="Corporate Solutions & Customization"
-          subtitle="OEM & Enterprise Gifting Studio"
-          description="Transform enterprise identity into certified storm-grade weather defense. Precision Pantone color matching, laser-etched handles, certified 120 km/h windproof frames, and bespoke presentation packaging."
-          breadcrumbItems={[{ label: "Corporate Solutions" }]}
-          icon={<Building2 className="w-8 h-8 text-[#ed2690]" />}
-          backgroundImage="/banner2.png"
-          highlightText="Corporate Solutions"
-          className="mb-0"
-        />
+        {bannerData.enabled !== false && (
+          <PageBanner
+            title={bannerData.title || "Corporate Solutions & Customization"}
+            subtitle={bannerData.subtitle || "OEM & Enterprise Gifting Studio"}
+            description={
+              bannerData.description ||
+              "Transform enterprise identity into certified storm-grade weather defense. Precision Pantone color matching, laser-etched handles, certified 120 km/h windproof frames, and bespoke presentation packaging."
+            }
+            breadcrumbItems={[{ label: "Corporate Solutions" }]}
+            icon={<Building2 className="w-8 h-8 text-[#ed2690]" />}
+            backgroundImage={bannerData.backgroundImage || "/banner2.png"}
+            highlightText="Corporate Solutions"
+            className="mb-0"
+          />
+        )}
 
         {/* ── 2. Dark Portfolio Showcase (Past Projects Carousel) ─────── */}
-        <DarkPortfolioCarousel
-          onSelectModel={(modelTitle, specsHint) => {
-            setSelectedModel(modelTitle);
-            setFormData((prev) => ({
-              ...prev,
-              umbrellaModel: modelTitle,
-              specialRequirements: specsHint
-                ? `Inquiry for portfolio project: ${modelTitle} (${specsHint})`
-                : prev.specialRequirements,
-            }));
-          }}
-        />
+        {corpData.portfolio?.enabled !== false && (
+          <DarkPortfolioCarousel
+            content={corpData.portfolio as {
+              badge?: string;
+              title?: string;
+              subtitle?: string;
+              items?: { src?: string; alt?: string }[];
+            }}
+            onSelectModel={(modelTitle, specsHint) => {
+              setSelectedModel(modelTitle);
+              setFormData((prev) => ({
+                ...prev,
+                umbrellaModel: modelTitle,
+                specialRequirements: specsHint
+                  ? `Inquiry for portfolio project: ${modelTitle} (${specsHint})`
+                  : prev.specialRequirements,
+              }));
+            }}
+          />
+        )}
 
         {/* ── 3. Custom Umbrella Inquiry Form ─────────────────────────── */}
-        <CustomInquiryFormSection
-          formData={formData}
-          setFormData={setFormData}
-          formSubmitting={formSubmitting}
-          formSubmitted={formSubmitted}
-          formError={formError}
-          onSubmit={handleFormSubmit}
-          onResetSubmit={() => setFormSubmitted(false)}
-        />
+        {corpData.inquiryForm?.enabled !== false && (
+          <CustomInquiryFormSection
+            formData={formData}
+            setFormData={setFormData}
+            formSubmitting={formSubmitting}
+            formSubmitted={formSubmitted}
+            formError={formError}
+            onSubmit={handleFormSubmit}
+            onResetSubmit={() => setFormSubmitted(false)}
+          />
+        )}
 
         {/* ── 4. Testimonial Section (Client Reviews & Trust) ──────────── */}
-        <CustomTestimonialsSection />
+        {corpData.testimonials?.enabled !== false && (
+          <CustomTestimonialsSection
+            content={corpData.testimonials as {
+              badge?: string;
+              title?: string;
+              subtitle?: string;
+              items?: {
+                name?: string;
+                role?: string;
+                company?: string;
+                location?: string;
+                volume?: string;
+                rating?: number;
+                review?: string;
+              }[];
+            }}
+          />
+        )}
 
         {/* ── 5. Enterprise Customization FAQs ─────────────────────────── */}
-        <CustomFaqSection />
+        {corpData.faqs?.enabled !== false && (
+          <CustomFaqSection
+            content={corpData.faqs as {
+              badge?: string;
+              title?: string;
+              subtitle?: string;
+              items?: { category?: string; q?: string; a?: string }[];
+            }}
+          />
+        )}
       </main>
 
       <FooterNew />

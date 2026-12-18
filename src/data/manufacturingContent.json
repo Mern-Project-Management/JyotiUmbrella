@@ -1,0 +1,235 @@
+{
+  "banner": {
+    "enabled": true,
+    "title": "Advanced Manufacturing",
+    "description": "State-of-the-art facilities combining precision automation with skilled craftsmanship. Every umbrella undergoes rigorous quality control to ensure durability and performance.",
+    "backgroundImage": "/banner2.png",
+    "imageTitle": "Jyoti Umbrella Manufacturing Facility",
+    "imageAlt": "Advanced umbrella manufacturing facility and production line"
+  },
+  "facilityCapabilities": {
+    "enabled": true,
+    "badge": "01 - FACILITY CAPABILITIES",
+    "title": "Advanced Manufacturing Standards",
+    "subtitle": "Explore our automated assembly lines, stress chambers, and certified benchmarks.",
+    "items": [
+      {
+        "title": "Automation",
+        "subtitle": "High-Precision CNC Assembly",
+        "description": "Precision CNC machinery and automated assembly lines delivering micron-level manufacturing accuracy.",
+        "metric": "HIGH PRECISION"
+      },
+      {
+        "title": "Quality Control",
+        "subtitle": "Gale-Force & Deluge Testing",
+        "description": "Multi-stage gale-force aerodynamic wind-tunnel testing and continuous high-pressure water stream audits.",
+        "metric": "CERTIFIED AUDIT"
+      },
+      {
+        "title": "Certified Standards",
+        "subtitle": "International ISO Benchmarks",
+        "description": "ISO certified manufacturing processes, hydrophobic nanocoatings, and recyclable eco-friendly casing.",
+        "metric": "ISO 9001:2015"
+      }
+    ]
+  },
+  "materialSelection": {
+    "enabled": true,
+    "badge": "RAW MATERIAL METALLURGY & TEXTILES • SPECIFICATION DECK",
+    "title": "Material Engineering & Selection",
+    "items": [
+      {
+        "step": "01",
+        "category": "CANOPY TEXTILE",
+        "name": "210T High-Density Micro-Pongee",
+        "grade": "Grade A+ Filament Yarn",
+        "tagline": "Zero-absorption interlocking weave calibrated for instant rain shedding",
+        "description": "Woven from high-tenacity polyester microfibers with an interlocking 210-thread-per-inch weave. Treated with nano-scale fluorocarbon-free hydrophobic finish that yields an instant 102° water contact angle.",
+        "imageSrc": "/images/materials/mat_01_pongee.jpg",
+        "imageTitle": "210T High-Density Micro-Pongee",
+        "imageAlt": "Macro close up of 210T high density pongee fabric with hydrophobic water beads"
+      },
+      {
+        "step": "02",
+        "category": "FLEXIBLE RIBS",
+        "name": "High-Flex Polymer Fiberglass (FRP)",
+        "grade": "Aerospace-Class Composite",
+        "tagline": "Flex-memory rib matrix engineered to survive 120 km/h storm gusts",
+        "description": "Multi-strand pultruded fiberglass composite ribs engineered with high elasticity modulus. In violent storm gusts, ribs flex 180° and snap back immediately into alignment without permanent deformation or joint fracture.",
+        "imageSrc": "/images/materials/mat_02_frp_ribs.jpg",
+        "imageTitle": "High-Flex Polymer Fiberglass (FRP)",
+        "imageAlt": "Flexible multi-strand fiberglass polymer ribs being tested under mechanical load"
+      },
+      {
+        "step": "03",
+        "category": "COLUMN SHAFT",
+        "name": "14mm Electroplated Hardened Steel",
+        "grade": "Rockwell C45 Seamless Alloy",
+        "tagline": "Structural central column with triple-stage cathodic e-coating",
+        "description": "Precision-extruded seamless steel shaft undergoing induction heat treatment to achieve Rockwell C45 hardness. Finished with anti-scratch cathodic electrodeposition paint that prevents flaking, rust, and axial torque.",
+        "imageSrc": "/images/materials/mat_03_steel_shaft.jpg",
+        "imageTitle": "14mm Electroplated Hardened Steel",
+        "imageAlt": "14mm seamless electroplated hardened steel shaft with laser markings"
+      },
+      {
+        "step": "04",
+        "category": "ERGONOMIC GRIP",
+        "name": "Hand-Turned FSC American Walnut",
+        "grade": "Kiln-Dried Hardwood & Gunmetal",
+        "tagline": "Master craftsmanship with contoured natural palm ergonomics",
+        "description": "Individually lathe-turned natural hardwoods conditioned in vacuum kilns to prevent warping or swelling. Sealed with multi-coat breathable satin polyurethane for lifelong moisture defense, paired with laser-branded metal collars.",
+        "imageSrc": "/images/materials/mat_04_walnut_handle.jpg",
+        "imageTitle": "Hand-Turned FSC American Walnut",
+        "imageAlt": "Ergonomic hand-turned solid American walnut wood umbrella handle with laser medallion"
+      }
+    ]
+  },
+  "manufacturingTimeline": {
+    "enabled": true,
+    "badge": "PRECISION TIMELINE",
+    "title": "From Raw Metallurgy to Final Canopy",
+    "subtitle": "Scroll to explore our 6-stage synchronized manufacturing sequence.",
+    "videoUrl": "/new_manufacturing.mp4",
+    "items": [
+      {
+        "step": "01",
+        "badge": "01 // RAW MATERIAL PURITY",
+        "title": "Material Selection",
+        "subtitle": "Raw Material Purity & Verification",
+        "description": "Aviation-grade aluminum shafts, high-tensile fiberglass ribs, hydrophobic 300T pongee fabrics, and high-carbon alloy tension springs sourced strictly from certified suppliers.",
+        "spec": "300T Hydrophobic Pongee & Aviation Alloys",
+        "metric": "100% Certified Sourcing"
+      },
+      {
+        "step": "02",
+        "badge": "02 // ROBOTIC ARTICULATION",
+        "title": "Frame Assembly",
+        "subtitle": "Robotic Precision & Articulation",
+        "description": "Precision engineering of ribs, shafts, and kinetic mechanisms with automated quality checks. Advanced robotics ensure structural integrity and frictionless operation.",
+        "spec": "8-Rib CNC Engineered Geometry",
+        "metric": "±0.05mm Tolerance"
+      },
+      {
+        "step": "03",
+        "badge": "03 // MOLECULAR BONDING",
+        "title": "Canopy Production",
+        "subtitle": "High-Frequency Ultrasonic Sealing",
+        "description": "Cutting and stitching of water-resistant fabrics with reinforced seams. High-frequency ultrasonic welding fuses panels into an impenetrable, leak-proof barrier.",
+        "spec": "Dual-Stitched Seams & UV Nanocoat",
+        "metric": "100% Leak-Proof Seal"
+      },
+      {
+        "step": "04",
+        "badge": "04 // AERODYNAMIC AUDIT",
+        "title": "Quality Testing",
+        "subtitle": "Aerodynamic & Load Stress Audit",
+        "description": "Full dome deployment subject to aerodynamic gale-force wind-tunnel testing, continuous water stream checks, and instantaneous Lotus-effect water beading.",
+        "spec": "Gale-Force Inversion Resistance",
+        "metric": "120 km/h Wind Tunnel"
+      },
+      {
+        "step": "05",
+        "badge": "05 // ERGONOMIC CALIBRATION",
+        "title": "Final Assembly",
+        "subtitle": "Master Craftsman Balance & Ergonomics",
+        "description": "Ergonomic handle attachment, smooth-glide auto-latch lock integration, and balanced counterweight verification by master craftsmen.",
+        "spec": "Precision Ergonomic Handle & Auto-Latch",
+        "metric": "32-Point Final Check"
+      },
+      {
+        "step": "06",
+        "badge": "06 // GLOBAL DISPATCH READY",
+        "title": "Packaging & Dispatch",
+        "subtitle": "Eco-Friendly Protective Casing",
+        "description": "Folded canopy enclosed in a tailored anti-scratch sleeve, sealed in recyclable FSC-certified packaging with serialized QR tracking ready for worldwide dispatch.",
+        "spec": "FSC Certified Protective Sleeve",
+        "metric": "Global Dispatch Ready"
+      }
+    ]
+  },
+  "qualityControl": {
+    "enabled": true,
+    "badge": "SIX-TIER LABORATORY PROTOCOL • ZERO-DEFECT VALIDATION",
+    "title": "Quality Control & Laboratory Validation",
+    "subtitle": "Every production batch undergoes an exhaustive six-phase physical laboratory audit. Scroll through each testing stage with calibrated telemetry metrics and certified norms.",
+    "items": [
+      {
+        "step": "01",
+        "badge": "IQC INSPECTION",
+        "era": "STAGE 01 • ISO 2859-1",
+        "title": "INCOMING MATERIAL AUDIT",
+        "subtitle": "Spectrophotometric dye analysis, thread count density & Rockwell core hardness",
+        "description": "Every batch of incoming pongee textiles, electroplated columns, and fiberglass pultrusions is quarantined and tested before entering the assembly floor.",
+        "apparatus": "Shimadzu UV-Vis Spectrophotometer & Digital Micrometers",
+        "imageSrc": "/images/qc/stage_01_iqc.jpg",
+        "imageAlt": "Technician inspecting fabric density and shaft tolerance in textile laboratory"
+      },
+      {
+        "step": "02",
+        "badge": "WIND TUNNEL",
+        "era": "STAGE 02 • ASTM D3786",
+        "title": "GALE-FORCE WIND TUNNEL TEST",
+        "subtitle": "Aerodynamic wind speeds up to 120 km/h with 180° rib deflection recovery",
+        "description": "Canopies and rib joint matrices undergo laminar wind flow up to Category 1 hurricane intensity to validate flex-memory recovery without structural fracture.",
+        "apparatus": "High-Volume Closed-Loop Aerodynamic Wind Tunnel Chamber",
+        "imageSrc": "/images/qc/stage_02_wind_tunnel.jpg",
+        "imageAlt": "Umbrella undergoing high-velocity aerodynamic wind tunnel testing"
+      },
+      {
+        "step": "03",
+        "badge": "DELUGE CHAMBER",
+        "era": "STAGE 03 • AATCC 127",
+        "title": "MONSOON DELUGE CHAMBER",
+        "subtitle": "1,500 mm H₂O hydrostatic pressure simulating torrential tropical monsoons",
+        "description": "Evaluates canopy water impermeability and seam needle-puncture tightness under torrential pressurized water spray equivalent to 100 mm/hour cloudburst rainfall.",
+        "apparatus": "SDL Atlas Hydrostatic Head Tester & Automated Rain Rig",
+        "imageSrc": "/images/qc/stage_03_hydrostatic_deluge.jpg",
+        "imageAlt": "Umbrella undergoing 1500 mm H2O high pressure water deluge testing"
+      },
+      {
+        "step": "04",
+        "badge": "FATIGUE CYCLES",
+        "era": "STAGE 04 • DIN 55600",
+        "title": "DEPLOYMENT FATIGUE TESTING",
+        "subtitle": "1,500+ uninterrupted auto-open and auto-close endurance cycles",
+        "description": "Simulates 5+ years of intense daily corporate and commuter deployment to verify spring longevity, trigger responsiveness, and runner latch locking retention.",
+        "apparatus": "Multi-Station Pneumatic Robotic Cycle Testing Rig",
+        "imageSrc": "/images/qc/stage_04_cycle_fatigue.jpg",
+        "imageAlt": "Robotic mechanical testing arm executing 1500 open close cycles on umbrella"
+      },
+      {
+        "step": "05",
+        "badge": "CORROSION CHAMBER",
+        "era": "STAGE 05 • ASTM B117",
+        "title": "SALT-SPRAY CORROSION CHAMBER",
+        "subtitle": "240 hours continuous 5% NaCl saline fog at 35°C (ASTM B117)",
+        "description": "Subjecting metallic columns, brass rivets, stainless steel springs, and electroplated collars to accelerated corrosion chambers simulating 10 years of coastal humidity.",
+        "apparatus": "Q-Lab Q-FOG Cyclic Corrosion Salt Spray Chamber",
+        "imageSrc": "/images/qc/stage_05_salt_spray.jpg",
+        "imageAlt": "Umbrella metal frame and springs inside salt spray fog chamber"
+      },
+      {
+        "step": "06",
+        "badge": "FINAL AQL 1.0",
+        "era": "STAGE 06 • AQL 1.0",
+        "title": "LASER & ARTISAN FINAL INSPECTION",
+        "subtitle": "100% individual canopy tension, laser branding alignment & steam finishing",
+        "description": "Every single production batch undergoes end-of-line human artisan inspection and optical laser verification before packaging into protective presentation boxes.",
+        "apparatus": "360° Optical Laser Projection Table & Industrial Steamers",
+        "imageSrc": "/images/qc/stage_06_laser_inspection.jpg",
+        "imageAlt": "Technician inspecting umbrella canopy with laser alignment in factory"
+      }
+    ]
+  },
+  "productionCapacity": {
+    "enabled": true,
+    "badge": "03 — PRODUCTION SCALE",
+    "title": "Global Production Capacity",
+    "subtitle": "Our advanced facilities produce over 1 million umbrellas annually with automated multi-axis precision, continuous stress audits, and guaranteed on-time global distribution.",
+    "items": [
+      { "value": "50K+", "label": "MONTHLY OUTPUT", "description": "Aviation-grade precision umbrellas" },
+      { "value": "24/7", "label": "OPERATIONS", "description": "Multi-shift robotic manufacturing" },
+      { "value": "99.8%", "label": "QUALITY PASS RATE", "description": "Aerodynamic & stress audit verified" }
+    ]
+  }
+}

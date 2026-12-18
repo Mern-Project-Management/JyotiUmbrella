@@ -63,8 +63,25 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
-export default function CustomFaqSection() {
+interface CustomFaqSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    items?: { category?: string; q?: string; a?: string }[];
+  };
+}
+
+export default function CustomFaqSection({ content }: CustomFaqSectionProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const activeFaqs: FaqItem[] =
+    content?.items && content.items.length > 0
+      ? content.items.map((item, idx) => ({
+          category: item.category || FAQS[idx % FAQS.length].category,
+          q: item.q || FAQS[idx % FAQS.length].q,
+          a: item.a || FAQS[idx % FAQS.length].a,
+        }))
+      : FAQS;
 
   return (
     <section className="py-16 sm:py-20 bg-white border-t border-zinc-200">
@@ -73,29 +90,36 @@ export default function CustomFaqSection() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#ed2690] bg-[#ed2690]/10 mb-3 px-3 py-1 rounded-full">
             <HelpCircle className="w-3.5 h-3.5 text-[#ed2690]" />
-            <span>Manufacturing &amp; Commercial FAQ</span>
+            <span>{content?.badge || "Manufacturing & Commercial FAQ"}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium text-zinc-900 mt-2 tracking-tight">
-            <AnimatedTextTitle
-              text="Frequently Asked"
-              textColor="#18181b"
-              className="text-zinc-900"
-            />{" "}
-            <AnimatedTextTitle
-              text="Questions"
-              textColor="#ed2690"
-              delay={0.35}
-              className="text-[#ed2690] font-bold"
-            />
+            {content?.title ? (
+              <span className="font-bold text-zinc-900">{content.title}</span>
+            ) : (
+              <>
+                <AnimatedTextTitle
+                  text="Frequently Asked"
+                  textColor="#18181b"
+                  className="text-zinc-900"
+                />{" "}
+                <AnimatedTextTitle
+                  text="Questions"
+                  textColor="#ed2690"
+                  delay={0.35}
+                  className="text-[#ed2690] font-bold"
+                />
+              </>
+            )}
           </h2>
           <p className="text-zinc-500 text-xs sm:text-sm mt-3 max-w-2xl mx-auto leading-relaxed">
-            Essential information regarding order quantities, manufacturing specifications, branding capabilities, and after-sales support.
+            {content?.subtitle ||
+              "Essential information regarding order quantities, manufacturing specifications, branding capabilities, and after-sales support."}
           </p>
         </div>
 
         {/* FAQ Accordion List */}
         <div className="space-y-3">
-          {FAQS.map((faq, idx) => {
+          {activeFaqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             const indexStr = String(idx + 1).padStart(2, "0");
 
@@ -124,11 +148,6 @@ export default function CustomFaqSection() {
                       {indexStr}
                     </span>
                     <div>
-                      {faq.category && (
-                        <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#ed2690] block mb-0.5">
-                          {faq.category}
-                        </span>
-                      )}
                       <span
                         className={`text-xs sm:text-sm font-bold transition-colors block ${
                           isOpen ? "text-[#ed2690]" : "text-zinc-900"
@@ -149,7 +168,7 @@ export default function CustomFaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-[13px] text-zinc-600 leading-relaxed border-t border-zinc-100 bg-white">
+                  <div className="px-4 sm:px-5 pb-5 pt-1 text-md sm:text-[16px] text-zinc-600 leading-relaxed border-t border-zinc-100 bg-white">
                     <div className="pl-0 sm:pl-10 text-zinc-700 font-normal">
                       {faq.a}
                     </div>

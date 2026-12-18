@@ -37,27 +37,69 @@
     "title": "Driven by Purpose, Guided by Vision, Anchored in Core Values",
     "subtitle": "At Jyoti Umbrella, our commitment extends beyond traditional manufacturing. We build sustainable weather defense ecosystems that protect health, enhance corporate value, and foster manufacturing excellence.",
     "pillars": [
-      { "title": "OUR MISSION", "description": "Delivering top-tier umbrella engineering, eco-friendly hydrophobic canopy materials, and precision kinetic frames to protect lives in all weather.", "iconName": "Target" },
-      { "title": "OUR VISION", "description": "To become India's premier precision weather-defense & umbrella manufacturing enterprise, setting global benchmarks in kinetic design and durability.", "iconName": "Eye" },
-      { "title": "CORE VALUES", "description": "Uncompromising integrity, environmental responsibility, technical precision, and absolute dedication to customer safety and satisfaction.", "iconName": "ShieldCheck" }
+      {
+        "title": "OUR MISSION",
+        "description": "Delivering top-tier umbrella engineering, eco-friendly hydrophobic canopy materials, and precision kinetic frames to protect lives in all weather.",
+        "points": [
+          "100% Quality & Deluge Standards",
+          "Certified Eco-Friendly Formulations",
+          "24/7 Dedicated Client & B2B Support"
+        ]
+      },
+      {
+        "title": "OUR VISION",
+        "description": "To become India's premier precision weather-defense & umbrella manufacturing enterprise, setting global benchmarks in kinetic design and durability.",
+        "points": [
+          "Pan-India Operational Expansion",
+          "Continuous Technical Crew Training",
+          "Advanced Automated Mechanized Equipment"
+        ]
+      },
+      {
+        "title": "CORE VALUES",
+        "description": "Uncompromising integrity, environmental responsibility, technical precision, and absolute dedication to customer safety and satisfaction.",
+        "points": [
+          "Integrity & Transparent SLAs",
+          "Eco-Safety & Zero Toxicity",
+          "Accountable Punctual Execution"
+        ]
+      }
     ]
   },
   "historyHeader": {
-    "badge": "OUR JOURNEY",
-    "title": "Decades of Innovation",
-    "subtitle": "From a modest workshop to a 3.6M+ annual manufacturing powerhouse."
+    "badge": "02 // OUR HERITAGE JOURNEY",
+    "title": "Over 40 years of craft, scale & innovation.",
+    "subtitle": "From crafting classic straight umbrellas in 1983 to scaling past 10,000 units daily with specialized framing and rib facilities in 2026."
   },
   "historyYears": {
     "items": [
-      { "year": "1983", "title": "The Foundation", "description": "Started umbrella manufacturing with a focus on sturdy frames.", "image": "/banner1.png" },
-      { "year": "2005", "title": "ESERIES Launch", "description": "Introduced executive 3-fold automatic windproof umbrellas.", "image": "/banner2.png" },
-      { "year": "2020", "title": "Modern Automation", "description": "Expanded capacity to 3.6M+ umbrellas per year.", "image": "/banner4.png" }
+      { "year": "1983", "step": "01 / 1983", "title": "FOUNDED, MFG STRAIGHT UMBRELLAS" },
+      { "year": "1995", "step": "02 / 1995", "title": "STARTED FOLDING UMBRELLAS" },
+      { "year": "2002", "step": "03 / 2002", "title": "MFG 1000 PCS PER DAY" },
+      { "year": "2009", "step": "04 / 2009", "title": "MOVED TO BIGGER FACTORY - MFG 2000 PCS PER DAY" },
+      { "year": "2016", "step": "05 / 2016", "title": "MOVE TO EVEN BIGGER FACTORY - MFG 3600 PCS PER DAY" },
+      { "year": "2017", "step": "06 / 2017", "title": "MFG RIBS INHOUSE" },
+      { "year": "2018", "step": "07 / 2018", "title": "FRP WINDPROOF MFG" },
+      { "year": "2022", "step": "08 / 2022", "title": "UNIT 2 FRAMING FACTORY STARTED, PRODUCTION INCREASED TO 6000 PCS PER DAY" },
+      { "year": "2023", "step": "09 / 2023", "title": "MOVED TO BIGGER FACTORY - MFG 10000 PCS PER DAY" },
+      { "year": "2026", "step": "10 / 2026", "title": "STARTED RIBS PUNCHING FACTORY" }
     ]
   },
   "network": {
     "badge": "OUR NETWORK",
     "title": "Discover Our Offices & Depots Across India & Visit Us",
     "subtitle": "Jyoti Umbrella operates across key commercial & industrial hubs: Vapi, Valsad, Umbergaon, Sarigam, Silvassa, Mumbai, Nashik, Goa, Kerala, Rajasthan & MP.",
-    "image": "/banner3.png"
+    "image": "/banner3.png",
+    "stats": [
+      { "value": "28+", "label": "States Covered", "description": "Active wholesale & commercial distribution reach" },
+      { "value": "150+", "label": "Distributors", "description": "Authorized Tier-1 regional stockists & partners" },
+      { "value": "500+", "label": "Retail Partners", "description": "Supermarkets, lifestyle outlets & dealer counters" },
+      { "value": "100+", "label": "Tier-1 & 2 Cities", "description": "Rapid 24-48h replenishment across key hubs" }
+    ],
+    "locations": [
+      { "name": "Mumbai Corporate Sales & Zonal Depot", "address": "Commercial Hub, Andheri East / Fort, Mumbai, MH 400001", "type": "COMMERCIAL OFFICE" },
+      { "name": "Vapi Manufacturing Hub", "address": "GIDC Industrial Estate, Vapi, Gujarat 396195", "type": "MANUFACTURING" },
+      { "name": "Delhi NCR Regional Depot", "address": "Okhla Industrial Area, New Delhi 110020", "type": "REGIONAL DEPOT" }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { MapPin, ArrowUpRight } from "lucide-react";
 import InquireButton from "@/components/ui/InquireButton";
@@ -263,31 +263,69 @@ function SpringLoopDoodleArrow({ className = "w-36 h-20 text-zinc-400" }: { clas
   );
 }
 
-export default function IndiaMapSection() {
+interface IndiaMapSectionProps {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+  };
+}
+
+export default function IndiaMapSection({ content }: IndiaMapSectionProps = {}) {
+  const [hubs, setHubs] = useState<HubLocation[]>(HUBS_DATA);
   const [activeHubId, setActiveHubId] = useState<string>("mumbai");
   const [hoveredHubId, setHoveredHubId] = useState<string | null>(null);
   const [hoveredState, setHoveredState] = useState<string | null>(null);
   const [filterCategory, setFilterCategory] = useState<string>("all");
 
+  useEffect(() => {
+    fetch("/api/locations", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const normalized: HubLocation[] = data.map((item) => ({
+            id: item.id,
+            name: item.name,
+            city: item.city || item.name,
+            state: item.state || "",
+            category: item.category || item.type || "Regional Depot",
+            x: Number(item.x) || 200,
+            y: Number(item.y) || 400,
+            tag: item.tag || item.type || "Regional Depot",
+            address: item.address || "",
+            phone: item.phone || "",
+            capacity: item.capacity || "",
+            partners: item.partners || "",
+            isPrimary: Boolean(item.isPrimary),
+          }));
+          setHubs(normalized);
+          if (!normalized.some((h) => h.id === activeHubId)) {
+            setActiveHubId(normalized[0].id);
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const activeHub = useMemo(
-    () => HUBS_DATA.find((h) => h.id === activeHubId) || HUBS_DATA[0],
-    [activeHubId]
+    () => hubs.find((h) => h.id === activeHubId) || hubs[0],
+    [hubs, activeHubId]
   );
 
   const displayedHubs = useMemo(() => {
-    if (filterCategory === "all") return HUBS_DATA;
+    if (filterCategory === "all") return hubs;
     if (filterCategory === "mfg") {
-      return HUBS_DATA.filter((h) => h.category === "Manufacturing Hub" || h.category === "Logistics Center");
+      return hubs.filter((h) => h.category === "Manufacturing Hub" || h.category === "Logistics Center");
     }
     if (filterCategory === "depot") {
-      return HUBS_DATA.filter((h) => h.category === "Regional Depot");
+      return hubs.filter((h) => h.category === "Regional Depot");
     }
-    return HUBS_DATA;
-  }, [filterCategory]);
+    return hubs;
+  }, [hubs, filterCategory]);
 
   const hoveredHub = useMemo(
-    () => (hoveredHubId ? HUBS_DATA.find((h) => h.id === hoveredHubId) : null),
-    [hoveredHubId]
+    () => (hoveredHubId ? hubs.find((h) => h.id === hoveredHubId) : null),
+    [hubs, hoveredHubId]
   );
 
   // States where Jyoti has key presence
@@ -349,47 +387,6 @@ export default function IndiaMapSection() {
               />
             </div>
 
-            {/* Active Hub Preview Card with manufacturing card typography */}
-            {activeHub && (
-              <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-white/95 backdrop-blur-md border border-zinc-200/90 shadow-xl shadow-zinc-900/5 transition-all duration-300">
-                <div className="flex items-start justify-between gap-3 mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ed2690] animate-pulse" />
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#ed2690]">
-                      {activeHub.tag}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">
-                    {activeHub.category}
-                  </span>
-                </div>
-
-                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-950 mb-1">
-                  {activeHub.name}
-                </h3>
-                
-                <p className="text-[11px] text-zinc-500 mb-3 flex items-start gap-1.5 font-normal">
-                  <MapPin className="w-3.5 h-3.5 text-zinc-400 mt-0.5 flex-shrink-0" />
-                  <span>{activeHub.address}</span>
-                </p>
-
-                <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-zinc-100 text-xs text-zinc-600">
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-0.5">
-                      Dispatch / Capacity
-                    </span>
-                    <span className="font-mono font-bold text-zinc-900">{activeHub.capacity}</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-0.5">
-                      Local Touchpoints
-                    </span>
-                    <span className="font-mono font-bold text-zinc-900">{activeHub.partners}</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
           </div>
 
           {/* ================= RIGHT COLUMN: INTERACTIVE INDIA MAP ================= */}
@@ -401,7 +398,7 @@ export default function IndiaMapSection() {
               {/* Subtle map header status */}
               <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-zinc-200/90 shadow-xs text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-700">
                 <span className="w-2 h-2 rounded-full bg-zinc-800 animate-pulse" />
-                <span>Active Network: {HUBS_DATA.length} Direct Depots</span>
+                <span>Active Network: {hubs.length} Direct Depots</span>
               </div>
 
               {/* Hovered State Pill Overlay */}
@@ -452,7 +449,7 @@ export default function IndiaMapSection() {
 
                 {/* Default Attractive Stable Map Pointers */}
                 <g className="pins-group">
-                  {HUBS_DATA.map((hub) => {
+                  {displayedHubs.map((hub) => {
                     const isSelected = activeHubId === hub.id;
                     const isHovered = hoveredHubId === hub.id;
 
@@ -571,6 +568,55 @@ export default function IndiaMapSection() {
                   </g>
                 )}
               </svg>
+
+              {/* Attractive Hover Modal Card centered on the hovered pin */}
+              {hoveredHub && (
+                <div
+                  style={{
+                    left: `${Math.min(Math.max(((hoveredHub.x + 20) / 790) * 100, 22), 78)}%`,
+                    top: `${Math.min(Math.max(((hoveredHub.y + 15) / 810) * 100, 18), 82)}%`,
+                  }}
+                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[min(350px,calc(100%-2rem))] z-30 p-4 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#ed2690]/25 shadow-2xl shadow-zinc-950/20 animate-in fade-in zoom-in-95 duration-150"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-1.5">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#ed2690] animate-pulse" />
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#ed2690]">
+                        {hoveredHub.tag}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200">
+                      {hoveredHub.category}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 mb-1">
+                    {hoveredHub.name}
+                  </h3>
+
+                  <p className="text-[11px] text-zinc-500 mb-3 flex items-start gap-1.5 font-normal">
+                    <MapPin className="w-3.5 h-3.5 text-[#ed2690] mt-0.5 flex-shrink-0" />
+                    <span>{hoveredHub.address}</span>
+                  </p>
+
+                  {(hoveredHub.capacity || hoveredHub.partners) && (
+                    <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-zinc-100 text-xs text-zinc-600">
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-0.5">
+                          Dispatch / Capacity
+                        </span>
+                        <span className="font-mono font-bold text-zinc-900">{hoveredHub.capacity || "—"}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-0.5">
+                          Local Touchpoints
+                        </span>
+                        <span className="font-mono font-bold text-zinc-900">{hoveredHub.partners || "—"}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
           </div>

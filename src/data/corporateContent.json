@@ -1,0 +1,119 @@
+{
+  "banner": {
+    "enabled": true,
+    "title": "Corporate Solutions & Customization",
+    "subtitle": "OEM & Enterprise Gifting Studio",
+    "description": "Transform enterprise identity into certified storm-grade weather defense. Precision Pantone color matching, laser-etched handles, certified 120 km/h windproof frames, and bespoke presentation packaging.",
+    "backgroundImage": "/banner2.png",
+    "imageTitle": "Corporate Solutions & Customization",
+    "imageAlt": "Corporate umbrella OEM and enterprise gifting studio"
+  },
+  "portfolio": {
+    "enabled": true,
+    "badge": "PAST PROJECTS & CUSTOM PORTFOLIO",
+    "title": "Production Showcase Archive",
+    "subtitle": "Authentic batch deliveries manufactured in our Mumbai industrial plant. Hover over any umbrella to preview the smooth multi-layer depth cascade.",
+    "items": [
+      { "src": "/products/PICTURES/1 Economy Auto 10K/Untitled design (2).png", "alt": "Economy Auto 10K" },
+      { "src": "/products/PICTURES/1 Economy Auto 10K/Untitled design (3).png", "alt": "Economy Auto 10K Variant" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (10).png", "alt": "Eden Auto Bird 10K" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (11).png", "alt": "Eden Auto Bird 10K Variant" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (12).png", "alt": "Eden Auto Bird 10K View 2" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (13).png", "alt": "Eden Auto Bird 10K View 3" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (14).png", "alt": "Eden Auto Bird 10K View 4" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (15).png", "alt": "Eden Auto Bird 10K View 5" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (16).png", "alt": "Eden Auto Bird 10K View 6" },
+      { "src": "/products/PICTURES/10 Eden auto Bird 10k/Untitled design (17).png", "alt": "Eden Auto Bird 10K View 7" }
+    ]
+  },
+  "inquiryForm": {
+    "enabled": true,
+    "badge": "CUSTOMIZATION STUDIO",
+    "title": "Request a Custom Corporate Quote",
+    "subtitle": "Share your brand requirements, quantity, and branding specifications for a tailored proposal."
+  },
+  "testimonials": {
+    "enabled": true,
+    "badge": "Verified Client Experiences",
+    "title": "Trusted by Industry Leaders",
+    "subtitle": "Discover why premier corporations, palace hotels, and retail conglomerates choose Jyoti Umbrella for custom manufacturing.",
+    "items": [
+      {
+        "name": "Rajiv Singhania",
+        "role": "Chief Procurement Officer",
+        "company": "Falcon Technologies Global",
+        "location": "Bengaluru",
+        "volume": "3,500 Units Delivered",
+        "rating": 5,
+        "review": "We ordered 3,500 custom umbrellas for our international annual summit in Goa. Jyoti's team matched our strict Pantone 293C blue with 100% precision. The kinetic 0.3-second automatic open/close mechanism felt remarkably solid, and not a single unit had defects. They delivered 4 days ahead of deadline."
+      },
+      {
+        "name": "Ananya Deshmukh",
+        "role": "Head of Guest Amenities & Brand",
+        "company": "The Heritage Palace & Resorts",
+        "location": "Udaipur",
+        "volume": "2,000 Units Delivered",
+        "rating": 5,
+        "review": "Our luxury properties require guest umbrellas that look aristocratic yet survive relentless monsoon squalls. The natural walnut handles with our gold royal crest turned out stunning. Guests frequently ask where they can buy them at our hotel boutique. Truly unmatched craftsmanship."
+      }
+    ]
+  },
+  "faqs": {
+    "enabled": true,
+    "badge": "Manufacturing & Commercial FAQ",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Essential information regarding order quantities, manufacturing specifications, branding capabilities, and after-sales support.",
+    "items": [
+      {
+        "category": "Ordering & MOQ",
+        "q": "What is the Minimum Order Quantity (MOQ) for placing an order?",
+        "a": "Our standard minimum order quantity starts at just 72 pieces per order, accommodating both bulk corporate procurement and specialized regional distribution."
+      },
+      {
+        "category": "Fulfillment & Dispatch",
+        "q": "What are your standard delivery timelines?",
+        "a": "Ready-stock inventory is available for immediate dispatch upon order confirmation. For custom branded, printed, or scheduled manufacturing runs, standard delivery takes 7 to 15 business days depending on order specifications."
+      },
+      {
+        "category": "Commercial Terms",
+        "q": "What are your accepted payment terms?",
+        "a": "All standard orders are processed on 100% advance payment prior to dispatch, ensuring immediate manufacturing allocation and accelerated order fulfillment."
+      },
+      {
+        "category": "Branding & Customization",
+        "q": "Is custom branding and customization available?",
+        "a": "Yes, we offer precision custom logo screen printing across any of our umbrella models. Custom dyed or specific canopy color selections are available as specialized custom orders."
+      },
+      {
+        "category": "Quality & Assurance",
+        "q": "What is your return and replacement policy?",
+        "a": "We guarantee complete quality assurance—any piece with a verified manufacturing defect is promptly replaced. In addition, used umbrellas can be serviced and repaired through our service network."
+      },
+      {
+        "category": "Support & Repairs",
+        "q": "How are customer service queries and product complaints handled?",
+        "a": "End users and corporate clients can have their umbrellas inspected, serviced, repaired, or replaced directly through any of our authorized service centers nationwide."
+      },
+      {
+        "category": "Retail Partnerships",
+        "q": "Do you supply promotional branding materials for retail outlets and dealers?",
+        "a": "Yes, we support our retail partners and distributor outlets with high-quality point-of-sale branding collaterals, including premium banners, posters, and display boards."
+      },
+      {
+        "category": "Materials & Textiles",
+        "q": "What canopy fabrics are used in manufacturing?",
+        "a": "We engineer our umbrellas using premium-grade industrial textiles, including high-density polyester, water-repellent pongee, and durable taffeta nylon treated with waterproof and UV-resistant coatings."
+      },
+      {
+        "category": "Engineering & Frames",
+        "q": "What frame materials and rib constructions are utilized?",
+        "a": "Our umbrella frames are fabricated using high-strength Cold Rolled Close Annealed (CRCA) steel for rigid structural support, alongside flexible Fiber-Reinforced Plastic (FRP) ribs for superior windproof resilience."
+      },
+      {
+        "category": "Manufacturing Heritage",
+        "q": "Are Jyoti umbrellas manufactured in India?",
+        "a": "Yes, proudly 100% Make in India. All our umbrellas, precision framing assemblies, and rib punchings are manufactured completely in-house across our advanced production facilities."
+      }
+    ]
+  }
+}
