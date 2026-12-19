@@ -286,7 +286,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                               <div>
                                 <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
                                   <Link
-                                    href={`/brands/${brand.brand.toLowerCase().replace(/\s+/g, "-")}/gents`}
+                                    href="/gents"
                                     onClick={() => setProductsDropdownOpen(false)}
                                     className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690] hover:underline"
                                   >
@@ -297,7 +297,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                                   {brand.gents.slice(0, 5).map((item) => (
                                     <li key={item.id}>
                                       <Link
-                                        href={`/products/${item.slug}`}
+                                        href={`/${(item as { categorySlug?: string }).categorySlug || "gents"}/${item.slug}`}
                                         onClick={() => setProductsDropdownOpen(false)}
                                         className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:bg-pink-50/70 rounded-md px-1.5 -mx-1.5 py-1 leading-snug transition-all block"
                                         title={item.name}
@@ -315,7 +315,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                               <div>
                                 <div className="flex items-center gap-1 mb-1.5 pb-1 border-b border-zinc-100">
                                   <Link
-                                    href={`/brands/${brand.brand.toLowerCase().replace(/\s+/g, "-")}/ladies`}
+                                    href="/gents"
                                     onClick={() => setProductsDropdownOpen(false)}
                                     className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ed2690] hover:underline"
                                   >
@@ -326,7 +326,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                                   {brand.ladies.slice(0, 5).map((item) => (
                                     <li key={item.id}>
                                       <Link
-                                        href={`/products/${item.slug}`}
+                                        href={`/${(item as { categorySlug?: string }).categorySlug || "gents"}/${item.slug}`}
                                         onClick={() => setProductsDropdownOpen(false)}
                                         className="text-[10.5px] font-medium text-zinc-600 hover:text-[#ed2690] hover:bg-pink-50/70 rounded-md px-1.5 -mx-1.5 py-1 leading-snug transition-all block"
                                         title={item.name}
@@ -493,7 +493,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                               {brand.gents.slice(0, 5).map((item) => (
                                 <Link
                                   key={item.id}
-                                  href={`/products/${item.slug}`}
+                                  href={`/${(item as { categorySlug?: string }).categorySlug || "gents"}/${item.slug}`}
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
                                 >
@@ -514,7 +514,7 @@ export default function Navbar({ forceSolid = false }: NavbarProps = {}) {
                               {brand.ladies.slice(0, 5).map((item) => (
                                 <Link
                                   key={item.id}
-                                  href={`/products/${item.slug}`}
+                                  href={`/${(item as { categorySlug?: string }).categorySlug || "gents"}/${item.slug}`}
                                   onClick={() => setMobileMenuOpen(false)}
                                   className="block text-zinc-600 hover:text-[#ed2690] text-[11px] truncate py-0.5"
                                 >

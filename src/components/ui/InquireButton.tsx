@@ -2,7 +2,40 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Send,
+  PhoneCall,
+  Mail,
+  Download,
+  ExternalLink,
+  ArrowRight,
+  Sparkles,
+  MessageCircle,
+} from "lucide-react";
+
+type IconName =
+  | "ArrowUpRight"
+  | "Send"
+  | "PhoneCall"
+  | "Mail"
+  | "Download"
+  | "ExternalLink"
+  | "ArrowRight"
+  | "Sparkles"
+  | "MessageCircle";
+
+const ICON_MAP: Record<IconName, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
+  ArrowUpRight,
+  Send,
+  PhoneCall,
+  Mail,
+  Download,
+  ExternalLink,
+  ArrowRight,
+  Sparkles,
+  MessageCircle,
+};
 
 export interface InquireButtonProps {
   href?: string;
@@ -12,7 +45,8 @@ export interface InquireButtonProps {
   onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
   size?: "sm" | "md" | "lg";
   variant?: "pink" | "dark" | "gradient" | "white" | "outline";
-  icon?: React.ComponentType<{ className?: string; strokeWidth?: number; [key: string]: any }>;
+  /** Pass a string name (safe across server→client boundary) or a component (client-only usage). */
+  icon?: IconName | React.ComponentType<{ className?: string; strokeWidth?: number; [key: string]: unknown }>;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   target?: string;
@@ -29,7 +63,7 @@ export default function InquireButton({
   onClick,
   size = "md",
   variant = "pink",
-  icon: Icon = ArrowUpRight,
+  icon: iconProp = "ArrowUpRight",
   type = "button",
   disabled = false,
   target,
@@ -37,6 +71,11 @@ export default function InquireButton({
   title,
   "aria-label": ariaLabel,
 }: InquireButtonProps) {
+  // Resolve string name → component; allow component type passed directly (client-only callers)
+  const Icon: React.ComponentType<{ className?: string; strokeWidth?: number }> =
+    typeof iconProp === "string"
+      ? (ICON_MAP[iconProp as IconName] ?? ArrowUpRight)
+      : iconProp;
   const content = text || children || "Inquire Now";
 
   // Size classes

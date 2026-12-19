@@ -48,7 +48,19 @@ export default function CustomInquiryFormSection({
   formError,
   onSubmit,
   onResetSubmit,
-}: CustomInquiryFormSectionProps) {
+  content,
+}: CustomInquiryFormSectionProps & {
+  content?: {
+    badge?: string;
+    title?: string;
+    subtitle?: string;
+    phoneLabel?: string;
+    phoneValue?: string;
+    emailLabel?: string;
+    emailValue?: string;
+    guaranteeText?: string;
+  };
+}) {
   return (
     <section id="inquiry-form-section" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -57,23 +69,30 @@ export default function CustomInquiryFormSection({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ed2690]/10 text-[#ed2690] text-xs font-mono font-bold uppercase tracking-widest mb-5">
               <Send className="w-3.5 h-3.5" />
-              <span>Direct Factory Quotation</span>
+              <span>{content?.badge || "Direct Factory Quotation"}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-3xl font-medium text-zinc-900 tracking-tight leading-tight">
-              <AnimatedTextTitle
-                text="Request a Custom Quote &"
-                textColor="#18181b"
-                className="text-zinc-900"
-              />{" "}
-              <AnimatedTextTitle
-                text="Digital Proof"
-                textColor="#ed2690"
-                delay={0.35}
-                className="text-[#ed2690] font-bold"
-              />
+              {content?.title ? (
+                <span className="font-bold text-zinc-900">{content.title}</span>
+              ) : (
+                <>
+                  <AnimatedTextTitle
+                    text="Request a Custom Quote &"
+                    textColor="#18181b"
+                    className="text-zinc-900"
+                  />{" "}
+                  <AnimatedTextTitle
+                    text="Digital Proof"
+                    textColor="#ed2690"
+                    delay={0.35}
+                    className="text-[#ed2690] font-bold"
+                  />
+                </>
+              )}
             </h2>
             <p className="text-zinc-600 text-[11px] sm:text-xs mt-5 leading-relaxed">
-              Provide your project parameters below. Our corporate design and engineering engineers will review your request, prepare a complimentary 3D visual mockup, and issue an official wholesale quotation within 24 hours.
+              {content?.subtitle ||
+                "Provide your project parameters below. Our corporate design and engineering engineers will review your request, prepare a complimentary 3D visual mockup, and issue an official wholesale quotation within 24 hours."}
             </p>
           </div>
 
@@ -88,10 +107,10 @@ export default function CustomInquiryFormSection({
               </div>
               <div>
                 <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block">
-                  Direct Sales Hotline
+                  {content?.phoneLabel || "Direct Sales Hotline"}
                 </span>
                 <span className="text-sm font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors">
-                  +91 98200 00000 / 022 2800 0000
+                  {content?.phoneValue || "+91 98200 00000 / 022 2800 0000"}
                 </span>
               </div>
             </a>
@@ -105,10 +124,10 @@ export default function CustomInquiryFormSection({
               </div>
               <div>
                 <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block">
-                  OEM &amp; Artwork Submissions
+                  {content?.emailLabel || "OEM & Artwork Submissions"}
                 </span>
                 <span className="text-sm font-bold text-zinc-900 group-hover:text-blue-600 transition-colors">
-                  custom@jyotiumbrella.com
+                  {content?.emailValue || "custom@jyotiumbrella.com"}
                 </span>
               </div>
             </a>
@@ -118,7 +137,8 @@ export default function CustomInquiryFormSection({
           <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
             <span>
-              <strong>100% Factory Direct:</strong> No agents, no intermediary margins, full manufacturer warranties.
+              {content?.guaranteeText ||
+                "100% Factory Direct: No agents, no intermediary margins, full manufacturer warranties."}
             </span>
           </div>
         </div>

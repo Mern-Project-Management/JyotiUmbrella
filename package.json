@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "set NODE_OPTIONS=--max-old-space-size=4096 && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "npx tsx scripts/seed.ts",
+    "seed:categories": "npx tsx scripts/seed.ts --categories-only",
+    "seed:products": "npx tsx scripts/seed.ts --products-only",
+    "seed:dry-run": "npx tsx scripts/seed.ts --dry-run"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

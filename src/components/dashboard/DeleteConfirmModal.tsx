@@ -26,13 +26,13 @@ export default function DeleteConfirmModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white border border-zinc-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-              <AlertTriangle className="w-5 h-5" />
+      <div className="w-full max-w-sm rounded-2xl bg-white border border-zinc-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-zinc-100 bg-gradient-to-r from-rose-50/60 to-white">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4" />
             </div>
-            <h3 className="text-base font-bold text-zinc-900">{title}</h3>
+            <h3 className="text-sm font-bold text-zinc-900">{title}</h3>
           </div>
           <button
             type="button"
@@ -44,16 +44,16 @@ export default function DeleteConfirmModal({
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-2">
-          <p className="text-sm text-zinc-600 leading-relaxed">{description}</p>
+        <div className="px-5 py-3.5 space-y-2">
+          <p className="text-xs text-zinc-600 leading-relaxed">{description}</p>
           {itemName && (
-            <div className="px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200/80 text-xs font-semibold text-zinc-800 truncate">
+            <div className="px-3 py-1.5 rounded-lg bg-zinc-50 border border-zinc-200/80 text-[11px] font-semibold text-zinc-800 truncate">
               {itemName}
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 px-6 py-4 bg-zinc-50/70 border-t border-zinc-100">
+        <div className="flex items-center justify-end gap-2 px-5 py-3 bg-zinc-50/70 border-t border-zinc-100">
           <button
             type="button"
             onClick={onCancel}

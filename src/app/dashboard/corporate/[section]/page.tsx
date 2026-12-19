@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Save, Loader2, CheckCircle2, Plus, Trash2 } from "lucide-react";
+import { Save, Loader2, CheckCircle2, Plus, Trash2, Pencil, X, Eye } from "lucide-react";
 import DashboardShell, { CORPORATE_SECTIONS } from "@/components/dashboard/DashboardShell";
 import DeleteConfirmModal from "@/components/dashboard/DeleteConfirmModal";
 
@@ -22,6 +22,21 @@ export default function DashboardCorporateSectionPage() {
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
   const [deleteIdx, setDeleteIdx] = useState<number | null>(null);
+  const [corpInquiries, setCorpInquiries] = useState<
+    {
+      _id: string;
+      contactName?: string;
+      companyName?: string;
+      email?: string;
+      phone?: string;
+      umbrellaModel?: string;
+      quantity?: string;
+      createdAt?: string;
+    }[]
+  >([]);
+  const [deleteInquiryId, setDeleteInquiryId] = useState<string | null>(null);
+  const [viewInquiry, setViewInquiry] = useState<Record<string, unknown> | null>(null);
+  const [showInquirySettingsModal, setShowInquirySettingsModal] = useState(false);
 
   useEffect(() => {
     async function init() {
@@ -34,12 +49,14 @@ export default function DashboardCorporateSectionPage() {
         const authData = await authRes.json();
         setUserEmail(authData.user?.email || "admin@jyotiumbrella.com");
 
-        const [hRes, cRes] = await Promise.all([
+        const [hRes, cRes, ciRes] = await Promise.all([
           fetch("/api/home-content"),
           fetch("/api/corporate-content", { cache: "no-store" }),
+          fetch("/api/corporate-inquiries", { cache: "no-store" }),
         ]);
         if (hRes.ok) setHomeContent(await hRes.json());
         if (cRes.ok) setCorpContent(await cRes.json());
+        if (ciRes.ok) setCorpInquiries(await ciRes.json());
       } finally {
         setLoading(false);
       }
@@ -97,6 +114,7 @@ export default function DashboardCorporateSectionPage() {
 
   return (
     <DashboardShell userEmail={userEmail} content={homeContent}>
+      {sectionKey !== "inquiryForm" && (
       <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-sm p-6 space-y-5 max-w-4xl">
         <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
           <div>
@@ -167,6 +185,68 @@ export default function DashboardCorporateSectionPage() {
               onChange={(e) => updateField("description", e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 text-sm resize-y"
             />
+          </div>
+        )}
+
+        {sectionKey === "inquiryForm" && (
+          <div className="space-y-4 pt-2 border-t border-zinc-100">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                  Phone Label
+                </label>
+                <input
+                  type="text"
+                  value={String(sec.phoneLabel || "")}
+                  onChange={(e) => updateField("phoneLabel", e.target.value)}
+                  className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                  Phone Number
+                </label>
+                <input
+                  type="text"
+                  value={String(sec.phoneValue || "")}
+                  onChange={(e) => updateField("phoneValue", e.target.value)}
+                  className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                  Email Label
+                </label>
+                <input
+                  type="text"
+                  value={String(sec.emailLabel || "")}
+                  onChange={(e) => updateField("emailLabel", e.target.value)}
+                  className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                  Email Address
+                </label>
+                <input
+                  type="text"
+                  value={String(sec.emailValue || "")}
+                  onChange={(e) => updateField("emailValue", e.target.value)}
+                  className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                Guarantee Note
+              </label>
+              <textarea
+                rows={2}
+                value={String(sec.guaranteeText || "")}
+                onChange={(e) => updateField("guaranteeText", e.target.value)}
+                className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs resize-y"
+              />
+            </div>
           </div>
         )}
 
@@ -440,6 +520,275 @@ export default function DashboardCorporateSectionPage() {
           </button>
         </div>
       </div>
+      )}
+
+      {sectionKey === "inquiryForm" && (
+        <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-sm p-6 max-w-5xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4 mb-4">
+            <div>
+              <h3 className="text-base font-bold text-zinc-900">
+                Corporate Inquiry Requests ({corpInquiries.length})
+              </h3>
+              <p className="text-xs text-zinc-500">
+                Submissions from the Corporate Solutions custom quote form.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowInquirySettingsModal(true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-[#ed2690] text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              Manage Contact Info
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-zinc-200 text-[10px] uppercase tracking-wider text-zinc-500">
+                  <th className="py-2.5 px-3">Contact</th>
+                  <th className="py-2.5 px-3">Company</th>
+                  <th className="py-2.5 px-3">Model / Qty</th>
+                  <th className="py-2.5 px-3">Date</th>
+                  <th className="py-2.5 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {corpInquiries.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="py-6 text-center text-zinc-400">
+                      No corporate inquiries yet.
+                    </td>
+                  </tr>
+                ) : (
+                  corpInquiries.map((inq) => (
+                    <tr key={inq._id} className="border-b border-zinc-100 hover:bg-zinc-50/70">
+                      <td className="py-2.5 px-3">
+                        <div className="font-semibold text-zinc-900">{inq.contactName || "-"}</div>
+                        <div className="text-[11px] text-zinc-500">{inq.email} • {inq.phone}</div>
+                      </td>
+                      <td className="py-2.5 px-3 text-zinc-700">{inq.companyName || "-"}</td>
+                      <td className="py-2.5 px-3 text-zinc-700">
+                        <div>{inq.umbrellaModel || "-"}</div>
+                        <div className="text-[11px] text-zinc-500">{inq.quantity || "-"}</div>
+                      </td>
+                      <td className="py-2.5 px-3 text-zinc-500">
+                        {inq.createdAt ? new Date(inq.createdAt).toLocaleDateString() : "-"}
+                      </td>
+                      <td className="py-2.5 px-3 text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setViewInquiry(inq as Record<string, unknown>)}
+                            title="View full inquiry details"
+                            className="w-7 h-7 rounded-lg bg-pink-50 text-[#ed2690] hover:bg-[#ed2690] hover:text-white inline-flex items-center justify-center cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeleteInquiryId(inq._id)}
+                            title="Delete inquiry"
+                            className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {viewInquiry && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4">
+          <div
+            data-lenis-prevent
+            className="w-full max-w-3xl max-h-[85vh] flex flex-col rounded-2xl bg-white border border-zinc-200 shadow-2xl overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-5 py-3 border-b border-zinc-100 shrink-0 bg-gradient-to-r from-pink-50/70 to-white">
+              <div>
+                <h3 className="text-sm font-bold text-zinc-900">Corporate Inquiry Details</h3>
+                <p className="text-[11px] text-zinc-500">
+                  {String(viewInquiry.companyName || viewInquiry.contactName || "")}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewInquiry(null)}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+              {[
+                ["Full Name", viewInquiry.contactName || viewInquiry.fullName],
+                ["Company", viewInquiry.companyName],
+                ["Email", viewInquiry.email],
+                ["Phone / WhatsApp", viewInquiry.phone],
+                ["Size / Model", viewInquiry.umbrellaModel],
+                ["Quantity", viewInquiry.quantity],
+                ["Fabric", viewInquiry.fabric || viewInquiry.pantoneColor],
+                ["Frame", viewInquiry.frame],
+                ["Personalisation", viewInquiry.personalisation],
+                ["Logo on Handle", viewInquiry.logoOnHandle],
+                ["Type of Handle", viewInquiry.handlePreference],
+                ["Logo Size on Fabric", viewInquiry.logoSize || viewInquiry.logoPanels],
+                ["Colors in Logo Printing", viewInquiry.logoColors],
+                ["Artwork Assistance", viewInquiry.needArtworkAssistance ? "Yes" : "No"],
+              ].map(([label, val]) => (
+                <div key={String(label)} className="px-2.5 py-2 rounded-lg bg-zinc-50/80 border border-zinc-200/70">
+                  <div className="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">
+                    {String(label)}
+                  </div>
+                  <div className="font-semibold text-zinc-800 break-words leading-snug">
+                    {val ? String(val) : "—"}
+                  </div>
+                </div>
+              ))}
+              <div className="sm:col-span-3 px-2.5 py-2 rounded-lg bg-zinc-50/80 border border-zinc-200/70">
+                <div className="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">
+                  Other Requirements
+                </div>
+                <div className="text-zinc-800 whitespace-pre-wrap leading-snug">
+                  {viewInquiry.specialRequirements ? String(viewInquiry.specialRequirements) : "—"}
+                </div>
+              </div>
+            </div>
+            <div className="px-5 py-3 bg-zinc-50/70 border-t border-zinc-100 flex justify-end shrink-0">
+              <button
+                type="button"
+                onClick={() => setViewInquiry(null)}
+                className="px-4 py-1.5 rounded-xl text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-100 cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showInquirySettingsModal && sectionKey === "inquiryForm" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4">
+          <div
+            data-lenis-prevent
+            className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-white text-zinc-900 border border-zinc-200 shadow-2xl overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-100 shrink-0">
+              <div>
+                <h3 className="text-sm font-bold text-zinc-900">Manage Contact Info</h3>
+                <p className="text-[11px] text-zinc-500">Update the Corporate Solutions inquiry section text & touchpoints.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowInquirySettingsModal(false)}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3 overflow-y-auto flex-1">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={sec.enabled !== false}
+                  onChange={(e) => updateField("enabled", e.target.checked)}
+                  className="rounded border-zinc-300 text-[#ed2690] focus:ring-[#ed2690]"
+                />
+                Visible on Website
+              </label>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Badge / Eyebrow</label>
+                  <input type="text" value={String(sec.badge || "")} onChange={(e) => updateField("badge", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Title</label>
+                  <input type="text" value={String(sec.title || "")} onChange={(e) => updateField("title", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Subtitle</label>
+                <textarea rows={2} value={String(sec.subtitle || "")} onChange={(e) => updateField("subtitle", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs resize-y" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Phone Label</label>
+                  <input type="text" value={String(sec.phoneLabel || "")} onChange={(e) => updateField("phoneLabel", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Phone Number</label>
+                  <input type="text" value={String(sec.phoneValue || "")} onChange={(e) => updateField("phoneValue", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Email Label</label>
+                  <input type="text" value={String(sec.emailLabel || "")} onChange={(e) => updateField("emailLabel", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Email Address</label>
+                  <input type="text" value={String(sec.emailValue || "")} onChange={(e) => updateField("emailValue", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Guarantee Note</label>
+                <textarea rows={2} value={String(sec.guaranteeText || "")} onChange={(e) => updateField("guaranteeText", e.target.value)} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs resize-y" />
+              </div>
+            </div>
+
+            <div className="px-5 py-3 bg-zinc-50/70 border-t border-zinc-100 flex items-center justify-end gap-2.5 shrink-0">
+              {savedMsg && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+                  <CheckCircle2 className="w-4 h-4" />
+                  {savedMsg}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowInquirySettingsModal(false)}
+                className="px-4 py-1.5 rounded-xl text-xs font-semibold text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-100 cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={saving}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#ed2690] hover:bg-[#d41e7f] text-white text-xs font-bold shadow-sm cursor-pointer disabled:opacity-60"
+              >
+                {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteInquiryId)}
+        title="Delete Corporate Inquiry"
+        description="Are you sure you want to delete this corporate inquiry? This action cannot be undone."
+        onConfirm={async () => {
+          if (!deleteInquiryId) return;
+          const res = await fetch(`/api/corporate-inquiries?id=${encodeURIComponent(deleteInquiryId)}`, {
+            method: "DELETE",
+          });
+          if (res.ok) {
+            setCorpInquiries((prev) => prev.filter((x) => x._id !== deleteInquiryId));
+          }
+          setDeleteInquiryId(null);
+        }}
+        onCancel={() => setDeleteInquiryId(null)}
+      />
 
       <DeleteConfirmModal
         open={deleteIdx !== null}

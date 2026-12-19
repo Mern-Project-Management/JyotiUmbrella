@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Trash2, MessageSquare } from "lucide-react";
+import { Loader2, Trash2 } from "lucide-react";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 import DeleteConfirmModal from "@/components/dashboard/DeleteConfirmModal";
+import AdvancedDataTable from "@/components/dashboard/AdvancedDataTable";
+import { useToast } from "@/components/dashboard/ToastProvider";
 
 interface InquiryItem {
   _id: string;
@@ -18,10 +20,13 @@ interface InquiryItem {
 
 export default function DashboardInquiriesPage() {
   const router = useRouter();
+  const toast = useToast();
   const [loading, setLoading] = useState(true);
   const [userEmail, setUserEmail] = useState("");
   const [content, setContent] = useState<Record<string, { enabled?: boolean }>>({});
   const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
+  const [deleteTarget, setDeleteTarget] = useState<InquiryItem | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     async function init() {
@@ -40,17 +45,12 @@ export default function DashboardInquiriesPage() {
         ]);
         if (contentRes.ok) setContent(await contentRes.json());
         if (inqRes.ok) setInquiries(await inqRes.json());
-      } catch {
-        router.replace("/login");
       } finally {
         setLoading(false);
       }
     }
     init();
   }, [router]);
-
-  const [deleteTarget, setDeleteTarget] = useState<InquiryItem | null>(null);
-  const [deleting, setDeleting] = useState(false);
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -61,7 +61,10 @@ export default function DashboardInquiriesPage() {
       });
       if (res.ok) {
         setInquiries((prev) => prev.filter((item) => item._id !== deleteTarget._id));
+        toast.success("Inquiry deleted successfully.");
         setDeleteTarget(null);
+      } else {
+        toast.error("Failed to delete inquiry.");
       }
     } finally {
       setDeleting(false);
@@ -70,7 +73,7 @@ export default function DashboardInquiriesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f2f8] flex items-center justify-center">
+      <div className="min-h-screen bg-[#f5f2f8] dark:bg-zinc-950 flex items-center justify-center">
         <Loader2 className="w-7 h-7 animate-spin text-[#ed2690]" />
       </div>
     );
@@ -78,67 +81,78 @@ export default function DashboardInquiriesPage() {
 
   return (
     <DashboardShell userEmail={userEmail} content={content}>
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-black text-zinc-900 tracking-tight flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-[#ed2690]" />
-            Inquiries ({inquiries.length})
-          </h1>
-          <p className="text-[11px] text-zinc-500 mt-0.5">
-            Customer and wholesale inquiries submitted from the website.
-          </p>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="bg-zinc-100/80 border-b border-zinc-200 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                <th className="py-3 px-4">#</th>
-                <th className="py-3 px-4">Name</th>
-                <th className="py-3 px-4">Email</th>
-                <th className="py-3 px-4">Phone</th>
-                <th className="py-3 px-4">Message</th>
-                <th className="py-3 px-4">Source</th>
-                <th className="py-3 px-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-zinc-100">
-              {inquiries.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="py-10 text-center text-zinc-400">
-                    No inquiries found yet.
-                  </td>
-                </tr>
-              ) : (
-                inquiries.map((item, idx) => (
-                  <tr key={item._id} className="hover:bg-zinc-50/70">
-                    <td className="py-3 px-4 font-mono text-zinc-400">{idx + 1}</td>
-                    <td className="py-3 px-4 font-semibold text-zinc-900">{item.name}</td>
-                    <td className="py-3 px-4 text-zinc-600">{item.email}</td>
-                    <td className="py-3 px-4 text-zinc-600">{item.phone || "-"}</td>
-                    <td className="py-3 px-4 text-zinc-600 max-w-[240px] truncate" title={item.message}>
-                      {item.message}
-                    </td>
-                    <td className="py-3 px-4 text-zinc-500">{item.source}</td>
-                    <td className="py-3 px-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => setDeleteTarget(item)}
-                        title="Delete inquiry"
-                        className="w-7 h-7 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <AdvancedDataTable
+        title={`General Inquiries (${inquiries.length})`}
+        subtitle="Website contact and product inquiry submissions."
+        data={inquiries}
+        exportFilename="jyoti-inquiries"
+        searchPlaceholder="Search name, email, phone..."
+        searchFilter={(row, q) =>
+          [row.name, row.email, row.phone, row.message, row.source]
+            .filter(Boolean)
+            .some((v) => v.toLowerCase().includes(q))
+        }
+        columns={[
+          {
+            key: "name",
+            header: "Contact",
+            exportValue: (r) => `${r.name} (${r.email} / ${r.phone})`,
+            render: (r) => (
+              <div>
+                <div className="font-semibold text-zinc-900 dark:text-zinc-100">{r.name}</div>
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {r.email} • {r.phone}
+                </div>
+              </div>
+            ),
+          },
+          {
+            key: "message",
+            header: "Message",
+            exportValue: (r) => r.message,
+            render: (r) => (
+              <div className="max-w-[260px] truncate text-zinc-600 dark:text-zinc-300" title={r.message}>
+                {r.message}
+              </div>
+            ),
+          },
+          {
+            key: "source",
+            header: "Source",
+            exportValue: (r) => r.source,
+            render: (r) => (
+              <span className="px-2 py-0.5 rounded-full bg-pink-50 dark:bg-pink-950/40 text-[#ed2690] text-[10px] font-semibold">
+                {r.source || "Website"}
+              </span>
+            ),
+          },
+          {
+            key: "date",
+            header: "Date",
+            exportValue: (r) => (r.createdAt ? new Date(r.createdAt).toLocaleDateString() : ""),
+            render: (r) => (
+              <span className="text-zinc-500 dark:text-zinc-400">
+                {r.createdAt ? new Date(r.createdAt).toLocaleDateString() : "—"}
+              </span>
+            ),
+          },
+          {
+            key: "action",
+            header: "Action",
+            align: "right",
+            render: (r) => (
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(r)}
+                title="Delete inquiry"
+                className="w-7 h-7 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-500 hover:bg-red-500 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
+            ),
+          },
+        ]}
+      />
 
       <DeleteConfirmModal
         open={Boolean(deleteTarget)}

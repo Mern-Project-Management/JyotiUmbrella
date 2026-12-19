@@ -56,7 +56,7 @@ export default function CorporateSolutionsPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName || !formData.companyName || !formData.email || !formData.phone) {
       setFormError("Please fill in your name, company, email, and phone number.");
@@ -65,11 +65,24 @@ export default function CorporateSolutionsPage() {
     setFormError("");
     setFormSubmitting(true);
 
-    setTimeout(() => {
-      setFormSubmitting(false);
+    try {
+      const res = await fetch("/api/corporate-inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          contactName: formData.fullName,
+          brandingType: `${formData.pantoneColor} • ${formData.logoPanels}`,
+        }),
+      });
+      if (!res.ok) throw new Error("Failed to submit");
       setFormSubmitted(true);
       setTimeout(() => setFormSubmitted(false), 8000);
-    }, 1000);
+    } catch {
+      setFormError("Failed to submit inquiry. Please try again.");
+    } finally {
+      setFormSubmitting(false);
+    }
   };
 
   return (
@@ -119,6 +132,16 @@ export default function CorporateSolutionsPage() {
         {/* ── 3. Custom Umbrella Inquiry Form ─────────────────────────── */}
         {corpData.inquiryForm?.enabled !== false && (
           <CustomInquiryFormSection
+            content={corpData.inquiryForm as {
+              badge?: string;
+              title?: string;
+              subtitle?: string;
+              phoneLabel?: string;
+              phoneValue?: string;
+              emailLabel?: string;
+              emailValue?: string;
+              guaranteeText?: string;
+            }}
             formData={formData}
             setFormData={setFormData}
             formSubmitting={formSubmitting}
