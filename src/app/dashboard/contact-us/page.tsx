@@ -45,6 +45,13 @@ export default function AdminContactUsPage() {
     emailPrimary: "",
     emailSecondary: "",
     emailNote: "",
+    addressLabel: "",
+    addressTitle: "",
+    addressLines: "",
+    trustBadges: "",
+    formBadge: "",
+    formTitle: "",
+    formDescription: "",
   });
 
   const loadData = useCallback(async () => {
@@ -245,6 +252,19 @@ export default function AdminContactUsPage() {
                 <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Secondary Phone</label><input type="text" value={pageInfo.phoneSecondary} onChange={(e) => setPageInfo({ ...pageInfo, phoneSecondary: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
                 <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Primary Email</label><input type="text" value={pageInfo.emailPrimary} onChange={(e) => setPageInfo({ ...pageInfo, emailPrimary: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
                 <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Secondary Email</label><input type="text" value={pageInfo.emailSecondary} onChange={(e) => setPageInfo({ ...pageInfo, emailSecondary: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Phone Hours</label><input type="text" value={pageInfo.phoneHours} onChange={(e) => setPageInfo({ ...pageInfo, phoneHours: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Email Note</label><input type="text" value={pageInfo.emailNote} onChange={(e) => setPageInfo({ ...pageInfo, emailNote: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Section Badge</label><input type="text" value={pageInfo.sectionBadge} onChange={(e) => setPageInfo({ ...pageInfo, sectionBadge: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Section Title</label><input type="text" value={pageInfo.sectionTitle} onChange={(e) => setPageInfo({ ...pageInfo, sectionTitle: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Section Highlight</label><input type="text" value={pageInfo.sectionHighlight} onChange={(e) => setPageInfo({ ...pageInfo, sectionHighlight: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Address Label</label><input type="text" value={pageInfo.addressLabel} onChange={(e) => setPageInfo({ ...pageInfo, addressLabel: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div className="sm:col-span-2"><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Section Description</label><textarea rows={2} value={pageInfo.sectionDescription} onChange={(e) => setPageInfo({ ...pageInfo, sectionDescription: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Address Title</label><input type="text" value={pageInfo.addressTitle} onChange={(e) => setPageInfo({ ...pageInfo, addressTitle: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Trust Badges (comma-separated)</label><input type="text" value={pageInfo.trustBadges} onChange={(e) => setPageInfo({ ...pageInfo, trustBadges: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div className="sm:col-span-2"><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Address Lines</label><input type="text" value={pageInfo.addressLines} onChange={(e) => setPageInfo({ ...pageInfo, addressLines: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Form Badge</label><input type="text" value={pageInfo.formBadge} onChange={(e) => setPageInfo({ ...pageInfo, formBadge: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Form Title</label><input type="text" value={pageInfo.formTitle} onChange={(e) => setPageInfo({ ...pageInfo, formTitle: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
+                <div className="sm:col-span-2"><label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Form Description</label><input type="text" value={pageInfo.formDescription} onChange={(e) => setPageInfo({ ...pageInfo, formDescription: e.target.value })} className="w-full px-3 py-1.5 rounded-xl border border-zinc-200" /></div>
               </div>
             </div>
             <div className="px-5 py-3 bg-zinc-50 border-t border-zinc-100 flex justify-end gap-2">

@@ -23,11 +23,14 @@ const DEFAULT_CONTACT_PAGE = {
   emailPrimary: "info@jyotiumbrella.com",
   emailSecondary: "sales@jyotiumbrella.com",
   emailNote: "Expect a response within 2–4 business hours",
-  addressTitle: "Head Office & Factory",
-  addressLines: "Jyoti Umbrella Industries, Mumbai, Maharashtra, India",
+  addressLabel: "HEADQUARTERS & WORKS",
+  addressTitle: "Jyoti Umbrella Manufacturing Unit",
+  addressLines: "Industrial Area, Phase-II, Mumbai, Maharashtra - 400001, India",
   mapDirectionsUrl: "https://maps.google.com/?q=Mumbai,Maharashtra,India",
-  formTitle: "Send Us a Message",
-  formDescription: "Fill out the form below and our team will get back to you promptly.",
+  trustBadges: "Direct Factory, Pan-India Delivery, OEM Support",
+  formBadge: "SEND US A MESSAGE",
+  formTitle: "How Can We Help You?",
+  formDescription: "Fill out the form below and our dedicated umbrella consultant will get back to you shortly.",
   subjects: ["General Inquiry", "Bulk / Wholesale Order", "Corporate Gifting", "Custom Branding", "Retail Support"],
 };
 
