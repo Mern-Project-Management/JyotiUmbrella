@@ -28,6 +28,33 @@ export default function ContactUsPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [pageInfo, setPageInfo] = useState({
+    bannerTitle: "Contact Us",
+    bannerSubtitle: "Get in Touch",
+    bannerDescription:
+      "Have questions about our umbrellas, custom manufacturing, or corporate gifting? We're here to help you weather every forecast.",
+    bannerImage: "/banner3.png",
+    sectionBadge: "CONNECT WITH US",
+    sectionTitle: "Let’s Start a",
+    sectionHighlight: "Conversation.",
+    sectionDescription:
+      "Whether you need bulk distribution, bespoke canopy branding, or quick retail assistance, our dedicated team is at your service.",
+    phonePrimary: "+91 98200 00000",
+    phoneSecondary: "+91 (22) 2345 6789",
+    phoneHours: "Mon to Sat, 9:30 AM – 6:30 PM IST",
+    emailPrimary: "info@jyotiumbrella.com",
+    emailSecondary: "sales@jyotiumbrella.com",
+    emailNote: "Expect a response within 2–4 business hours",
+  });
+
+  useEffect(() => {
+    fetch("/api/contact-page", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j?.success && j.data) setPageInfo((prev) => ({ ...prev, ...j.data }));
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.hash === "#contact-form") {
@@ -39,22 +66,32 @@ export default function ContactUsPage() {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "General Inquiry",
-        message: "",
+    try {
+      const res = await fetch("/api/contact-inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          sourcePath: typeof window !== "undefined" ? window.location.pathname : "/contact-us",
+        }),
       });
-      setTimeout(() => setIsSubmitted(false), 6000);
-    }, 700);
+      if (res.ok) {
+        setIsSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "General Inquiry",
+          message: "",
+        });
+        setTimeout(() => setIsSubmitted(false), 6000);
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -64,12 +101,12 @@ export default function ContactUsPage() {
       <main className="min-h-screen bg-[#f8fafc] relative overflow-hidden">
         {/* Banner with clean breadcrumbs */}
         <PageBanner
-          title="Contact Us"
-          subtitle="Get in Touch"
-          description="Have questions about our umbrellas, custom manufacturing, or corporate gifting? We're here to help you weather every forecast."
+          title={pageInfo.bannerTitle}
+          subtitle={pageInfo.bannerSubtitle}
+          description={pageInfo.bannerDescription}
           breadcrumbItems={[{ label: "Contact Us" }]}
           icon={<Mail className="w-8 h-8 text-[#ed2690]" />}
-          backgroundImage="/banner3.png"
+          backgroundImage={pageInfo.bannerImage || "/banner3.png"}
         />
 
         {/* Ambient atmospheric glow orbs - soft 15% touch */}
@@ -87,13 +124,13 @@ export default function ContactUsPage() {
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#ed2690] mb-3">
                   <span className="text-sm">❖</span>
-                  <span>CONNECT WITH US</span>
+                  <span>{pageInfo.sectionBadge}</span>
                 </div>
                 <h2 className="text-[#0f172a] text-2xl sm:text-3xl font-medium tracking-tight mb-4">
-                  Let’s Start a <span className="font-bold text-[#ed2690]">Conversation.</span>
+                  {pageInfo.sectionTitle} <span className="font-bold text-[#ed2690]">{pageInfo.sectionHighlight}</span>
                 </h2>
                 <p className="text-zinc-600 text-[13px] sm:text-[16px] leading-relaxed">
-                  Whether you need bulk distribution, bespoke canopy branding, or quick retail assistance, our dedicated team is at your service.
+                  {pageInfo.sectionDescription}
                 </p>
               </div>
 
@@ -101,7 +138,7 @@ export default function ContactUsPage() {
               <div className="space-y-4 pt-2">
                 {/* Phone Card */}
                 <a
-                  href="tel:+919820000000"
+                  href={`tel:${pageInfo.phonePrimary.replace(/\s+/g, "")}`}
                   className="group block bg-white rounded-2xl sm:rounded-3xl p-6 border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300"
                 >
                   <div className="flex items-start gap-4">
@@ -113,13 +150,13 @@ export default function ContactUsPage() {
                         Phone &amp; WhatsApp
                       </div>
                       <div className="text-sm sm:text-[16px] font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors">
-                        +91 98200 00000
+                        {pageInfo.phonePrimary}
                       </div>
                       <div className="text-[13px] text-zinc-600 font-medium">
-                        +91 (22) 2345 6789
+                        {pageInfo.phoneSecondary}
                       </div>
                       <p className="text-[11px] text-zinc-400 mt-1">
-                        Mon to Sat, 9:30 AM – 6:30 PM IST
+                        {pageInfo.phoneHours}
                       </p>
                     </div>
                   </div>
@@ -127,7 +164,7 @@ export default function ContactUsPage() {
 
                 {/* Email Card */}
                 <a
-                  href="mailto:info@jyotiumbrella.com"
+                  href={`mailto:${pageInfo.emailPrimary}`}
                   className="group block bg-white rounded-2xl sm:rounded-3xl p-6 border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-[#ed2690]/40 transition-all duration-300"
                 >
                   <div className="flex items-start gap-4">
@@ -139,13 +176,13 @@ export default function ContactUsPage() {
                         Email Inquiries
                       </div>
                       <div className="text-sm sm:text-[16px] font-bold text-zinc-900 group-hover:text-[#ed2690] transition-colors truncate">
-                        info@jyotiumbrella.com
+                        {pageInfo.emailPrimary}
                       </div>
                       <div className="text-[13px] text-zinc-600 font-medium truncate">
-                        sales@jyotiumbrella.com
+                        {pageInfo.emailSecondary}
                       </div>
                       <p className="text-[11px] text-zinc-400 mt-1">
-                        Expect a response within 2–4 business hours
+                        {pageInfo.emailNote}
                       </p>
                     </div>
                   </div>

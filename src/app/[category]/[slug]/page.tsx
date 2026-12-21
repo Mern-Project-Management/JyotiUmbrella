@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import FooterNew from "@/components/FooterNew";
 import PageBanner from "@/components/PageBanner";
 import InquireButton from "@/components/ui/InquireButton";
+import ProductInquiryModalButton from "@/components/ui/ProductInquiryModalButton";
 import {
   CheckCircle2,
   ArrowRight,
@@ -19,6 +21,29 @@ import ProductTabs from "@/components/ui/ProductTabs";
 import ProductColorPicker from "@/components/ui/ProductColorPicker";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string; slug: string }>;
+}): Promise<Metadata> {
+  const { category: categorySlug, slug: productSlug } = await params;
+  const result = await getProductBySlugs(categorySlug, productSlug);
+  if (!result) return {};
+  const { product } = result;
+  const seo = product.seo || {};
+  return {
+    title: seo.metaTitle || `${product.name} | Jyoti Umbrella`,
+    description: seo.metaDescription || product.shortDescription || product.tagline || undefined,
+    keywords: Array.isArray(seo.keywords) && seo.keywords.length > 0 ? seo.keywords : undefined,
+    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    openGraph: {
+      title: seo.metaTitle || product.name,
+      description: seo.metaDescription || product.shortDescription || undefined,
+      images: seo.ogImage ? [seo.ogImage] : product.primaryImage ? [product.primaryImage] : undefined,
+    },
+  };
+}
 
 export default async function DynamicProductDetailPage({
   params,
@@ -69,6 +94,12 @@ export default async function DynamicProductDetailPage({
 
   return (
     <>
+      {product.seo?.schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: product.seo.schema }}
+        />
+      )}
       <Navbar />
 
       <main className="min-h-screen bg-white text-zinc-900 relative">
@@ -105,16 +136,16 @@ export default async function DynamicProductDetailPage({
         </div>
         {/* Page Banner */}
         <PageBanner
-          title={product.name}
+          title={product.bannerTitle || product.name}
           subtitle={`${category.name} • ${product.modelCode}`}
-          description={product.shortDescription || product.description || ""}
+          description={product.bannerDescription || product.shortDescription || ""}
           breadcrumbItems={[
-            { label: "Products", href: "/products" },
+            // { label: "Products", href: "/products" },
             { label: category.name, href: `/${category.slug}` },
             { label: product.name },
           ]}
           icon={<Package className="w-8 h-8 text-[#ed2690]" />}
-          backgroundImage="/banner2.png"
+          backgroundImage={product.bannerImage || "/banner2.png"}
         />
 
         {/* ── Product Showcase ── */}
@@ -167,23 +198,23 @@ export default async function DynamicProductDetailPage({
                     )}
 
                     {/* Detailed Description */}
-                    {(product.description || product.shortDescription) && (
+                    {(product.shortDescription) && (
                       <p className="text-[13.5px] sm:text-sm text-zinc-600 leading-[1.75] mb-5 pb-5 border-b border-zinc-100">
-                        {product.description || product.shortDescription}
+                        {product.shortDescription}
                       </p>
                     )}
 
                     {/* ── Color Swatches + Quick Stats ── */}
-                    <ProductColorPicker
+                    {/* <ProductColorPicker
                       colors={(product.colors ?? []).map((c) => ({
                         name: c.name,
                         hex: c.hex ?? undefined,
                       }))}
                       quickStats={[]}
-                    />
+                    /> */}
 
                     {/* Quick Spec Grid */}
-                    {specRows.length > 0 && (
+                    {/* {specRows.length > 0 && (
                       <dl className="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-zinc-50 border border-zinc-200/80 mt-3 mb-2 text-xs">
                         {specRows.slice(0, 8).map(({ label, value }) => (
                           <div key={label}>
@@ -194,18 +225,17 @@ export default async function DynamicProductDetailPage({
                           </div>
                         ))}
                       </dl>
-                    )}
+                    )} */}
                   </div>
 
                   {/* CTAs */}
-                  <div className="pt-3 border-t border-zinc-100">
+                  <div className="">
                     <div className="flex flex-col sm:flex-row gap-3">
-                      <InquireButton
-                        href={`/contact-us?subject=Commercial Quote for ${encodeURIComponent(product.name)} (${product.modelCode})`}
-                        text="Request Commercial Quote / Samples"
-                        icon="Send"
-                        size="md"
-                        variant="pink"
+                      <ProductInquiryModalButton
+                        productName={product.name}
+                        productSlug={product.slug}
+                        modelCode={product.modelCode}
+                        categoryName={category.name}
                         className="flex-1 justify-between"
                       />
                       <InquireButton
@@ -239,9 +269,10 @@ export default async function DynamicProductDetailPage({
                 <h3 className="text-lg sm:text-xl font-bold text-zinc-900 mt-1 mb-3">
                   Detailed Description — {product.name}
                 </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed whitespace-pre-line">
-                  {product.description || product.shortDescription}
-                </p>
+                <div
+                  className="text-sm text-zinc-600 leading-relaxed prose prose-sm max-w-none"
+                  dangerouslySetInnerHTML={{ __html: product.description ?? "" }}
+                />
               </div>
             )}
 
@@ -321,6 +352,30 @@ export default async function DynamicProductDetailPage({
 
             {/* ── Bottom CTA Banner ── */}
             <div className="p-5 sm:p-8 rounded-[24px] bg-[#1a204c] text-white text-center shadow-xl relative overflow-hidden">
+              {/* Decorative Umbrella SVGs */}
+              <div className="pointer-events-none select-none absolute inset-0 overflow-hidden opacity-[0.08]" aria-hidden="true">
+                <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="umbrella-bg-pattern-cta" width="240" height="240" patternUnits="userSpaceOnUse">
+                      <g transform="translate(20, 20)" fill="none" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M40 12C20 12 8 26 8 42c5-3 10-3 16 0 5-3 11-3 16 0 5-3 11-3 16 0 6-3 11-3 16 0 0-16-12-30-32-30z" />
+                        <path d="M40 12c-8 8-12 18-16 30M40 12c8 8 12 18 16 30M40 8v4M40 42v26a6 6 0 0 1-12 0" />
+                      </g>
+                      <g transform="translate(135, 25) rotate(20 35 35)" fill="none" stroke="#ed2690" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M35 10C18 10 6 22 6 38h58C64 22 52 10 35 10z" />
+                        <path d="M35 10c-6 8-10 18-12 28M35 10c6 8 10 18 12 28M35 6v4M35 38v24a5 5 0 0 1-10 0" />
+                      </g>
+                      {/* Closed / Folded Umbrella */}
+                      <g transform="translate(85, 130) rotate(-18 20 35)" fill="none" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 6L12 46h16L20 6z" />
+                        <path d="M20 46v18a4 4 0 0 1-8 0" />
+                        <path d="M14 28h12" />
+                      </g>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#umbrella-bg-pattern-cta)" />
+                </svg>
+              </div>
               <div className="relative z-10 max-w-2xl mx-auto">
                 <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1.5">
                   Ready to Order Samples or Place a Bulk Request?

@@ -11,12 +11,21 @@ export async function POST() {
   try {
     const db = await getDb();
 
-    // Seed products (replace existing with exact website data)
-    await db.collection("products").deleteMany({});
+    // Seed products — upsert by slug so manually-edited fields are preserved.
+    // Only sets fields that don't already exist (uses $setOnInsert for most,
+    // but always patches seo so existing docs without it get it filled in).
     if (ALL_PRODUCTS.length > 0) {
-      await db.collection("products").insertMany(
-        ALL_PRODUCTS.map((p) => ({ ...p, seededAt: new Date() }))
-      );
+      const bulkOps = ALL_PRODUCTS.map((p) => ({
+        updateOne: {
+          filter: { slug: p.slug },
+          update: {
+            $setOnInsert: { ...p, seededAt: new Date() },
+            $set: { seo: p.seo },           // always patch seo onto existing docs
+          },
+          upsert: true,
+        },
+      }));
+      await db.collection("products").bulkWrite(bulkOps, { ordered: false });
     }
 
     // Seed home_content

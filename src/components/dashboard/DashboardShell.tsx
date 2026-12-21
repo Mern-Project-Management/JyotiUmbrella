@@ -25,6 +25,7 @@ import {
   ChevronRight,
   Layers,
   Package,
+  Award,
 } from "lucide-react";
 import { useDashboardTheme } from "./ThemeProvider";
 
@@ -174,6 +175,8 @@ export default function DashboardShell({
                 { key: "inq", label: "Inquiries", href: "/dashboard/inquiries", icon: <Inbox className="w-4 h-4" />, active: pathname === "/dashboard/inquiries" },
                 { key: "cats", label: "Categories", href: "/dashboard/catalogue/categories", icon: <Layers className="w-4 h-4" />, active: pathname === "/dashboard/catalogue/categories" },
                 { key: "prods", label: "Products", href: "/dashboard/catalogue/products", icon: <Package className="w-4 h-4" />, active: pathname === "/dashboard/catalogue/products" },
+                { key: "prod-inq", label: "Product Inquiries", href: "/dashboard/catalogue/inquiries", icon: <Inbox className="w-4 h-4" />, active: pathname === "/dashboard/catalogue/inquiries" },
+                { key: "contact-us", label: "Contact Us", href: "/dashboard/contact-us", icon: <Inbox className="w-4 h-4" />, active: pathname === "/dashboard/contact-us" },
                 { key: "blogs", label: "Blogs & SEO", href: "/dashboard/home/blogs", icon: <FileText className="w-4 h-4" />, active: pathname === "/dashboard/home/blogs" },
               ].map((item) => (
                 <Link
@@ -270,6 +273,28 @@ export default function DashboardShell({
               >
                 <Package className="w-4 h-4" />
                 Products
+              </Link>
+              <Link
+                href="/dashboard/catalogue/inquiries"
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  pathname === "/dashboard/catalogue/inquiries"
+                    ? "bg-[#ed2690] text-white shadow-sm shadow-[#ed2690]/25"
+                    : "text-zinc-600 hover:bg-pink-50/70 hover:text-[#ed2690]"
+                }`}
+              >
+                <Inbox className="w-4 h-4" />
+                Product Inquiries
+              </Link>
+              <Link
+                href="/dashboard/contact-us"
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  pathname === "/dashboard/contact-us"
+                    ? "bg-[#ed2690] text-white shadow-sm shadow-[#ed2690]/25"
+                    : "text-zinc-600 hover:bg-pink-50/70 hover:text-[#ed2690]"
+                }`}
+              >
+                <Inbox className="w-4 h-4" />
+                Contact Us
               </Link>
             </div>
 

@@ -66,6 +66,13 @@ export interface ProductItem {
     question: string;
     answer: string;
   }[];
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string[];
+    canonicalUrl: string;
+    ogImage: string;
+  };
 }
 
 export const BRANDS_LIST = ["ESERIES", "ARYA BY VEVEY", "KIDRELLA"] as const;
@@ -185,6 +192,24 @@ function createSpreadsheetProduct(row: RawSheetRow): ProductItem {
         answer: `Assortments: ${row.assortments}. Handles: ${row.handles}.`,
       },
     ],
+    seo: {
+      metaTitle: `${row.name} | ${row.brand} ${row.categoryName} Umbrella | Jyoti Umbrella`,
+      metaDescription: `Buy ${row.name} by ${row.brand} — ${row.description}. ${row.spec} construction, ${row.fabric} fabric, ${row.usp}, size ${row.size}. Wholesale & bulk B2B orders available.`,
+      keywords: [
+        row.name.toLowerCase(),
+        row.brand.toLowerCase(),
+        row.categoryName.toLowerCase() + " umbrella",
+        row.spec.toLowerCase(),
+        row.usp.toLowerCase(),
+        "wholesale umbrella india",
+        "bulk umbrella supplier",
+        "jyoti umbrella",
+        "windproof umbrella",
+        "b2b umbrella",
+      ],
+      canonicalUrl: `https://jyotiumbrella.com/${categorySlug}/${slug}`,
+      ogImage: images[0]?.src || `/images/products/categories/${categorySlug}/duo.jpg`,
+    },
   };
 }
 

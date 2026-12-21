@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +9,28 @@ import { getCategoryBySlug, listProducts } from "@/services/catalogue.service";
 import { Layers, ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category: categorySlug } = await params;
+  const category = await getCategoryBySlug(categorySlug, true);
+  if (!category) return {};
+  const seo = category.seo || {};
+  return {
+    title: seo.metaTitle || `${category.name} | Jyoti Umbrella`,
+    description: seo.metaDescription || category.shortDescription || category.description || undefined,
+    keywords: Array.isArray(seo.keywords) && seo.keywords.length > 0 ? seo.keywords : undefined,
+    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    openGraph: {
+      title: seo.metaTitle || category.name,
+      description: seo.metaDescription || category.shortDescription || undefined,
+      images: seo.ogImage ? [seo.ogImage] : category.heroImage ? [category.heroImage] : undefined,
+    },
+  };
+}
 
 export default async function DynamicCategoryPage({
   params,
@@ -26,6 +49,12 @@ export default async function DynamicCategoryPage({
 
   return (
     <>
+      {category.seo?.schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: category.seo.schema }}
+        />
+      )}
       <Navbar />
       <main className="min-h-screen bg-[#f8fafc] text-zinc-900">
         <PageBanner
@@ -160,10 +189,10 @@ export default async function DynamicCategoryPage({
             <div className="mt-12 rounded-3xl bg-white/90 border border-zinc-200/80 p-6 sm:p-10 shadow-xs">
               <div className="text-center mb-8">
                 <span className="inline-block px-3.5 py-1 rounded-full bg-zinc-950 text-white text-[10px] font-mono font-bold uppercase tracking-widest mb-3">
-                  {category.name} FAQs
+                  {category.faqTagline || `${category.name} FAQs`}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
-                  Frequently Asked Questions
+                  {category.faqTitle || "Frequently Asked Questions"}
                 </h2>
               </div>
               <div className="max-w-3xl mx-auto space-y-3">

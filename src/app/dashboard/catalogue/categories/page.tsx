@@ -24,6 +24,8 @@ interface CategoryRow {
   technicalOverview?: string;
   technicalDescription?: string;
   technicalHighlights?: string[];
+  faqTagline?: string;
+  faqTitle?: string;
   faqs?: { question: string; answer: string }[];
   seo?: {
     metaTitle?: string;
@@ -31,6 +33,7 @@ interface CategoryRow {
     keywords?: string[];
     canonicalUrl?: string;
     ogImage?: string;
+    schema?: string;
   };
 }
 
@@ -336,6 +339,28 @@ export default function AdminCategoriesPage() {
                     + Add FAQ
                   </button>
                 </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-1">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">FAQ Tagline</label>
+                    <input
+                      type="text"
+                      value={editing.faqTagline || ""}
+                      placeholder={`${editing.name || "Category"} FAQs`}
+                      onChange={(e) => setEditing({ ...editing, faqTagline: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">FAQ Title</label>
+                    <input
+                      type="text"
+                      value={editing.faqTitle || ""}
+                      placeholder="Frequently Asked Questions"
+                      onChange={(e) => setEditing({ ...editing, faqTitle: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                    />
+                  </div>
+                </div>
                 {(editing.faqs || []).map((faq, idx) => (
                   <div key={idx} className="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
                     <div className="flex gap-2">
@@ -432,6 +457,16 @@ export default function AdminCategoriesPage() {
                     value={editing.seo?.metaDescription || ""}
                     onChange={(e) => setEditing({ ...editing, seo: { ...(editing.seo || {}), metaDescription: e.target.value } })}
                     className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Schema Markup (JSON-LD)</label>
+                  <textarea
+                    rows={3}
+                    value={editing.seo?.schema || ""}
+                    onChange={(e) => setEditing({ ...editing, seo: { ...(editing.seo || {}), schema: e.target.value } })}
+                    placeholder='{"@context":"https://schema.org","@type":"CollectionPage","name":"..."}'
+                    className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs font-mono"
                   />
                 </div>
               </div>

@@ -146,7 +146,7 @@ export async function getProductBySlugs(categorySlug: string, productSlug: strin
 
   const product = await db.collection<ProductDoc>("products").findOne({
     slug: productSlug,
-    categoryId: category._id,
+    $or: [{ categoryId: category._id }, { categorySlug }],
     isActive: { $ne: false },
   });
   if (!product) return null;

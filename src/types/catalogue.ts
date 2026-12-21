@@ -11,6 +11,7 @@ export interface SeoMeta {
   keywords?: string[];
   canonicalUrl?: string;
   ogImage?: string;
+  schema?: string;
 }
 
 export interface CategoryDoc {
@@ -33,6 +34,8 @@ export interface CategoryDoc {
   technicalOverview?: string;
   technicalDescription?: string;
   technicalHighlights?: string[];
+  faqTagline?: string;
+  faqTitle?: string;
   faqs?: FaqItem[];
   seo?: SeoMeta;
   createdAt?: Date;
@@ -81,6 +84,11 @@ export interface ProductDoc {
   description?: string;
   thumbnail?: string;
   primaryImage?: string;
+  bannerImage?: string;
+  bannerTitle?: string;
+  bannerDescription?: string;
+  bannerImageTitle?: string;
+  bannerImageAlt?: string;
   gallery?: ProductGalleryItem[];
   colors?: ProductColorItem[];
   specifications?: ProductSpecifications;

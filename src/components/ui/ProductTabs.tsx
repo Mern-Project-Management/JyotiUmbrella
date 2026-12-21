@@ -61,7 +61,10 @@ export default function ProductTabs({
               Engineering Highlights of {productName}
             </h3>
             {description && (
-              <p className="text-xs text-zinc-600 leading-relaxed font-normal">{description}</p>
+              <div
+                className="text-xs text-zinc-600 leading-relaxed font-normal prose prose-sm max-w-none"
+                dangerouslySetInnerHTML={{ __html: description }}
+              />
             )}
           </div>
 
