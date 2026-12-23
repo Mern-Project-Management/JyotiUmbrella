@@ -221,10 +221,10 @@ export default function AboutHistorySection({
                   <div className="w-full flex flex-col justify-end items-start pb-4 sm:pb-6 flex-1">
                     {/* Giant Clean Watermark Year */}
                     <div
-                      className={`text-[86px] sm:text-[112px] lg:text-[136px] font-bold tracking-tight leading-none transition-all duration-500 select-none pointer-events-none ${
+                      className={`text-[86px] sm:text-[112px] lg:text-[136px] font-bold tracking-tight leading-none transition-all duration-500 select-none pointer-events-none bg-gradient-to-r from-[#ed2690] to-zinc-900 bg-clip-text text-transparent ${
                         isActive
-                          ? "text-[#ed2690]/35 scale-105"
-                          : "text-zinc-400/20 group-hover:text-[#ed2690]/25"
+                          ? "opacity-90 scale-105"
+                          : "opacity-30 group-hover:opacity-60"
                       }`}
                       style={{
                         fontFamily: "var(--font-inter), sans-serif",
@@ -248,7 +248,7 @@ export default function AboutHistorySection({
                         isActive ? "text-zinc-950" : "text-zinc-800 group-hover:text-zinc-950"
                       }`}
                     >
-                      {item.title}
+                      {(item.title || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
                     </h3>
 
                     {/* 1-Line Description */}

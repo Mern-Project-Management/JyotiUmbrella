@@ -22,7 +22,9 @@ export default function PageBanner({
   className,
   backgroundImage = "/banner1.png",
 }: PageBannerProps) {
-  const trimmed = title.trim();
+  const toTitleCase = (s?: string) =>
+    (s || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+  const trimmed = toTitleCase(title.trim());
   const lastSpace = trimmed.lastIndexOf(" ");
   const hasMarginOverride = className?.includes("mb-");
 
@@ -75,11 +77,6 @@ export default function PageBanner({
                 </>
               )}
             </h1>
-
-            {/* Description */}
-            <p className="text-sm sm:text-base md:text-sm text-black leading-relaxed drop-shadow-lg max-w-sm sm:max-w-md">
-              {description}
-            </p>
 
             {/* Decorative line */}
             <div className="mt-5 sm:mt-8 w-16 sm:w-20 h-1 bg-gradient-to-r from-[#ed2690] to-transparent" />

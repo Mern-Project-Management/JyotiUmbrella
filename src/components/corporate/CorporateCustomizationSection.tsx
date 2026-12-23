@@ -344,7 +344,7 @@ export default function CorporateCustomizationSection({
               ) : (
                 <button
                   onClick={onStartCustomSolution}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#ed2690] text-white font-bold text-xs tracking-wider uppercase hover:bg-[#d81b7f] shadow-lg shadow-[#ed2690]/25 transition-all hover:scale-105 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#ed2690] to-zinc-900 text-white font-bold text-xs tracking-wider uppercase hover:from-[#d81b7f] hover:to-black shadow-lg shadow-[#ed2690]/25 transition-all hover:scale-105 cursor-pointer"
                 >
                   <span>Start Your Custom Solution</span>
                   <ArrowRight className="w-4 h-4" />

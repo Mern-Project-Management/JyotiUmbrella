@@ -101,10 +101,25 @@ export default function WhoWeAreSection({ content }: WhoWeAreSectionProps = {}) 
             </div>
 
             <h2 className="text-4xl sm:text-5xl xl:text-[54px] font-light tracking-tight text-zinc-950 leading-tight mb-8">
-              <AnimatedTextTitle text="Who We" textColor="#18181b" />{" "}
-              <strong className="font-black text-black">
-                <AnimatedTextTitle text="Are." textColor="#09090b" delay={0.3} />
-              </strong>
+              {(() => {
+                const rawTitle = (content?.title || "Who We Are.").trim();
+                const lastSpace = rawTitle.lastIndexOf(" ");
+                const firstPart = lastSpace > 0 ? rawTitle.slice(0, lastSpace) : rawTitle;
+                const lastPart = lastSpace > 0 ? rawTitle.slice(lastSpace + 1) : "";
+                return (
+                  <>
+                    <AnimatedTextTitle text={firstPart} textColor="#18181b" />
+                    {lastPart && (
+                      <>
+                        {" "}
+                        <strong className="font-black text-black">
+                          <AnimatedTextTitle text={lastPart} textColor="#09090b" delay={0.3} />
+                        </strong>
+                      </>
+                    )}
+                  </>
+                );
+              })()}
             </h2>
 
             <div

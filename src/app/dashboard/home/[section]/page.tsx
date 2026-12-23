@@ -55,6 +55,8 @@ interface BrandEntry {
   tagline: string;
   description: string;
   category: string;
+  bullets?: string[];
+  showcaseImage?: string;
 }
 
 interface TestimonialEntry {
@@ -1264,6 +1266,54 @@ export default function DashboardHomeSectionPage() {
                     </div>
 
                     <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label className="block text-[10px] font-bold uppercase text-zinc-500">
+                          Bullet Points
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = Array.isArray((b as { bullets?: string[] }).bullets)
+                              ? [...((b as { bullets?: string[] }).bullets || []), ""]
+                              : [""];
+                            updateBrand(idx, "bullets", next as unknown as string);
+                          }}
+                          className="text-[11px] font-bold text-[#ed2690] hover:underline cursor-pointer"
+                        >
+                          + Add Bullet
+                        </button>
+                      </div>
+                      <div className="space-y-1.5">
+                        {((b as { bullets?: string[] }).bullets || []).map((bullet: string, bIdx: number) => (
+                          <div key={bIdx} className="flex gap-2 items-center">
+                            <input
+                              type="text"
+                              value={bullet}
+                              onChange={(e) => {
+                                const next = [...((b as { bullets?: string[] }).bullets || [])];
+                                next[bIdx] = e.target.value;
+                                updateBrand(idx, "bullets", next as unknown as string);
+                              }}
+                              placeholder="Enter bullet point..."
+                              className="flex-1 px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-[13px]"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = [...((b as { bullets?: string[] }).bullets || [])];
+                                next.splice(bIdx, 1);
+                                updateBrand(idx, "bullets", next as unknown as string);
+                              }}
+                              className="px-2 text-red-500 hover:text-red-700 cursor-pointer text-xs font-bold"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
                       <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
                         Brand Logo Image
                       </label>
@@ -1279,6 +1329,35 @@ export default function DashboardHomeSectionPage() {
                             src={b.logo}
                             alt={b.name}
                             className="w-28 h-16 object-contain"
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">
+                        Brand Page Showcase Image (Optional)
+                      </label>
+                      <input
+                        type="file"
+                        accept=".png,.jpg,.jpeg,.webp,.svg"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          const res = await fetch("/api/upload", { method: "POST", body: fd });
+                          const json = await res.json();
+                          if (json?.url) updateBrand(idx, "showcaseImage", json.url);
+                        }}
+                        className="text-xs text-zinc-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-pink-50 file:text-[#ed2690] cursor-pointer"
+                      />
+                      {b.showcaseImage && (
+                        <div className="mt-2 p-2 rounded-xl bg-zinc-50 border border-zinc-200 inline-block">
+                          <img
+                            src={b.showcaseImage}
+                            alt={`${b.name} showcase`}
+                            className="w-32 h-20 object-contain"
                           />
                         </div>
                       )}

@@ -25,35 +25,7 @@ export default function ProductTabs({
 
   return (
     <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-sm p-5 sm:p-8 mb-8">
-      {/* Tab nav */}
-      <div className="flex items-center gap-1.5 border-b border-zinc-200 pb-3 overflow-x-auto scrollbar-none mb-6">
-        <button
-          type="button"
-          onClick={() => setActiveTab("features")}
-          className={`px-3 py-1.5 rounded-md text-[10px] sm:text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer uppercase tracking-wider ${
-            activeTab === "features"
-              ? "bg-zinc-900 text-white shadow-xs"
-              : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-          }`}
-        >
-          Features &amp; Highlights
-        </button>
-        {specRows.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setActiveTab("specs")}
-            className={`px-3 py-1.5 rounded-md text-[10px] sm:text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer uppercase tracking-wider ${
-              activeTab === "specs"
-                ? "bg-zinc-900 text-white shadow-xs"
-                : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-            }`}
-          >
-            Engineering Specifications
-          </button>
-        )}
-      </div>
-
-      {/* Features tab */}
+      {/* Features */}
       {activeTab === "features" && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="max-w-3xl mb-5">

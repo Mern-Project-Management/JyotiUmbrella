@@ -19,7 +19,7 @@ export default function FaqAccordion({ productName, faqs }: FaqAccordionProps) {
   return (
     <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-sm p-5 sm:p-8 mb-8">
       <div className="text-center mb-6">
-        <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-white bg-zinc-900 mb-2 uppercase tracking-wider">
+        <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-white bg-gradient-to-r from-[#ed2690] to-zinc-900 mb-2 uppercase tracking-wider">
           {productName} FAQs
         </span>
         <h3 className="text-lg sm:text-xl font-bold text-zinc-900">

@@ -99,12 +99,12 @@ export default function InquireButton({
 
   // Theme variant styling
   const variantClasses = {
-    pink: "bg-[#ed2690] hover:bg-[#db187e] text-white shadow-md shadow-[#ed2690]/25 hover:shadow-lg hover:shadow-[#ed2690]/40 border border-[#ed2690]",
+    pink: "bg-gradient-to-r from-[#ed2690] to-zinc-900 hover:from-[#db187e] hover:to-black text-white shadow-md shadow-[#ed2690]/25 hover:shadow-lg hover:shadow-[#ed2690]/40 border border-[#ed2690]/60",
     gradient:
       "bg-gradient-to-r from-[#ed2690] via-[#e11d48] to-[#db187e] text-white shadow-md shadow-[#ed2690]/30 hover:shadow-lg hover:shadow-[#ed2690]/50 border border-[#ed2690]/40",
     dark: "bg-zinc-950 hover:bg-[#ed2690] text-white shadow-md shadow-black/20 hover:shadow-lg hover:shadow-[#ed2690]/30 border border-zinc-800 hover:border-[#ed2690]",
     white:
-      "bg-white hover:bg-zinc-100 text-zinc-900 shadow-md shadow-black/10 border border-zinc-200 hover:border-zinc-300",
+      "bg-gradient-to-r from-zinc-950 via-zinc-800 to-zinc-400 hover:from-black hover:to-zinc-500 text-white shadow-md shadow-black/20 border border-zinc-700 hover:border-zinc-500",
     outline:
       "bg-transparent hover:bg-white/10 text-white border border-white/20 hover:border-white/40",
   }[variant];

@@ -9,12 +9,16 @@ import { Play, RotateCcw, Sparkles } from "lucide-react";
 interface GlbUmbrellaViewerProps {
   className?: string;
   initialColor?: string;
+  modelUrl?: string;
+  hideControls?: boolean;
   onColorChange?: (colorHex: string) => void;
 }
 
 export default function GlbUmbrellaViewer({
   className = "",
   initialColor = "#1a1a1a",
+  modelUrl,
+  hideControls = false,
 }: GlbUmbrellaViewerProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
@@ -173,7 +177,7 @@ export default function GlbUmbrellaViewer({
     // 8. Load GLB Model
     const loader = new GLTFLoader();
     loader.load(
-      "/models/aether-umbrella.glb",
+      modelUrl || "/models/aether-umbrella.glb",
       (gltf) => {
         if (isDisposed) return;
         const model = gltf.scene;
@@ -322,6 +326,7 @@ export default function GlbUmbrellaViewer({
 
       {/* Interactive Controls Overlay */}
       <div className="absolute bottom-4 inset-x-4 sm:inset-x-6 z-10">
+        {!hideControls && (
         <div className="bg-white/95 backdrop-blur-xl border border-zinc-200/80 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col gap-4">
           {/* Top Row: Quick Open / Close & Rotation toggles */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -426,6 +431,7 @@ export default function GlbUmbrellaViewer({
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

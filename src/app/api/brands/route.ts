@@ -10,30 +10,102 @@ export const dynamic = "force-dynamic";
 const DEFAULT_BRANDS = [
   {
     title: "ESERIES",
+    name: "E·Series",
     slug: "eseries",
-    image: "",
-    imageTitle: "ESERIES Umbrellas",
-    altText: "ESERIES Umbrella Brand",
+    logo: "/images/brands/eseries.png",
+    image: "/images/brands/eseries.png",
+    imageTitle: "E·Series Umbrellas",
+    altText: "E·Series Umbrella Brand",
+    tagline: "Everyday versatility",
+    shortDescription:
+      "Contemporary umbrella designs for everyday protection, practicality and modern lifestyles.",
+    fullDescription:
+      "Engineered for modern daily commutes and unpredictable weather, E·Series brings together reliable auto-open mechanisms, durable frames, and clean contemporary silhouettes.",
+    heroImage: "/images/brands/eseries.png",
+    showcaseImage: "/images/brands/eseries.png",
+    mobileImage: "/images/brands/eseries.png",
+    optionalModelUrl: "/models/aether-umbrella.glb",
+    backgroundTheme: "dark",
+    accentColor: "#e4e4e7",
+    highlights: [
+      "Contemporary everyday protection",
+      "Practical auto-open mechanisms",
+      "Balanced ergonomics for modern lifestyles",
+    ],
+    displayOrder: 1,
     isActive: true,
-    seo: { metaTitle: "ESERIES Umbrellas | Jyoti Umbrella", metaDescription: "Explore ESERIES gents and ladies umbrellas." },
-  },
-  {
-    title: "ARYA BY VEVEY",
-    slug: "arya-by-vevey",
-    image: "",
-    imageTitle: "ARYA BY VEVEY Umbrellas",
-    altText: "ARYA BY VEVEY Umbrella Brand",
-    isActive: true,
-    seo: { metaTitle: "ARYA BY VEVEY | Jyoti Umbrella", metaDescription: "Explore ARYA BY VEVEY Hercules umbrellas." },
+    seoTitle: "E·Series Umbrellas | Jyoti Umbrella",
+    seoDescription: "Explore E·Series gents and ladies umbrellas.",
+    seo: {
+      metaTitle: "E·Series Umbrellas | Jyoti Umbrella",
+      metaDescription: "Explore E·Series gents and ladies umbrellas.",
+    },
   },
   {
     title: "KIDRELLA",
+    name: "Kidrella",
     slug: "kidrella",
-    image: "",
-    imageTitle: "KIDRELLA Kids Umbrellas",
-    altText: "KIDRELLA Kids Umbrella Brand",
+    logo: "/images/brands/kidrella.png",
+    image: "/images/brands/kidrella.png",
+    imageTitle: "Kidrella Kids Umbrellas",
+    altText: "Kidrella Kids Umbrella Brand",
+    tagline: "Playful expression",
+    shortDescription:
+      "A playful umbrella identity celebrating colorful designs and cheerful rainy-day experiences.",
+    fullDescription:
+      "Designed to bring joy to every rainy day, Kidrella pairs vibrant, cheerful canopies with thoughtful proportions crafted for younger users.",
+    heroImage: "/images/brands/kidrella.png",
+    showcaseImage: "/images/brands/kidrella.png",
+    mobileImage: "/images/brands/kidrella.png",
+    optionalModelUrl: "",
+    backgroundTheme: "light",
+    accentColor: "#ed2690",
+    highlights: [
+      "Vibrant, cheerful canopy designs",
+      "Playful rainy-day expression",
+      "Thoughtful everyday usability",
+    ],
+    displayOrder: 2,
     isActive: true,
-    seo: { metaTitle: "KIDRELLA | Jyoti Umbrella", metaDescription: "Kids umbrella collection by Jyoti Umbrella." },
+    seoTitle: "Kidrella | Jyoti Umbrella",
+    seoDescription: "Kids umbrella collection by Jyoti Umbrella.",
+    seo: {
+      metaTitle: "Kidrella | Jyoti Umbrella",
+      metaDescription: "Kids umbrella collection by Jyoti Umbrella.",
+    },
+  },
+  {
+    title: "ARYA BY VEVEY",
+    name: "Vevey",
+    slug: "arya-by-vevey",
+    logo: "/images/brands/vevey.png",
+    image: "/images/brands/vevey.png",
+    imageTitle: "Vevey Umbrellas",
+    altText: "Vevey Umbrella Brand",
+    tagline: "Refined styling",
+    shortDescription:
+      "A refined umbrella collection emphasizing contemporary styling, elegant details and distinctive design.",
+    fullDescription:
+      "Vevey represents understated luxury and architectural poise—featuring rich canopy textures, metallic accents, and poised silhouettes for discerning tastes.",
+    heroImage: "/images/brands/vevey.png",
+    showcaseImage: "/images/brands/vevey.png",
+    mobileImage: "/images/brands/vevey.png",
+    optionalModelUrl: "/models/aether-umbrella.glb",
+    backgroundTheme: "charcoal",
+    accentColor: "#d4d4d8",
+    highlights: [
+      "Contemporary luxury styling",
+      "Refined handle and frame details",
+      "Distinctive, poised silhouettes",
+    ],
+    displayOrder: 3,
+    isActive: true,
+    seoTitle: "Vevey | Jyoti Umbrella",
+    seoDescription: "Explore Vevey and Arya by Vevey umbrellas.",
+    seo: {
+      metaTitle: "Vevey | Jyoti Umbrella",
+      metaDescription: "Explore Vevey and Arya by Vevey umbrellas.",
+    },
   },
 ];
 
@@ -41,7 +113,7 @@ export async function GET() {
   try {
     const db = await getDb();
     const col = db.collection("brands");
-    let items = await col.find({}).sort({ title: 1, _id: 1 }).toArray();
+    let items = await col.find({}).sort({ displayOrder: 1, title: 1, _id: 1 }).toArray();
     if (items.length === 0) {
       const now = new Date();
       await col.bulkWrite(
@@ -53,7 +125,7 @@ export async function GET() {
           },
         }))
       );
-      items = await col.find({}).sort({ title: 1, _id: 1 }).toArray();
+      items = await col.find({}).sort({ displayOrder: 1, title: 1, _id: 1 }).toArray();
     }
 
     // Remove any duplicate brand documents (e.g. from concurrent initial seeds)

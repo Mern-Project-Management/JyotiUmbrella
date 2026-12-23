@@ -83,8 +83,48 @@ interface ProductCategoriesSectionProps {
 export default function ProductCategoriesSection({
   content,
 }: ProductCategoriesSectionProps = {}) {
+  const [dbCategories, setDbCategories] = useState<ProductCategory[] | null>(null);
+
+  useEffect(() => {
+    fetch("/api/categories?limit=50", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const rows = json?.data;
+        if (Array.isArray(rows) && rows.length > 0) {
+          setDbCategories(
+            rows.map((c: { name: string; slug: string; tagline?: string; shortDescription?: string; type?: string; productCount?: number; heroImage?: string; cardImage?: string; technicalHighlights?: string[] }, idx: number) => ({
+              id: String(idx + 1).padStart(2, "0"),
+              name: c.name,
+              slug: c.slug,
+              headline: c.tagline || c.name,
+              description: c.shortDescription || `Explore ${c.name} umbrella collection.`,
+              productCount: c.productCount || 0,
+              tag: c.type || c.name,
+              link: `/${c.slug}`,
+              images: {
+                duo: c.cardImage || c.heroImage || "",
+                open: c.heroImage || c.cardImage || "",
+                closed: c.cardImage || c.heroImage || "",
+              },
+              gallery: [],
+              specs: c.technicalHighlights?.slice(0, 3) || [],
+              theme: {
+                color: idx % 2 === 0 ? "#18181b" : "#ed2690",
+                scale: 0.85,
+                metalness: 0.25,
+                roughness: 0.38,
+              },
+            }))
+          );
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const categoriesList: ProductCategory[] =
-    content?.categories && content.categories.length > 0
+    dbCategories && dbCategories.length > 0
+      ? dbCategories
+      : content?.categories && content.categories.length > 0
       ? content.categories.map((c, idx) => ({
           id: c.id || String(idx + 1).padStart(2, "0"),
           name: c.name,

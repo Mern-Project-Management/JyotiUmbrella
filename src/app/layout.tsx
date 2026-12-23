@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { CatalogueModalProvider } from "@/context/CatalogueModalContext";
 import CatalogueRequestModal from "@/components/modals/CatalogueRequestModal";
 
-const inter = Inter({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -26,9 +33,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} antialiased`}
+      className={`${jakarta.variable} ${bricolage.variable} antialiased`}
     >
-      <body className={`${inter.className} font-sans min-h-screen flex flex-col bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white`}>
+      <body className={`${jakarta.className} font-sans min-h-screen flex flex-col bg-[#f8fafc] text-zinc-900 selection:bg-[#ed2690] selection:text-white`}>
         <CatalogueModalProvider>
           <SmoothScroll>{children}</SmoothScroll>
           <CatalogueRequestModal />

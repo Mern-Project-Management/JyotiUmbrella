@@ -24,7 +24,9 @@ export interface CategoryDoc {
   description?: string;
   heroImage?: string;
   cardImage?: string;
+  imageTitle?: string;
   imageAlt?: string;
+  glbUrl?: string;
   sortOrder: number;
   isActive: boolean;
   isFeatured: boolean;

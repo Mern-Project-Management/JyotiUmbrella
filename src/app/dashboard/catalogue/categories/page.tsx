@@ -10,6 +10,7 @@ import DashboardShell from "@/components/dashboard/DashboardShell";
 import AdvancedDataTable from "@/components/dashboard/AdvancedDataTable";
 import DeleteConfirmModal from "@/components/dashboard/DeleteConfirmModal";
 import { useToast } from "@/components/dashboard/ToastProvider";
+import GlbUmbrellaViewer from "@/components/canvas/GlbUmbrellaViewer";
 
 interface CategoryRow {
   _id: string;
@@ -21,6 +22,9 @@ interface CategoryRow {
   showInNavbar: boolean;
   productCount?: number;
   shortDescription?: string;
+  imageTitle?: string;
+  imageAlt?: string;
+  glbUrl?: string;
   technicalOverview?: string;
   technicalDescription?: string;
   technicalHighlights?: string[];
@@ -400,6 +404,68 @@ export default function AdminCategoriesPage() {
                     />
                   </div>
                 ))}
+              </div>
+
+              <div className="pt-3 border-t border-zinc-100 space-y-3">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#ed2690]">Media &amp; 3D Model (.glb)</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Image Title</label>
+                    <input
+                      type="text"
+                      value={editing.imageTitle || ""}
+                      onChange={(e) => setEditing({ ...editing, imageTitle: e.target.value })}
+                      placeholder="e.g. Gents Umbrella Collection"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">Image Alt Text</label>
+                    <input
+                      type="text"
+                      value={editing.imageAlt || ""}
+                      onChange={(e) => setEditing({ ...editing, imageAlt: e.target.value })}
+                      placeholder="e.g. Gents automatic and folding umbrellas"
+                      className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs"
+                    />
+                  </div>
+                  <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                    <div className="h-80 w-full rounded-xl border border-zinc-200 bg-zinc-50 overflow-hidden">
+                      <GlbUmbrellaViewer
+                        key={editing.glbUrl || "default"}
+                        modelUrl={editing.glbUrl || "/models/aether-umbrella.glb"}
+                        hideControls
+                        className="w-full h-full"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase text-zinc-500 mb-1">3D Model (.glb / .gltf)</label>
+                      <div className="space-y-2">
+                        <input
+                          type="file"
+                          accept=".glb,.gltf"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            const fd = new FormData();
+                            fd.append("file", file);
+                            const res = await fetch("/api/upload", { method: "POST", body: fd });
+                            const json = await res.json();
+                            if (json?.url) setEditing({ ...editing, glbUrl: json.url });
+                          }}
+                          className="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#ed2690]/10 file:text-[#ed2690] hover:file:bg-[#ed2690]/20 cursor-pointer"
+                        />
+                        <input
+                          type="text"
+                          value={editing.glbUrl || ""}
+                          onChange={(e) => setEditing({ ...editing, glbUrl: e.target.value })}
+                          placeholder="/models/umbrella.glb"
+                          className="w-full px-3 py-1.5 rounded-xl border border-zinc-200 text-xs font-mono"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div className="pt-3 border-t border-zinc-100 space-y-3">

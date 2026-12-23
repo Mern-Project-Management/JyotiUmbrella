@@ -63,6 +63,9 @@ export default async function DynamicProductDetailPage({
   });
   const relatedProducts = related.filter((r) => r.slug !== product.slug).slice(0, 3);
 
+  const toTitleCase = (s?: string) =>
+    (s || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
   const allImages: { src: string; label: string }[] = [];
   if (product.primaryImage) allImages.push({ src: product.primaryImage, label: "Front View" });
   if (product.thumbnail && product.thumbnail !== product.primaryImage)
@@ -134,6 +137,7 @@ export default async function DynamicProductDetailPage({
             <rect width="100%" height="100%" fill="url(#umbrella-bg-pattern)" />
           </svg>
         </div>
+          
         {/* Page Banner */}
         <PageBanner
           title={product.bannerTitle || product.name}
@@ -171,36 +175,31 @@ export default async function DynamicProductDetailPage({
                     {/* Brand / Category / Model pills */}
                     <div className="grid grid-cols-2 gap-2 mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-pink-50 text-[#ed2690] border border-pink-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
-                          {product.brand}
+                        <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-pink-50 text-[#ed2690] border border-pink-200 text-[10px] sm:text-[11px] font-bold tracking-wider">
+                          {toTitleCase(product.brand)}
                         </span>
-                        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-600">
-                          {category.name}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-end">
-                        <span className="text-[10px] sm:text-[11px] font-mono font-bold text-zinc-400">
-                          {product.modelCode}
+                        <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-zinc-600">
+                          {toTitleCase(category.name)}
                         </span>
                       </div>
                     </div>
 
                     {/* Title */}
                     <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-zinc-950 tracking-tight mb-2 leading-[1.15]">
-                      {product.name}
+                      {toTitleCase(product.name)}
                     </h1>
 
                     {/* Tagline */}
                     {product.tagline && (
                       <p className="text-xs sm:text-sm text-[#ed2690] font-semibold leading-relaxed mb-2">
-                        {product.tagline}
+                        {toTitleCase(product.tagline)}
                       </p>
                     )}
 
                     {/* Detailed Description */}
                     {(product.shortDescription) && (
                       <p className="text-[13.5px] sm:text-sm text-zinc-600 leading-[1.75] mb-5 pb-5 border-b border-zinc-100">
-                        {product.shortDescription}
+                        {toTitleCase(product.shortDescription)}
                       </p>
                     )}
 
@@ -214,18 +213,18 @@ export default async function DynamicProductDetailPage({
                     /> */}
 
                     {/* Quick Spec Grid */}
-                    {/* {specRows.length > 0 && (
-                      <dl className="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-zinc-50 border border-zinc-200/80 mt-3 mb-2 text-xs">
-                        {specRows.slice(0, 8).map(({ label, value }) => (
+                    {specRows.length > 0 && (
+                      <dl className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80 mb-5 text-xs">
+                        {specRows.slice(0, 6).map(({ label, value }) => (
                           <div key={label}>
                             <dt className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">
                               {label}
                             </dt>
-                            <dd className="text-zinc-900 font-semibold mt-0.5">{value}</dd>
+                            <dd className="text-zinc-900 font-semibold mt-0.5">{toTitleCase(value)}</dd>
                           </div>
                         ))}
                       </dl>
-                    )} */}
+                    )}
                   </div>
 
                   {/* CTAs */}
@@ -263,11 +262,11 @@ export default async function DynamicProductDetailPage({
             {/* ── Detailed Description ── */}
             {(product.description || product.shortDescription) && (
               <div className="mb-8 rounded-2xl bg-white border border-zinc-200/80 p-6 sm:p-8 shadow-2xs">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ed2690]">
+                <span className="text-[10px] font-mono font-bold tracking-widest text-[#ed2690]">
                   Product Overview
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-zinc-900 mt-1 mb-3">
-                  Detailed Description — {product.name}
+                  Detailed Description — {toTitleCase(product.name)}
                 </h3>
                 <div
                   className="text-sm text-zinc-600 leading-relaxed prose prose-sm max-w-none"
@@ -287,7 +286,7 @@ export default async function DynamicProductDetailPage({
                 <div className="flex items-center justify-between mb-5">
                   <div>
                     <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#ed2690]">
-                      More in {category.name}
+                      More in {toTitleCase(category.name)}
                     </span>
                     <h3 className="text-lg sm:text-xl font-bold text-zinc-900">
                       Explore Other Models
@@ -307,8 +306,9 @@ export default async function DynamicProductDetailPage({
                     const relImg =
                       rel.primaryImage || rel.thumbnail || rel.gallery?.[0]?.url || "/banner2.png";
                     return (
-                      <div
+                      <Link
                         key={String(rel._id)}
+                        href={`/${category.slug}/${rel.slug}`}
                         className="bg-white rounded-2xl border border-zinc-200/80 shadow-sm hover:shadow-xl transition-all duration-300 p-4 flex flex-col justify-between group"
                       >
                         <div>
@@ -320,30 +320,26 @@ export default async function DynamicProductDetailPage({
                               sizes="300px"
                               className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
                             />
-                            <span className="absolute top-2 left-2 bg-zinc-900/90 text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded">
-                              {rel.modelCode}
-                            </span>
                           </div>
                           <h4 className="font-bold text-zinc-900 text-xs mb-1 group-hover:text-[#ed2690] transition-colors line-clamp-1">
-                            {rel.name}
+                            {toTitleCase(rel.name)}
                           </h4>
                           <p className="text-zinc-500 text-[11px] line-clamp-2 mb-3">
-                            {rel.tagline || rel.shortDescription || ""}
+                            {toTitleCase(rel.tagline || rel.shortDescription || "")}
                           </p>
                         </div>
                         <div className="pt-2 border-t border-zinc-100 flex items-center justify-between">
                           <span className="font-semibold text-zinc-500 text-[11px]">
                             B2B Wholesale
                           </span>
-                          <Link
-                            href={`/${category.slug}/${rel.slug}`}
-                            className="text-[10px] font-bold text-[#ed2690] hover:text-[#cf2680] flex items-center gap-1"
+                          <span
+                            aria-hidden="true"
+                            className="w-7 h-7 rounded-full bg-gradient-to-r from-[#ed2690] to-zinc-900 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform"
                           >
-                            <span>Details</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </span>
                         </div>
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>

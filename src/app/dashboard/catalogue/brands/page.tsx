@@ -11,10 +11,17 @@ import { useToast } from "@/components/dashboard/ToastProvider";
 interface BrandRow {
   _id?: string;
   title: string;
+  name?: string;
   slug: string;
   image?: string;
+  logo?: string;
   imageTitle?: string;
   altText?: string;
+  tagline?: string;
+  shortDescription?: string;
+  fullDescription?: string;
+  backgroundTheme?: "dark" | "light" | "charcoal";
+  displayOrder?: number;
   isActive?: boolean;
   seo?: {
     metaTitle?: string;
@@ -37,6 +44,47 @@ export default function AdminBrandsPage() {
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BrandRow | null>(null);
+  const [pageModalOpen, setPageModalOpen] = useState(false);
+  const [pageSettings, setPageSettings] = useState<{
+    heroEyebrow: string;
+    heroHeading: string;
+    heroDescription: string;
+    comparisonHeading: string;
+    faqHeading: string;
+    faqs: { question: string; answer: string }[];
+    seoTitle: string;
+    seoDescription: string;
+  } | null>(null);
+  const [savingPage, setSavingPage] = useState(false);
+
+  const openPageSettings = async () => {
+    const res = await fetch("/api/brands-page", { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      setPageSettings(json.data);
+      setPageModalOpen(true);
+    }
+  };
+
+  const savePageSettings = async () => {
+    if (!pageSettings) return;
+    setSavingPage(true);
+    try {
+      const res = await fetch("/api/brands-page", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pageSettings),
+      });
+      if (res.ok) {
+        toast.success("Brands page & FAQ settings saved.");
+        setPageModalOpen(false);
+      } else {
+        toast.error("Failed to save page settings.");
+      }
+    } finally {
+      setSavingPage(false);
+    }
+  };
 
   const loadData = async () => {
     const res = await fetch("/api/brands", { cache: "no-store" });
@@ -132,16 +180,25 @@ export default function AdminBrandsPage() {
           [r.title, r.slug].some((v) => String(v || "").toLowerCase().includes(q))
         }
         headerActions={
-          <button
-            type="button"
-            onClick={() => {
-              setIsNew(true);
-              setEditing({ title: "", slug: "", image: "", imageTitle: "", altText: "", isActive: true });
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#ed2690] hover:bg-[#d41e7f] text-white text-xs font-bold cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" /> Add Brand
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openPageSettings}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+            >
+              Page & FAQ Settings
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsNew(true);
+                setEditing({ title: "", slug: "", image: "", imageTitle: "", altText: "", isActive: true });
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#ed2690] hover:bg-[#d41e7f] text-white text-xs font-bold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" /> Add Brand
+            </button>
+          </div>
         }
         columns={[
           {

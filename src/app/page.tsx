@@ -65,7 +65,7 @@ export default function Home() {
       )}
 
       {/* 5. Section 4: Feature Products (Full-bleed Pinned Showcase) */}
-      {sections.featureProducts?.enabled !== false && <FeatureProductsSection />}
+      {/* {sections.featureProducts?.enabled !== false && <FeatureProductsSection />} */}
 
       {/* 6. Section 5: Testimonials (Full-screen 3D Stage) */}
       {sections.testimonials?.enabled !== false && (

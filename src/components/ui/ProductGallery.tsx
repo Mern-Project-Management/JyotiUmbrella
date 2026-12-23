@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, CheckCircle2, Sparkles } from "lucide-react";
 
@@ -23,7 +23,16 @@ export default function ProductGallery({
   isBestseller,
 }: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const thumbRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (images.length <= 1 || paused) return;
+    const timer = setInterval(() => {
+      setSelectedIndex((prev) => (prev + 1) % images.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [images.length, paused]);
 
   const scrollThumbs = (dir: "left" | "right") => {
     thumbRef.current?.scrollBy({ left: dir === "left" ? -220 : 220, behavior: "smooth" });
@@ -34,17 +43,28 @@ export default function ProductGallery({
   return (
     <div className="flex flex-col gap-4">
       {/* Main viewport */}
-      <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-zinc-200 shadow-sm group">
-        <Image
-          src={active.src}
-          alt={`${productName} - ${active.label}`}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-contain object-center p-6 sm:p-8 transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-
-      
+      <div
+        className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-zinc-200 shadow-sm group"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        <div
+          className="flex w-full h-full transition-transform duration-700 ease-out"
+          style={{ transform: `translateX(-${selectedIndex * 100}%)` }}
+        >
+          {images.map((img, i) => (
+            <div key={img.src + i} className="relative w-full h-full shrink-0">
+              <Image
+                src={img.src}
+                alt={`${productName} - ${img.label}`}
+                fill
+                priority={i === 0}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain object-center p-6 sm:p-8 transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Thumbnail strip */}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Sparkles, Target } from "lucide-react";
+import { Users, Target } from "lucide-react";
 import AnimatedTextTitle from "./AnimatedTextTitle";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -212,7 +212,7 @@ export default function AboutOverviewSection({ content }: AboutOverviewSectionPr
               <div className="lg:col-span-6 flex flex-col">
                 {/* Top Badge */}
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-[#ed2690] text-[12px] font-bold uppercase tracking-wider mb-6 sm:mb-8 w-fit">
-                  <Sparkles className="w-3.5 h-3.5 fill-[#ed2690]" />
+                  <Users className="w-3.5 h-3.5 text-[#ed2690]" />
                   <span>{content?.badge || "About Us"}</span>
                 </div>
 

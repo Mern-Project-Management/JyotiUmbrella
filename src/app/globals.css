@@ -373,3 +373,7 @@ body {
   animation: repeat-filmstrip-slide 8s linear infinite;
 }
 
+
+header, h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bricolage), sans-serif;
+}

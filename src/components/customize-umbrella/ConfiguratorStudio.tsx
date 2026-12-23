@@ -80,7 +80,7 @@ export default function ConfiguratorStudio({
             <button
               type="button"
               onClick={onApplyConfig}
-              className="px-5 py-2.5 rounded-full bg-[#ed2690] hover:bg-[#cf2680] text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ed2690] to-zinc-900 hover:from-[#cf2680] hover:to-black text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
             >
               <span>Apply to Inquiry Form</span>
               <ArrowRight className="w-4 h-4" />
