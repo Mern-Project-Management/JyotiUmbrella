@@ -7,11 +7,10 @@ declare global {
   var _mongoClientPromise: Promise<MongoClient> | undefined;
 }
 
-if (!uri) {
-  throw new Error("Please define MONGODB_URI in .env.local");
-}
-
 function createClientPromise(): Promise<MongoClient> {
+  if (!uri) {
+    throw new Error("Please define MONGODB_URI in .env.local");
+  }
   const client = new MongoClient(uri);
   return client.connect().catch((err) => {
     global._mongoClientPromise = undefined;
