@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getDb } from "@/lib/mongodb";
 import defaultManufacturingContent from "@/data/manufacturingContent.json";
-import { SESSION_COOKIE_NAME } from "../auth/login/route";
+import { SESSION_COOKIE_NAME } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 

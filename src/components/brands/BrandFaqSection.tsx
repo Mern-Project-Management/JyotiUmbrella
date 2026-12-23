@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { BrandFaqItem } from "@/app/api/brands-page/route";
+import type { BrandFaqItem } from "@/lib/brands-page";
 
 interface BrandFaqSectionProps {
   heading: string;

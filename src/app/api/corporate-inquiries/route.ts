@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ObjectId } from "mongodb";
 import nodemailer from "nodemailer";
 import { getDb } from "@/lib/mongodb";
-import { SESSION_COOKIE_NAME } from "../auth/login/route";
+import { SESSION_COOKIE_NAME } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 

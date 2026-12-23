@@ -5,7 +5,7 @@ import defaultHomeContent from "@/data/homeContent.json";
 import defaultAboutContent from "@/data/aboutContent.json";
 import defaultManufacturingContent from "@/data/manufacturingContent.json";
 import defaultCorporateContent from "@/data/corporateContent.json";
-import { DEFAULT_LOCATIONS } from "../locations/route";
+import { DEFAULT_LOCATIONS } from "@/lib/locations";
 
 export async function POST() {
   try {

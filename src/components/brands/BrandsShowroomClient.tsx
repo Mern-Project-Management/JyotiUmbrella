@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { Award } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
-import type { BrandsPageContent } from "@/app/api/brands-page/route";
+import type { BrandsPageContent } from "@/lib/brands-page";
 import type { BrandItem, BrandProduct } from "./types";
 import BrandShowcaseSections from "./BrandShowcaseSections";
 import BrandCollectionsSection from "./BrandCollectionsSection";

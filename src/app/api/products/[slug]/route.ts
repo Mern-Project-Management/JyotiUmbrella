@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getDb } from "@/lib/mongodb";
-import { SESSION_COOKIE_NAME } from "../../auth/login/route";
+import { SESSION_COOKIE_NAME } from "@/lib/auth";
 import { isValidSlug, slugify } from "@/lib/slugify";
 
 export const dynamic = "force-dynamic";

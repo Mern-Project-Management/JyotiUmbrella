@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import fs from "fs/promises";
 import path from "path";
-import { SESSION_COOKIE_NAME } from "../auth/login/route";
+import { SESSION_COOKIE_NAME } from "@/lib/auth";
 
 export async function POST(request: Request) {
   const cookieStore = await cookies();

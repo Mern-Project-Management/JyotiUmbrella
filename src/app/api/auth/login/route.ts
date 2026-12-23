@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@jyotiumbrella.com";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "Jyoti@2026";
-export const SESSION_COOKIE_NAME = "jyoti_admin_session";
+import { SESSION_COOKIE_NAME } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {

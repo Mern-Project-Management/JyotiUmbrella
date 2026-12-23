@@ -8,7 +8,7 @@ import defaultHomeContent from "@/data/homeContent.json";
 import {
   DEFAULT_BRANDS_PAGE_CONTENT,
   type BrandsPageContent,
-} from "@/app/api/brands-page/route";
+} from "@/lib/brands-page";
 
 export const dynamic = "force-dynamic";
 
